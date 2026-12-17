@@ -1,0 +1,3696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Roster - Made by Balewken</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 6px 6px 72px 6px;
+    }
+
+    /* Professional Welcome Splash Screen with Rotating Ring */
+    #welcomeSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #welcomeSplash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 28px 24px;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    }
+    .splash-ring-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .splash-spinner {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.18);
+      border-top-color: #38bdf8;
+      border-right-color: #facc15;
+      animation: rosterSpin 1s linear infinite;
+    }
+    .splash-monogram {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+    @keyframes rosterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .splash-welcome-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+    .splash-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 0 0 6px 0;
+      color: #ffffff;
+    }
+    .splash-school {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fef08a;
+      margin-bottom: 6px;
+    }
+    .splash-sub {
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      opacity: 0.9;
+    }
+
+    .sheet {
+      max-width: 100%;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* Bold solid themes for History (Blue) and Failed (Rose/Pink) */
+    .sheet.theme-history {
+      background: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+    }
+    .sheet.theme-history .app-brand-title,
+    .sheet.theme-history h2.page-title,
+    .sheet.theme-history .meta-note {
+      color: #ffffff;
+    }
+    .sheet.theme-history .app-made-by {
+      color: #e0f2fe;
+    }
+    .sheet.theme-history .brand-top {
+      border-bottom-color: #bae6fd;
+    }
+    .sheet.theme-history .status-note {
+      color: #fef08a;
+    }
+    .sheet.theme-history .controls,
+    .sheet.theme-history .summary-strip,
+    .sheet.theme-history .info-panel {
+      background: #0369a1;
+      border-color: #7dd3fc;
+      color: #ffffff;
+    }
+    .sheet.theme-history label {
+      color: #f0f9ff;
+    }
+    .sheet.theme-history table {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .sheet.theme-history th {
+      background: #0c4a6e !important;
+      color: #ffffff !important;
+      border-color: #7dd3fc;
+    }
+    .sheet.theme-history td {
+      background: #0369a1 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8;
+    }
+    .sheet.theme-history td.pass-flag {
+      background: #15803d !important;
+      color: #ffffff !important;
+    }
+    .sheet.theme-history td.fail-flag {
+      background: #b91c1c !important;
+      color: #ffffff !important;
+    }
+
+    .sheet.theme-failed {
+      background: #e11d48;
+      border-color: #be123c;
+      color: #ffffff;
+    }
+    .sheet.theme-failed .app-brand-title,
+    .sheet.theme-failed h2.page-title,
+    .sheet.theme-failed .meta-note {
+      color: #ffffff;
+    }
+    .sheet.theme-failed .app-made-by {
+      color: #ffe4e6;
+    }
+    .sheet.theme-failed .brand-top {
+      border-bottom-color: #fecdd3;
+    }
+    .sheet.theme-failed .status-note {
+      color: #fef08a;
+    }
+    .sheet.theme-failed .controls,
+    .sheet.theme-failed .summary-strip,
+    .sheet.theme-failed .info-panel {
+      background: #be123c;
+      border-color: #fda4af;
+      color: #ffffff;
+    }
+    .sheet.theme-failed label {
+      color: #fff1f2;
+    }
+    .sheet.theme-failed table {
+      background: #e11d48;
+      color: #ffffff;
+    }
+    .sheet.theme-failed th {
+      background: #881337 !important;
+      color: #ffffff !important;
+      border-color: #fda4af;
+    }
+    .sheet.theme-failed td {
+      background: #be123c !important;
+      color: #ffffff !important;
+      border-color: #fb7185;
+    }
+    .sheet.theme-failed td.fail-flag,
+    .sheet.theme-failed .fail-flag {
+      background: #881337 !important;
+      color: #ffffff !important;
+    }
+
+    .brand-top {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .app-brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+    .app-made-by {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 1px;
+    }
+    .header-sub {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    h2.page-title { font-size: 0.9rem; margin: 0; color: #0f172a; }
+    .meta-note { font-size: 0.72rem; color: #334155; }
+    .owner-badge {
+      background: #dbeafe;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .school-pill {
+      background: #ede9fe;
+      color: #4c1d95;
+      border: 1px solid #c4b5fd;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .net-pill {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid #94a3b8;
+    }
+    .net-on { background: #dcfce7; color: #14532d; border-color: #86efac; }
+    .net-off { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: flex-end;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px;
+      border-radius: 4px;
+      margin-bottom: 7px;
+    }
+    .ctrl { display: flex; flex-direction: column; min-width: 100px; flex: 1; }
+    label { font-size: 0.68rem; font-weight: 700; color: #1e293b; margin-bottom: 2px; }
+    select, input {
+      width: 100%;
+      padding: 4px 5px;
+      border: 1px solid #64748b;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.78rem;
+    }
+    select:focus, input:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
+    input[disabled], select[disabled] {
+      background: #e2e8f0;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .btn-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+    button {
+      border: 1px solid #334155;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-weight: 600;
+      font-size: 0.74rem;
+      cursor: pointer;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .b-blue { background: #1d4ed8; color: #fff; border-color: #1e40af; }
+    .b-green { background: #15803d; color: #fff; border-color: #166534; }
+    .b-amber { background: #b45309; color: #fff; border-color: #92400e; }
+    .b-red { background: #b91c1c; color: #fff; border-color: #991b1b; }
+
+    .drawer {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 4px;
+      padding: 8px;
+      margin-bottom: 7px;
+      font-size: 0.76rem;
+    }
+    .drawer.open { display: block; }
+    .drawer-title { font-weight: 700; margin-bottom: 4px; color: #78350f; }
+
+    .status-note {
+      font-size: 0.74rem;
+      color: #1d4ed8;
+      font-weight: 600;
+      min-height: 15px;
+      margin-bottom: 5px;
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      margin-bottom: 7px;
+    }
+
+    .archived-lock-banner {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 4px;
+      padding: 7px 9px;
+      margin-bottom: 7px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .archived-lock-banner.open {
+      display: flex;
+    }
+
+    .grid-wrap {
+      overflow-x: auto;
+      border: 1px solid #64748b;
+      background: #ffffff;
+      -webkit-overflow-scrolling: touch;
+      contain: layout style;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+      background: #ffffff;
+    }
+    tbody tr {
+      contain: layout style;
+    }
+    th, td {
+      border: 1px solid #94a3b8;
+      padding: 2px 3px;
+      text-align: center;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .sem1-head { background: #dbeafe !important; color: #1e3a8a; }
+    .sem2-head { background: #fef3c7 !important; color: #78350f; }
+    .final-head { background: #dcfce7 !important; color: #14532d; }
+
+    td.no-col { width: 38px; min-width: 38px; font-weight: 700; background: #f8fafc; font-size: 0.7rem; }
+    td.name-col { min-width: 106px; text-align: left; }
+    td.name-col input {
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 2px 3px;
+      width: 100%;
+      min-width: 96px;
+      font-size: 0.72rem;
+    }
+    .name-mask-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    td.score-col { width: 46px; min-width: 46px; }
+    td.score-col input {
+      width: 100%;
+      min-width: 40px;
+      text-align: center;
+      border: none;
+      background: transparent;
+      padding: 2px 1px;
+      font-size: 0.72rem;
+    }
+    td.locked-cell { background: #f1f5f9; color: #64748b; }
+    td.auto-cell { background: #f8fafc; color: #0f172a; font-weight: 600; }
+    td.name-col input:focus, td.score-col input:focus {
+      background: #eff6ff;
+      outline: 1px solid #2563eb;
+    }
+    .out-bold { font-weight: 700; background: #f8fafc; padding: 2px 4px; font-size: 0.72rem; }
+    .sem1-cell { background: #f0f9ff; font-weight: 600; padding: 2px 4px; font-size: 0.72rem; }
+    .sem2-cell { background: #fffbeb; font-weight: 600; padding: 2px 4px; font-size: 0.72rem; }
+    .final-cell { background: #f0fdf4; font-weight: 800; color: #14532d; padding: 2px 4px; font-size: 0.72rem; }
+    .tut-flag { background: #fef3c7; color: #92400e; font-weight: 700; }
+    .pass-flag { background: #dcfce7; color: #166534; font-weight: 700; }
+    .fail-flag { background: #fee2e2; color: #991b1b; font-weight: 700; }
+
+    .info-panel {
+      margin-top: 7px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #ffffff;
+      border-top: 2px solid #475569;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 4px 2px;
+      z-index: 100;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #334155;
+      padding: 5px 2px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+    .tab-btn.active {
+      background: #dbeafe;
+      color: #1e3a8a;
+      border-color: #93c5fd;
+    }
+  </style>
+</head>
+<body>
+  <!-- PROFESSIONAL WELCOME SPLASH WITH ROTATING RING (FROM ROSTER SCHOOL DATA) -->
+  <div id="welcomeSplash" onclick="dismissWelcomeSplash()">
+    <div class="splash-card">
+      <div class="splash-ring-wrap">
+        <div class="splash-spinner"></div>
+        <div class="splash-monogram" id="splashMonogram">SR</div>
+      </div>
+      <div class="splash-welcome-tag">Welcome</div>
+      <h1 class="splash-title" id="splashAppTitle">Smart Roster</h1>
+      <div class="splash-school" id="splashSchoolName">High School (ሃይ ስኩል)</div>
+      <div class="splash-sub" id="splashMetaInfo">Made by Balewken</div>
+    </div>
+  </div>
+
+  <div class="sheet" id="mainSheet">
+    <!-- TOP APP BRANDING, SCHOOL SELECTOR & ONLINE/OFFLINE SERVICE -->
+    <div class="brand-top">
+      <div>
+        <h1 class="app-brand-title">Smart Roster</h1>
+        <div class="app-made-by">Made by Balewken</div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
+        <div style="min-width: 210px;">
+          <label for="topSchoolSelect">School / ትምህርት ቤት</label>
+          <select id="topSchoolSelect" onchange="onSchoolChange()">
+            <option value="HIGH_SCHOOL">High School (ሃይ ስኩል)</option>
+            <option value="PREPARATORY">Preparatory (መሰናዶ)</option>
+            <option value="ANTERA_SECONDARY">Antera Secondary School (አንተራ ሁለተኛ ደረጃ ት/ቤት)</option>
+          </select>
+        </div>
+        <span class="net-pill net-on" id="netStatusBadge">Online Service</span>
+      </div>
+    </div>
+
+    <!-- ACTIVE SECTION & OWNER STATUS -->
+    <div class="header-sub">
+      <h2 class="page-title" id="pageTitle">የመምህር ሮስተር — 1ኛ & 2ኛ ሴሚስተር (Home)</h2>
+      <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+        <span class="school-pill" id="schoolBadge">School: High School</span>
+        <span class="owner-badge" id="ownerBadge">Owner: የሃይ ስኩል ርዕሰ መምህር</span>
+        <span class="meta-note" id="activeLabel">2019 ዓ.ም | ክፍል: 9ኛ ክፍል - A</span>
+      </div>
+    </div>
+
+    <div id="globalStatus" class="status-note"></div>
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page active">
+      <div class="controls">
+        <div class="ctrl">
+          <label for="hYear">ዓመተ ምህረት (2018 - 2025)</label>
+          <select id="hYear" onchange="onHomeYearChange()"></select>
+        </div>
+        <div class="ctrl">
+          <label for="hClass">ክፍል / ዘርፍ</label>
+          <select id="hClass" onchange="onClassChange('home')"></select>
+        </div>
+        <div class="ctrl">
+          <label for="hSec">ሴክሽን</label>
+          <select id="hSec" onchange="onSecChange('home')"></select>
+        </div>
+        <div class="ctrl">
+          <label for="hSub">Subject (ትምህርት መርጠህ ኮድ አስገባ)</label>
+          <select id="hSub" onchange="saveSubject()"></select>
+        </div>
+        <div class="ctrl">
+          <label for="hCountInput">የተማሪ ብዛት (ቢያንስ 65)</label>
+          <input id="hCountInput" type="number" min="1" max="150" value="65" />
+        </div>
+        <div class="ctrl">
+          <label for="hTutCut">ቲቶሪያል ከ (&lt;)</label>
+          <input id="hTutCut" type="number" min="0" max="200" value="55" oninput="refreshHomeComputedCells()" />
+        </div>
+      </div>
+
+      <div id="homeArchivedLockBanner" class="archived-lock-banner">
+        <span id="homeArchivedLockText">🔒 ያለፈው ዓመተ ምህረት በReset ተቆልፏል። ለመክፈት የዚህን ትምህርት ቤት ርዕሰ መምህር ፓስዋርድ ያስገቡ።</span>
+        <button type="button" class="b-blue" onclick="promptUnlockArchivedYear('home')">በርዕሰ መምህር ፓስዋርድ ክፈት</button>
+      </div>
+
+      <div class="btn-bar">
+        <button class="b-blue" onclick="applyStudentCount('home')">የተማሪ ቁጥር አዘጋጅ</button>
+        <button class="b-green" onclick="addStudentRow('home')">+ ተማሪ ጨምር</button>
+        <button class="b-amber" onclick="promptUnlockCurrentHomeSubject()">ኮድ አስገባ (Roster ክፈት)</button>
+        <button onclick="toggleDrawer('homeManageDrawer')">የዓመት መጨረሻ Reset እና ፓስዋርድ መቀየሪያ</button>
+      </div>
+
+      <div id="homeManageDrawer" class="drawer">
+        <div class="drawer-title">ለቀጣዩ ዓመት ቦታ ማስለቀቂያ Reset (ያለፈው ዓመት ይቆለፋል፤ ሂስትሪና ፓስዋርድ አይጠፉም!) እና ፓስዋርድ መቀየሪያ</div>
+        <div class="meta-note" style="margin-bottom:6px; color:#334155;">
+          የዚህን ትምህርት ቤት የርዕሰ መምህር ፓስዋርድ ያስገቡ። Reset ሲደረግ <strong>Home</strong> (እና 12 Subjects live roster) ይጸዳል፣ ያለፈው ዓመት <strong>በራሱ ይቆለፋል</strong> (በርዕሰ መምህር ፓስዋርድ ብቻ ይከፈታል)። <strong>History</strong>፣ <strong>Failed</strong> እና <strong>ፓስዋርዶች</strong> በሙሉ አይጸዱም።
+        </div>
+        <div class="controls" style="margin-bottom:6px;">
+          <div class="ctrl">
+            <label for="yearResetPassword">የድሮ / የአሁኑ ፓስዋርድ</label>
+            <input id="yearResetPassword" type="password" placeholder="ፓስዋርድ ጻፍ..." />
+          </div>
+          <div class="ctrl">
+            <label for="newTeacherPasswordInput">አዲስ ፓስዋርድ</label>
+            <input id="newTeacherPasswordInput" type="text" placeholder="አዲስ ፓስዋርድ ጻፍ..." />
+          </div>
+          <div>
+            <button class="b-blue" onclick="setCustomSchoolPassword()">አዲስ ፓስዋርድ አስቀምጥ</button>
+          </div>
+        </div>
+        <div class="btn-bar" style="margin-bottom:0;">
+          <button class="b-amber" onclick="passwordResetCurrentClassScores()">Reset: የHome የዚህን ክፍል ውጤት ብቻ አጽዳ</button>
+          <button class="b-red" onclick="passwordResetCurrentClassFull()">Reset: የHome የዚህን ክፍል ስምና ውጤት አጽዳ</button>
+          <button class="b-red" onclick="passwordResetAllSchoolClassesFull()">Reset: የHome ክፍሎችን ለቀጣዩ ዓመት አጽዳ</button>
+          <button onclick="toggleDrawer('homeManageDrawer')">ዝጋ</button>
+        </div>
+      </div>
+
+      <div class="summary-strip" id="hSummary"></div>
+
+      <div class="grid-wrap">
+        <table>
+          <thead id="hThead"></thead>
+          <tbody id="hTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="info-panel" id="hLists"></div>
+    </section>
+
+    <!-- PAGE 2: 12 SUBJECTS -->
+    <section id="page-subjects" class="page">
+      <div class="controls">
+        <div class="ctrl">
+          <label for="sYear">ዓመተ ምህረት (2018 - 2025)</label>
+          <select id="sYear" onchange="onSubjectYearChange()"></select>
+        </div>
+        <div class="ctrl">
+          <label for="sClass">ክፍል / ዘርፍ</label>
+          <select id="sClass" onchange="onClassChange('subjects')"></select>
+        </div>
+        <div class="ctrl">
+          <label for="sSec">ሴክሽን</label>
+          <select id="sSec" onchange="onSecChange('subjects')"></select>
+        </div>
+        <div class="ctrl">
+          <label for="sCountInput">የተማሪ ብዛት (ቢያንስ 65)</label>
+          <input id="sCountInput" type="number" min="1" max="150" value="65" />
+        </div>
+        <div class="ctrl">
+          <label for="sPassMark">ማለፊያ አቭሬጅ (%)</label>
+          <input id="sPassMark" type="number" min="0" max="100" value="55" oninput="refreshSubjectComputedCells()" />
+        </div>
+        <div class="ctrl">
+          <label for="sMaxFailSub">ከፍተኛ የተፈቀደ ቅብ (&lt;50)</label>
+          <input id="sMaxFailSub" type="number" min="0" max="12" value="4" oninput="refreshSubjectComputedCells()" />
+        </div>
+      </div>
+
+      <div id="subjectsArchivedLockBanner" class="archived-lock-banner">
+        <span id="subjectsArchivedLockText">🔒 ያለፈው ዓመተ ምህረት በReset ተቆልፏል። ለመክፈት የዚህን ትምህርት ቤት ርዕሰ መምህር ፓስዋርድ ያስገቡ።</span>
+        <button type="button" class="b-blue" onclick="promptUnlockArchivedYear('subjects')">በርዕሰ መምህር ፓስዋርድ ክፈት</button>
+      </div>
+
+      <div class="btn-bar">
+        <button class="b-blue" onclick="applyStudentCount('subjects')">የተማሪ ቁጥር አዘጋጅ</button>
+        <button class="b-green" onclick="addStudentRow('subjects')">+ ተማሪ ጨምር</button>
+        <button class="b-amber" onclick="promptUnlockCurrentHomeroom()">ኮድ አስገባ (Roster ክፈት)</button>
+      </div>
+
+      <div class="summary-strip" id="sSummary"></div>
+
+      <div class="grid-wrap">
+        <table>
+          <thead id="sThead"></thead>
+          <tbody id="sTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 3: YEARLY HISTORY -->
+    <section id="page-history" class="page">
+      <div class="controls">
+        <div class="ctrl">
+          <label for="hisYear">ዓመተ ምህረት (2018 - 2025)</label>
+          <select id="hisYear" onchange="renderHistory()"></select>
+        </div>
+        <div class="ctrl">
+          <label for="hisClass">ክፍል / ዘርፍ (9ኛ - 12ኛ)</label>
+          <select id="hisClass" onchange="onHistoryFilterChange()"></select>
+        </div>
+        <div class="ctrl">
+          <label for="hisSec">ሴክሽን</label>
+          <select id="hisSec" onchange="renderHistory()"></select>
+        </div>
+        <div class="ctrl" style="flex: 2;">
+          <label for="hisSearchName">የተማሪ ስም ፈልግ</label>
+          <input id="hisSearchName" type="text" placeholder="በሂስትሪ ውስጥ የተማሪ ስም ፈልግ..." oninput="scheduleHistorySearch()" />
+        </div>
+      </div>
+
+      <div class="summary-strip" id="hisSummary"></div>
+
+      <div class="grid-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ዓ.ም</th>
+              <th>ክፍል</th>
+              <th>ሴክሽን</th>
+              <th>#</th>
+              <th>የተማሪ ስም</th>
+              <th>1ኛ ሴም ድምር</th>
+              <th>2ኛ ሴም ድምር</th>
+              <th>12 ሳብጀክት አማካኝ</th>
+              <th>ቅብ (&lt;50)</th>
+              <th>ሁኔታ (Pass / Fail)</th>
+              <th>ማርፈድ / ባህሪ / ማስታወሻ</th>
+            </tr>
+          </thead>
+          <tbody id="hisTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- ALWAYS VISIBLE CONDUCT / LATE / NOTE PANEL FOR HISTORY ONLY; UNLOCKS WITH STAFF CODE, PRINCIPAL PASSWORD, OR TEACHER/HR CODE -->
+      <div id="historyEditPanel" style="margin-top: 7px;">
+        <div class="controls">
+          <div class="ctrl">
+            <label for="edName">የተማሪ ስም (የተመረጠ)</label>
+            <input id="edName" type="text" readonly placeholder="ከላይ ተማሪ ምረጥ..." />
+          </div>
+          <div class="ctrl">
+            <label for="edLate">ማርፈድ ጨምር / አስተካክል (+)</label>
+            <input id="edLate" type="number" min="0" max="200" value="0" disabled />
+          </div>
+          <div class="ctrl">
+            <label for="edConduct">ጸባይ / ባህሪ (ረባሽ / ጥሩ / አዲስ ባህሪ)</label>
+            <input id="edConduct" type="text" placeholder="ኮድ ሲገባ ይከፈታል..." disabled />
+          </div>
+          <div class="ctrl">
+            <label for="edNote">ማስታወሻ (አርፋጅ / ወላጅ ይጠራ)</label>
+            <input id="edNote" type="text" placeholder="ኮድ ሲገባ ይከፈታል..." disabled />
+          </div>
+          <div class="ctrl">
+            <label for="staffEditPin">ኮድ (ስታፍ / ርዕሰ መምህር / መምህር ኮድ)</label>
+            <input id="staffEditPin" type="password" placeholder="ኮድ ያስገቡ..." oninput="onStaffPinBoxInput(this.value)" />
+          </div>
+        </div>
+        <div class="btn-bar">
+          <button class="b-amber" onclick="promptUnlockHistoryStaff()">ኮድ አስገባ (ባህሪ/ማርፈድ ክፈት)</button>
+          <button class="b-green" onclick="postOfflineRecord()">ማርፈድ / ባህሪ ለጥፍ ወይም ኤዲት አድርግ</button>
+          <button onclick="lockAndHideHistoryEditor()">ቆልፍ</button>
+          <button class="b-blue" onclick="syncNowAndFlushQueue()">ሲንክ አድርግ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: YEARLY FAILED STUDENTS -->
+    <section id="page-failed" class="page">
+      <div class="controls">
+        <div class="ctrl">
+          <label for="fYear">ዓመተ ምህረት (2018 - 2025)</label>
+          <select id="fYear" onchange="renderFailedReport()"></select>
+        </div>
+        <div class="ctrl">
+          <label for="fClass">ክፍል / ዘርፍ</label>
+          <select id="fClass" onchange="onFailedFilterChange()"></select>
+        </div>
+        <div class="ctrl">
+          <label for="fSec">ሴክሽን</label>
+          <select id="fSec" onchange="renderFailedReport()"></select>
+        </div>
+        <div class="ctrl" style="flex: 2;">
+          <label for="fSearchName">የወደቀ ተማሪ ስም ፈልግ</label>
+          <input id="fSearchName" type="text" placeholder="የወደቀ ተማሪ ስም ፈልግ..." oninput="scheduleFailedSearch()" />
+        </div>
+      </div>
+
+      <div class="summary-strip" id="fSummary"></div>
+
+      <div class="grid-wrap" style="margin-bottom: 7px;">
+        <table>
+          <thead>
+            <tr>
+              <th>ዓ.ም</th>
+              <th>ክፍል</th>
+              <th>ሴክሽን</th>
+              <th>የወደቁ ተማሪዎች ብዛት (መጠን)</th>
+            </tr>
+          </thead>
+          <tbody id="fClassBreakdownBody"></tbody>
+        </table>
+      </div>
+
+      <div class="grid-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ዓ.ም</th>
+              <th>ክፍል</th>
+              <th>ሴክሽን</th>
+              <th>#</th>
+              <th>የተማሪ ስም</th>
+              <th>12 ሳብጀክት አማካኝ</th>
+              <th>የቅብ ብዛት (&lt;50)</th>
+              <th>የወደቀባቸው / ቅብ ትምህርቶች</th>
+              <th>ሁኔታ</th>
+            </tr>
+          </thead>
+          <tbody id="fStudentsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 5: OWNER, PASSWORD CHANGE, HIDDEN PINS & ONLINE SYNC -->
+    <section id="page-sync" class="page">
+      <div class="controls">
+        <div class="ctrl">
+          <label for="directorAuthPass">የርዕሰ መምህር / ዳይሬክተር ፓስዋርድ</label>
+          <input id="directorAuthPass" type="password" placeholder="የርዕሰ መምህር ፓስዋርድ..." />
+        </div>
+        <div class="ctrl">
+          <label for="syncNewPasswordInput">አዲስ የርዕሰ መምህር ፓስዋርድ</label>
+          <input id="syncNewPasswordInput" type="text" placeholder="አዲስ ፓስዋርድ ጻፍ..." />
+        </div>
+        <div>
+          <button class="b-blue" onclick="changePasswordFromSync()">የርዕሰ መምህር ፓስዋርድ ቀይር</button>
+        </div>
+        <div>
+          <button class="b-amber" onclick="revealTeacherPinsWithPrincipalAuth()">የመምህራን እና የስታፍ ኮዶች አሳይ</button>
+        </div>
+        <div>
+          <button class="b-red" onclick="hideTeacherPinsPanel()">ዝጋ</button>
+        </div>
+      </div>
+
+      <!-- PRINCIPAL CAN ALSO UPDATE STAFF CODE -->
+      <div class="controls">
+        <div class="ctrl">
+          <label for="principalStaffPinInput">አዲስ የስታፍ ኮድ (በርዕሰ መምህር)</label>
+          <input id="principalStaffPinInput" type="text" placeholder="አዲስ ኮድ ጻፍ..." />
+        </div>
+        <div>
+          <button class="b-blue" onclick="setSchoolStaffPinByPrincipal()">የስታፍ ኮድ አስቀምጥ</button>
+        </div>
+      </div>
+
+      <!-- TEACHERS & HOMEROOM TEACHERS CAN CHANGE THEIR OWN CODES -->
+      <div class="controls">
+        <div class="ctrl">
+          <label for="teacherPinType">የኮድ አይነት (Subject / HR ስምጠሪ)</label>
+          <select id="teacherPinType" onchange="onTeacherPinTypeChange()">
+            <option value="SUB">Subject (የትምህርት ኮድ)</option>
+            <option value="HR">HR - Homeroom (የስምጠሪ ኮድ)</option>
+          </select>
+        </div>
+        <div class="ctrl" id="subPinClassWrap">
+          <label for="teacherPinClass">የመምህር ክፍል</label>
+          <select id="teacherPinClass"></select>
+        </div>
+        <div class="ctrl" id="subPinSubjectWrap">
+          <label for="teacherPinSubject">ትምህርት</label>
+          <select id="teacherPinSubject"></select>
+        </div>
+        <div class="ctrl" id="hrPinClassSecWrap" style="display:none;">
+          <label for="hrPinClassSec">የስምጠሪ ክፍልና ሴክሽን</label>
+          <select id="hrPinClassSec"></select>
+        </div>
+        <div class="ctrl">
+          <label for="teacherOldPinInput">የድሮ ኮድ</label>
+          <input id="teacherOldPinInput" type="password" placeholder="የአሁኑ ኮድ..." />
+        </div>
+        <div class="ctrl">
+          <label for="teacherNewPinInput">አዲስ ኮድ</label>
+          <input id="teacherNewPinInput" type="text" placeholder="አዲስ ኮድ ጻፍ..." />
+        </div>
+        <div>
+          <button class="b-green" onclick="changeOwnTeacherPin()">መምህር የራስህን ኮድ ቀይር</button>
+        </div>
+      </div>
+
+      <div class="info-panel" id="teacherPinsSecretPanel" style="display:none; margin-bottom:7px;"></div>
+
+      <div class="controls">
+        <div class="ctrl">
+          <label for="ownerSelect">Owner / ሚና ምረጥ</label>
+          <select id="ownerSelect" onchange="onOwnerChange()">
+            <option value="School Principal">የዚህ ትምህርት ቤት ርዕሰ መምህር (ሙሉ ስልጣን)</option>
+            <option value="Homeroom">Homeroom / ስምጠሪ (ለተመደበለት ክፍል ብቻ)</option>
+            <option value="Subject Teacher">Subject Teacher (ለተመደበለት ክፍል እና ትምህርት ብቻ)</option>
+            <option value="School Staff">School Staff (ማርፈድ/ባህሪ/ማስታወሻ ኤዲት ብቻ)</option>
+          </select>
+        </div>
+        <div class="ctrl" id="assignedClassWrap">
+          <label for="permClass">የተፈቀደ ክፍል</label>
+          <select id="permClass"></select>
+        </div>
+        <div class="ctrl" id="assignedSubWrap">
+          <label for="permSubject">የተፈቀደ ትምህርት (ለSubject Teacher ብቻ)</label>
+          <select id="permSubject"></select>
+        </div>
+      </div>
+
+      <div class="btn-bar">
+        <button class="b-green" onclick="applyOwnerPermission()">Owner እና ምደባ አስቀምጥ</button>
+      </div>
+
+      <div class="controls" style="margin-top:7px;">
+        <div class="ctrl" style="flex:2;">
+          <label for="cloudUrlInput">ኦንላይን ሲንክ URL (አንድ ጊዜ አስገባ — ሁሌ ይቀመጣል)</label>
+          <input id="cloudUrlInput" type="text" placeholder="https://your-project-default-rtdb.firebaseio.com" oninput="onCloudUrlInputChange()" onchange="saveCloudUrl()" onblur="saveCloudUrl()" />
+        </div>
+      </div>
+
+      <div class="btn-bar">
+        <button class="b-blue" onclick="syncNowAndFlushQueue()">ሲንክ አድርግ (ሪፍሬሽ)</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <div class="bottom-bar">
+    <button class="tab-btn active" id="tab-home" onclick="switchTab('home')">Home</button>
+    <button class="tab-btn" id="tab-subjects" onclick="switchTab('subjects')">12 Subjects</button>
+    <button class="tab-btn" id="tab-history" onclick="switchTab('history')">History</button>
+    <button class="tab-btn" id="tab-failed" onclick="switchTab('failed')">Failed</button>
+    <button class="tab-btn" id="tab-sync" onclick="switchTab('sync')">Sync</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "smart_roster_persistent_v46";
+    const SAVED_URL_KEY = "smart_roster_saved_cloud_url_v46";
+    const SESSION_UNLOCK_KEY = "smart_roster_session_unlocks_v46";
+    const IDB_NAME = "SmartRosterDB";
+    const IDB_STORE = "rosterStore";
+    const DEFAULT_CLASS_SIZE = 65;
+    const DEFAULT_STAFF_PIN = "schoolstaff";
+
+    const ACADEMIC_YEARS = [
+      "2018 ዓ.ም",
+      "2019 ዓ.ም",
+      "2020 ዓ.ም",
+      "2021 ዓ.ም",
+      "2022 ዓ.ም",
+      "2023 ዓ.ም",
+      "2024 ዓ.ም",
+      "2025 ዓ.ም"
+    ];
+
+    const SCHOOLS = [
+      {
+        id: "HIGH_SCHOOL",
+        prefix: "hs",
+        label: "High School (ሃይ ስኩል)",
+        principalTitle: "የሃይ ስኩል ርዕሰ መምህር",
+        defaultPassword: "alexo1234"
+      },
+      {
+        id: "PREPARATORY",
+        prefix: "pr",
+        label: "Preparatory (መሰናዶ)",
+        principalTitle: "የመሰናዶ ርዕሰ መምህር",
+        defaultPassword: "mesenado1234"
+      },
+      {
+        id: "ANTERA_SECONDARY",
+        prefix: "an",
+        label: "Antera Secondary School (አንተራ ሁለተኛ ደረጃ ት/ቤት)",
+        principalTitle: "የአንተራ ሁለተኛ ደረጃ ት/ቤት ርዕሰ መምህር",
+        defaultPassword: "antra1234"
+      }
+    ];
+
+    const ALL_SUBJECT_OPTIONS = [
+      { code: "PHS", label: "PHS - Physics" },
+      { code: "BIO", label: "BIO - Biology" },
+      { code: "CHE", label: "CHE - Chemistry" },
+      { code: "MAT", label: "MAT - Mathematics" },
+      { code: "ENG", label: "ENG - English" },
+      { code: "AM",  label: "AM - Amharic" },
+      { code: "HIS", label: "HIS - History" },
+      { code: "GEO", label: "GEO - Geography" },
+      { code: "ECO", label: "ECO - Economics" },
+      { code: "IT ", label: "IT  - IT" },
+      { code: "CIT", label: "CIT - Citizenship" },
+      { code: "HPE", label: "HPE - HPE" }
+    ];
+
+    const CLASS_GROUPS = [
+      { id: "9", label: "9ኛ ክፍል", codeTag: "g9", maxSec: "P", subjects: ["MAT", "ENG", "AM", "PHS", "CHE", "BIO", "HIS", "GEO", "ECO", "IT ", "CIT", "HPE"] },
+      { id: "10", label: "10ኛ ክፍል", codeTag: "g10", maxSec: "F", subjects: ["MAT", "ENG", "AM", "PHS", "CHE", "BIO", "HIS", "GEO", "ECO", "IT ", "CIT", "HPE"] },
+      { id: "11-NAT", label: "11 ናቹራል", codeTag: "g11n", maxSec: "F", subjects: ["MAT", "ENG", "AM", "PHS", "CHE", "BIO", "IT ", "CIT", "HPE"] },
+      { id: "11-SOC", label: "11 ሶሻል", codeTag: "g11s", maxSec: "F", subjects: ["MAT", "ENG", "AM", "HIS", "GEO", "ECO", "IT ", "CIT", "HPE"] },
+      { id: "12-NAT", label: "12 ናቹራል", codeTag: "g12n", maxSec: "F", subjects: ["MAT", "ENG", "AM", "PHS", "CHE", "BIO", "IT ", "CIT", "HPE"] },
+      { id: "12-SOC", label: "12 ሶሻል", codeTag: "g12s", maxSec: "F", subjects: ["MAT", "ENG", "AM", "HIS", "GEO", "ECO", "IT ", "CIT", "HPE"] }
+    ];
+
+    let sessionUnlockedHomeKey = "";
+    let sessionUnlockedHomeroomKeys = new Set();
+    let sessionUnlockedPrincipal12Subjects = false;
+    let sessionUnlockedHistoryStaff = false;
+    let sessionUnlockedArchivedYears = new Set();
+
+    /* Fast Typing Debounce Timers & Dirty Flags */
+    let saveTimer = null;
+    let homeStatsTimer = null;
+    let subjectStatsTimer = null;
+    let hisSearchTimer = null;
+    let failSearchTimer = null;
+    let dirtyTabs = { subjects: false, history: false, failed: false };
+
+    function cleanUrlValue(raw) {
+      return (raw || "").trim().replace(/\/+$/, "");
+    }
+
+    function readPersistedUrlOnly() {
+      let val = "";
+      try {
+        val = cleanUrlValue(localStorage.getItem(SAVED_URL_KEY) || "");
+      } catch (e) {}
+      if (!val) {
+        try {
+          if (window.name && window.name.includes("SR_URL:")) {
+            const part = window.name.split("SR_URL:")[1];
+            if (part) val = cleanUrlValue(part.split("|")[0]);
+          }
+        } catch (e) {}
+      }
+      return val;
+    }
+
+    function persistUrlEverywhere(urlVal) {
+      const cleaned = cleanUrlValue(urlVal);
+      if (!cleaned) return;
+      store.cloudUrl = cleaned;
+      try {
+        localStorage.setItem(SAVED_URL_KEY, cleaned);
+      } catch (e) {}
+      try {
+        if (!window.name || !window.name.startsWith("SR_BK:")) {
+          window.name = "SR_URL:" + cleaned + "|";
+        } else if (!window.name.includes("SR_URL:")) {
+          window.name = window.name + "SR_URL:" + cleaned + "|";
+        }
+      } catch (e) {}
+      try {
+        if ("indexedDB" in window) {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = function () {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = function () {
+            try {
+              const tx = req.result.transaction(IDB_STORE, "readwrite");
+              tx.objectStore(IDB_STORE).put(cleaned, SAVED_URL_KEY);
+            } catch (e) {}
+          };
+        }
+      } catch (e) {}
+    }
+
+    function restoreUrlFromIDBIfMissing() {
+      try {
+        if (readPersistedUrlOnly()) return;
+        if (!("indexedDB" in window)) return;
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function () {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = function () {
+          try {
+            const tx = req.result.transaction(IDB_STORE, "readonly");
+            const getReq = tx.objectStore(IDB_STORE).get(SAVED_URL_KEY);
+            getReq.onsuccess = function () {
+              const recovered = cleanUrlValue(getReq.result || "");
+              if (recovered) {
+                store.cloudUrl = recovered;
+                try { localStorage.setItem(SAVED_URL_KEY, recovered); } catch (e) {}
+                const inp = document.getElementById("cloudUrlInput");
+                if (inp && !inp.value) inp.value = recovered;
+                saveStore();
+              }
+            };
+          } catch (e) {}
+        };
+      } catch (e) {}
+    }
+
+    function scheduleSaveStore() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveTimer = null;
+        saveStore();
+      }, 350);
+    }
+
+    function flushPendingSave() {
+      if (saveTimer) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+        saveStore();
+      }
+    }
+
+    function scheduleHomeSummaryRefresh() {
+      if (homeStatsTimer) clearTimeout(homeStatsTimer);
+      homeStatsTimer = setTimeout(() => {
+        homeStatsTimer = null;
+        refreshHomeComputedCells();
+      }, 260);
+    }
+
+    function scheduleSubjectSummaryRefresh() {
+      if (subjectStatsTimer) clearTimeout(subjectStatsTimer);
+      subjectStatsTimer = setTimeout(() => {
+        subjectStatsTimer = null;
+        refreshSubjectComputedCells();
+      }, 260);
+    }
+
+    function scheduleHistorySearch() {
+      if (hisSearchTimer) clearTimeout(hisSearchTimer);
+      hisSearchTimer = setTimeout(() => {
+        hisSearchTimer = null;
+        renderHistory();
+      }, 180);
+    }
+
+    function scheduleFailedSearch() {
+      if (failSearchTimer) clearTimeout(failSearchTimer);
+      failSearchTimer = setTimeout(() => {
+        failSearchTimer = null;
+        renderFailedReport();
+      }, 180);
+    }
+
+    function markOtherTabsDirty() {
+      dirtyTabs.subjects = true;
+      dirtyTabs.history = true;
+      dirtyTabs.failed = true;
+    }
+
+    function syncWelcomeScreenFromRoster() {
+      const sch = currentSchool();
+      const sCfg = getSchoolConfig(store.activeSchool);
+      const grp = getGroupConfig(sch.groupId);
+      const appTitleEl = document.querySelector(".app-brand-title");
+      const madeByEl = document.querySelector(".app-made-by");
+
+      const splashAppTitle = document.getElementById("splashAppTitle");
+      const splashSchoolName = document.getElementById("splashSchoolName");
+      const splashMetaInfo = document.getElementById("splashMetaInfo");
+      const splashMonogram = document.getElementById("splashMonogram");
+
+      if (splashAppTitle && appTitleEl) splashAppTitle.textContent = appTitleEl.textContent.trim();
+      if (splashSchoolName) splashSchoolName.textContent = sCfg.label;
+      if (splashMetaInfo) {
+        const madeByTxt = madeByEl ? madeByEl.textContent.trim() : "Made by Balewken";
+        splashMetaInfo.textContent = `${madeByTxt} • ${sch.academicYear} (${grp.label} - ${sch.sec})`;
+      }
+      if (splashMonogram) {
+        splashMonogram.textContent = (sCfg.prefix || "SR").toUpperCase();
+      }
+    }
+
+    function dismissWelcomeSplash() {
+      const splash = document.getElementById("welcomeSplash");
+      if (splash) splash.classList.add("hide");
+    }
+
+    function getSchoolConfig(schoolId) {
+      return SCHOOLS.find(s => s.id === schoolId) || SCHOOLS[0];
+    }
+
+    function getSchoolLabel(schoolId) {
+      return getSchoolConfig(schoolId).label;
+    }
+
+    function getSchoolPrincipalLabel(schoolId) {
+      return getSchoolConfig(schoolId).principalTitle;
+    }
+
+    function getSchoolDefaultPassword(schoolId) {
+      return getSchoolConfig(schoolId).defaultPassword;
+    }
+
+    function getStaffPin(schoolId) {
+      const sch = store.schools?.[schoolId];
+      return (sch && sch.staffPin) ? sch.staffPin : DEFAULT_STAFF_PIN;
+    }
+
+    function getDefaultSubjectPin(schoolId, groupId, subCode) {
+      const sCfg = getSchoolConfig(schoolId);
+      const gCfg = getGroupConfig(groupId);
+      const cleanSub = (subCode || "").trim().toLowerCase().replace(/\s+/g, "");
+      return `${sCfg.prefix}-${gCfg.codeTag}-${cleanSub}2026`;
+    }
+
+    function getDefaultHomeroomPin(schoolId, groupId, sec) {
+      const sCfg = getSchoolConfig(schoolId);
+      const gCfg = getGroupConfig(groupId);
+      const cleanSec = (sec || "a").trim().toLowerCase();
+      return `${sCfg.prefix}-hr-${gCfg.codeTag}-${cleanSec}2026`;
+    }
+
+    function getClassSubjectPin(schoolId, groupId, subCode) {
+      const sch = store.schools?.[schoolId];
+      const key = `${groupId}__${(subCode || "").trim()}`;
+      if (sch && sch.customPins && sch.customPins[key]) return sch.customPins[key];
+      return getDefaultSubjectPin(schoolId, groupId, subCode);
+    }
+
+    function getHomeroomPin(schoolId, groupId, sec) {
+      const sch = store.schools?.[schoolId];
+      const key = `HR__${groupId}__${sec}`;
+      if (sch && sch.customPins && sch.customPins[key]) return sch.customPins[key];
+      return getDefaultHomeroomPin(schoolId, groupId, sec);
+    }
+
+    function isValidHistoryEditCode(schoolId, codeVal, targetCk) {
+      const entered = (codeVal || "").trim();
+      if (!entered) return false;
+      const sch = store.schools?.[schoolId] || currentSchool();
+
+      if (entered === getStaffPin(schoolId)) return true;
+
+      const principalPass = (sch.principalPassword || getSchoolDefaultPassword(schoolId)).trim();
+      if (entered === principalPass) return true;
+
+      const ck = targetCk || (sch.selectedRef ? sch.selectedRef.ck : `${sch.groupId}__${sch.sec}`);
+      const parts = ck.split("__");
+      const grpId = parts[0] || sch.groupId;
+      const sec = parts[1] || sch.sec;
+
+      if (entered === getHomeroomPin(schoolId, grpId, sec)) return true;
+
+      const grpCfg = getGroupConfig(grpId);
+      for (const subCode of grpCfg.subjects) {
+        if (entered === getClassSubjectPin(schoolId, grpId, subCode)) return true;
+      }
+
+      for (const g of CLASS_GROUPS) {
+        for (const s of sectionsForGroup(g.id)) {
+          if (entered === getHomeroomPin(schoolId, g.id, s)) return true;
+        }
+        for (const sub of g.subjects) {
+          if (entered === getClassSubjectPin(schoolId, g.id, sub)) return true;
+        }
+      }
+
+      return false;
+    }
+
+    function persistSessionUnlocks() {
+      try {
+        sessionStorage.setItem(SESSION_UNLOCK_KEY, JSON.stringify({
+          home: sessionUnlockedHomeKey,
+          hr: Array.from(sessionUnlockedHomeroomKeys),
+          principal12: sessionUnlockedPrincipal12Subjects,
+          historyStaff: sessionUnlockedHistoryStaff,
+          archivedYears: Array.from(sessionUnlockedArchivedYears)
+        }));
+      } catch (e) {}
+    }
+
+    function loadSessionUnlocks() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_UNLOCK_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        sessionUnlockedHomeKey = parsed.home || "";
+        sessionUnlockedHomeroomKeys = new Set(Array.isArray(parsed.hr) ? parsed.hr : []);
+        sessionUnlockedPrincipal12Subjects = Boolean(parsed.principal12);
+        sessionUnlockedHistoryStaff = Boolean(parsed.historyStaff);
+        sessionUnlockedArchivedYears = new Set(Array.isArray(parsed.archivedYears) ? parsed.archivedYears : []);
+      } catch (e) {}
+    }
+
+    function clearSessionUnlocks() {
+      sessionUnlockedHomeKey = "";
+      sessionUnlockedHomeroomKeys.clear();
+      sessionUnlockedPrincipal12Subjects = false;
+      sessionUnlockedHistoryStaff = false;
+      sessionUnlockedArchivedYears.clear();
+      try { sessionStorage.removeItem(SESSION_UNLOCK_KEY); } catch (e) {}
+    }
+
+    function getGroupConfig(groupId) {
+      return CLASS_GROUPS.find(g => g.id === groupId) || CLASS_GROUPS[0];
+    }
+
+    function sectionsForGroup(groupId) {
+      const cfg = getGroupConfig(groupId);
+      const arr = [];
+      for (let c = "A".charCodeAt(0); c <= cfg.maxSec.charCodeAt(0); c++) {
+        arr.push(String.fromCharCode(c));
+      }
+      return arr;
+    }
+
+    function emptyAssess() {
+      return { q: "", m: "", a: "", f: "" };
+    }
+
+    function makeRow(no) {
+      return {
+        no: no,
+        name: "",
+        subjectAssess: {},
+        sem1Scores: {},
+        sem2Scores: {},
+        late: 0,
+        conduct: "",
+        note: "",
+        pendingSync: false
+      };
+    }
+
+    function buildYearClassesMap() {
+      const classes = {};
+      CLASS_GROUPS.forEach(grp => {
+        sectionsForGroup(grp.id).forEach(sec => {
+          const rows = [];
+          for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) {
+            rows.push(makeRow(i));
+          }
+          classes[`${grp.id}__${sec}`] = { subject: "", rows: rows };
+        });
+      });
+      return classes;
+    }
+
+    function createEmptySchoolBucket(schoolId) {
+      const years = {};
+      const history = {};
+      ACADEMIC_YEARS.forEach(yr => {
+        years[yr] = buildYearClassesMap();
+        history[yr] = buildYearClassesMap();
+      });
+      return {
+        schoolId: schoolId,
+        academicYear: "2019 ዓ.ም",
+        lockedYears: [],
+        groupId: "9",
+        sec: "A",
+        owner: "School Principal",
+        principalPassword: getSchoolDefaultPassword(schoolId),
+        staffPin: DEFAULT_STAFF_PIN,
+        customPins: {},
+        permClassKey: "9__A",
+        permSubject: "",
+        selectedRef: null,
+        offlineQueue: [],
+        years: years,
+        history: history
+      };
+    }
+
+    function createEmptyStore() {
+      return {
+        activeSchool: "HIGH_SCHOOL",
+        cloudUrl: readPersistedUrlOnly(),
+        schools: {
+          HIGH_SCHOOL: createEmptySchoolBucket("HIGH_SCHOOL"),
+          PREPARATORY: createEmptySchoolBucket("PREPARATORY"),
+          ANTERA_SECONDARY: createEmptySchoolBucket("ANTERA_SECONDARY")
+        }
+      };
+    }
+
+    function normalizeStore(data) {
+      const base = createEmptyStore();
+      const persistedUrl = readPersistedUrlOnly();
+      if (!data || typeof data !== "object" || !data.schools) {
+        if (persistedUrl) base.cloudUrl = persistedUrl;
+        return base;
+      }
+      base.activeSchool = SCHOOLS.some(s => s.id === data.activeSchool) ? data.activeSchool : "HIGH_SCHOOL";
+      base.cloudUrl = cleanUrlValue(data.cloudUrl || "") || persistedUrl || "";
+      SCHOOLS.forEach(s => {
+        if (data.schools[s.id]) {
+          const old = data.schools[s.id];
+          const bucket = Object.assign(createEmptySchoolBucket(s.id), old);
+          bucket.schoolId = s.id;
+          bucket.lockedYears = Array.isArray(old.lockedYears) ? old.lockedYears.filter(y => ACADEMIC_YEARS.includes(y)) : [];
+          bucket.principalPassword = old.principalPassword || getSchoolDefaultPassword(s.id);
+          bucket.staffPin = old.staffPin || DEFAULT_STAFF_PIN;
+          bucket.customPins = (old.customPins && typeof old.customPins === "object") ? old.customPins : {};
+          let yr = old.academicYear || "2019 ዓ.ም";
+          if (!ACADEMIC_YEARS.includes(yr)) yr = "2019 ዓ.ም";
+          bucket.academicYear = yr;
+
+          if (!bucket.years || typeof bucket.years !== "object") bucket.years = {};
+          if (!bucket.history || typeof bucket.history !== "object") bucket.history = {};
+
+          ACADEMIC_YEARS.forEach(y => {
+            if (!bucket.years[y]) bucket.years[y] = buildYearClassesMap();
+            if (!bucket.history[y]) bucket.history[y] = JSON.parse(JSON.stringify(bucket.years[y]));
+          });
+          base.schools[s.id] = bucket;
+        }
+      });
+      return base;
+    }
+
+    /* Merge remote cloud school data with local school data without losing either side's records */
+    function mergeSchoolBucketWithRemote(localBucket, remoteBucket) {
+      if (!remoteBucket || typeof remoteBucket !== "object") return localBucket;
+      const merged = Object.assign(createEmptySchoolBucket(localBucket.schoolId), localBucket);
+
+      if (Array.isArray(remoteBucket.lockedYears)) {
+        const setLocked = new Set(merged.lockedYears || []);
+        remoteBucket.lockedYears.forEach(y => {
+          if (ACADEMIC_YEARS.includes(y)) setLocked.add(y);
+        });
+        merged.lockedYears = Array.from(setLocked);
+      }
+
+      if (remoteBucket.customPins && typeof remoteBucket.customPins === "object") {
+        merged.customPins = Object.assign({}, remoteBucket.customPins, merged.customPins || {});
+      }
+
+      ACADEMIC_YEARS.forEach(yr => {
+        const locY = merged.years?.[yr] || buildYearClassesMap();
+        const remY = remoteBucket.years?.[yr] || {};
+        merged.years[yr] = mergeYearMap(locY, remY);
+
+        const locH = merged.history?.[yr] || buildYearClassesMap();
+        const remH = remoteBucket.history?.[yr] || {};
+        merged.history[yr] = mergeYearMap(locH, remH);
+      });
+
+      return merged;
+    }
+
+    function mergeYearMap(locMap, remMap) {
+      const out = Object.assign({}, locMap);
+      Object.keys(remMap || {}).forEach(ck => {
+        const rCls = remMap[ck];
+        if (!rCls || !Array.isArray(rCls.rows)) return;
+        if (!out[ck]) {
+          out[ck] = { subject: rCls.subject || "", rows: rCls.rows.map((row, idx) => Object.assign(makeRow(idx + 1), row)) };
+          return;
+        }
+        if (!out[ck].subject && rCls.subject) out[ck].subject = rCls.subject;
+        const maxLen = Math.max(out[ck].rows.length, rCls.rows.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (!out[ck].rows[i]) out[ck].rows[i] = makeRow(i + 1);
+          const lRow = out[ck].rows[i];
+          const rRow = rCls.rows[i];
+          if (!rRow) continue;
+          if ((!lRow.name || !lRow.name.trim()) && rRow.name && rRow.name.trim()) {
+            lRow.name = rRow.name;
+          }
+          lRow.sem1Scores = Object.assign({}, rRow.sem1Scores || {}, lRow.sem1Scores || {});
+          lRow.sem2Scores = Object.assign({}, rRow.sem2Scores || {}, lRow.sem2Scores || {});
+
+          const mergedAssess = Object.assign({}, lRow.subjectAssess || {});
+          Object.keys(rRow.subjectAssess || {}).forEach(subKey => {
+            const lSub = mergedAssess[subKey];
+            const rSub = rRow.subjectAssess[subKey];
+            if (!lSub) {
+              mergedAssess[subKey] = Object.assign({}, rSub);
+            } else {
+              mergedAssess[subKey] = {
+                sem1: Object.assign({}, rSub?.sem1 || {}, lSub.sem1 || {}),
+                sem2: Object.assign({}, rSub?.sem2 || {}, lSub.sem2 || {})
+              };
+            }
+          });
+          lRow.subjectAssess = mergedAssess;
+
+          lRow.late = Math.max(Number(lRow.late || 0), Number(rRow.late || 0));
+          if (!lRow.conduct && rRow.conduct) lRow.conduct = rRow.conduct;
+          if (!lRow.note && rRow.note) lRow.note = rRow.note;
+        }
+      });
+      return out;
+    }
+
+    function readWindowBackup() {
+      try {
+        if (!window.name) return null;
+        let jsonPart = window.name;
+        if (jsonPart.startsWith("SR_BK:")) jsonPart = jsonPart.slice(6);
+        const pipeIdx = jsonPart.indexOf("|SR_URL:");
+        if (pipeIdx !== -1) jsonPart = jsonPart.slice(0, pipeIdx);
+        return JSON.parse(jsonPart);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writeWindowBackup(serialized) {
+      try {
+        const urlTag = store.cloudUrl ? `|SR_URL:${store.cloudUrl}|` : "";
+        if (serialized.length < 2000000) window.name = "SR_BK:" + serialized + urlTag;
+      } catch (e) {}
+    }
+
+    function writeIDBBackup(serialized) {
+      try {
+        if (!("indexedDB" in window)) return;
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function () {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = function () {
+          try {
+            const tx = req.result.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).put(serialized, STORAGE_KEY);
+            if (store.cloudUrl) {
+              tx.objectStore(IDB_STORE).put(store.cloudUrl, SAVED_URL_KEY);
+            }
+          } catch (e) {}
+        };
+      } catch (e) {}
+    }
+
+    function loadStore() {
+      let parsed = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) parsed = JSON.parse(raw);
+      } catch (err) {
+        parsed = null;
+      }
+      if (!parsed) parsed = readWindowBackup();
+      const norm = normalizeStore(parsed);
+      if (norm.cloudUrl) {
+        try { localStorage.setItem(SAVED_URL_KEY, norm.cloudUrl); } catch (e) {}
+      }
+      return norm;
+    }
+
+    let store = loadStore();
+
+    function currentSchool() {
+      if (!store.schools[store.activeSchool]) {
+        store.schools[store.activeSchool] = createEmptySchoolBucket(store.activeSchool);
+      }
+      return store.schools[store.activeSchool];
+    }
+
+    function isPastYearLockedByReset(yr, sch) {
+      const target = sch || currentSchool();
+      const yearToCheck = yr || target.academicYear || "2019 ዓ.ም";
+      if (!Array.isArray(target.lockedYears)) return false;
+      if (!target.lockedYears.includes(yearToCheck)) return false;
+      return !sessionUnlockedArchivedYears.has(`${store.activeSchool}__${yearToCheck}`);
+    }
+
+    function lockYearAfterReset(yr, sch) {
+      const target = sch || currentSchool();
+      if (!yr || !ACADEMIC_YEARS.includes(yr)) return;
+      if (!Array.isArray(target.lockedYears)) target.lockedYears = [];
+      if (!target.lockedYears.includes(yr)) {
+        target.lockedYears.push(yr);
+      }
+      sessionUnlockedArchivedYears.delete(`${store.activeSchool}__${yr}`);
+      persistSessionUnlocks();
+    }
+
+    function promptUnlockArchivedYear(tabContext) {
+      const sch = currentSchool();
+      const yr = sch.academicYear || "2019 ዓ.ም";
+      if (!sch.lockedYears || !sch.lockedYears.includes(yr)) return true;
+      if (sessionUnlockedArchivedYears.has(`${store.activeSchool}__${yr}`)) return true;
+
+      const pTitle = getSchoolPrincipalLabel(store.activeSchool);
+      const entered = prompt(`"${yr}" በReset ተቆልፏል። ለመክፈት የ${pTitle} ፓስዋርድ ያስገቡ፡`);
+      if (entered && verifySchoolPrincipalPassword(entered)) {
+        sessionUnlockedArchivedYears.add(`${store.activeSchool}__${yr}`);
+        persistSessionUnlocks();
+        updateArchivedLockBanners();
+        if (tabContext === "subjects") renderSubjects();
+        else renderHome();
+        setGlobalStatus(`የ${pTitle} ፓስዋርድ ተረጋግጧል። "${yr}" ተከፍቷል።`);
+        return true;
+      } else {
+        setGlobalStatus(`ፓስዋርዱ ትክክል አይደለም። "${yr}" ተቆልፎ ቆይቷል (የ${pTitle} ፓስዋርድ ብቻ ይከፍተዋል)።`);
+        return false;
+      }
+    }
+
+    function updateArchivedLockBanners() {
+      const sch = currentSchool();
+      const yr = sch.academicYear || "2019 ዓ.ም";
+      const isLocked = isPastYearLockedByReset(yr, sch);
+      const pTitle = getSchoolPrincipalLabel(store.activeSchool);
+
+      const hBanner = document.getElementById("homeArchivedLockBanner");
+      const hText = document.getElementById("homeArchivedLockText");
+      if (hBanner && hText) {
+        hText.textContent = `🔒 "${yr}" በReset ተቆልፏል (መረጃው በHistory ላይ ተጠብቋል)። ለመክፈት የ${pTitle} ፓስዋርድ ያስገቡ።`;
+        hBanner.classList.toggle("open", isLocked);
+      }
+
+      const sBanner = document.getElementById("subjectsArchivedLockBanner");
+      const sText = document.getElementById("subjectsArchivedLockText");
+      if (sBanner && sText) {
+        sText.textContent = `🔒 "${yr}" በReset ተቆልፏል (መረጃው በHistory ላይ ተጠብቋል)። ለመክፈት የ${pTitle} ፓስዋርድ ያስገቡ።`;
+        sBanner.classList.toggle("open", isLocked);
+      }
+    }
+
+    function getActiveYearClasses(sch) {
+      const target = sch || currentSchool();
+      const yr = target.academicYear || "2019 ዓ.ም";
+      if (!target.years) target.years = {};
+      if (!target.years[yr]) target.years[yr] = buildYearClassesMap();
+      return target.years[yr];
+    }
+
+    function getYearHistoryMap(sch, yr) {
+      const target = sch || currentSchool();
+      const y = yr || target.academicYear || "2019 ዓ.ም";
+      if (!target.history) target.history = {};
+      if (!target.history[y]) target.history[y] = buildYearClassesMap();
+      return target.history[y];
+    }
+
+    function archiveRowToHistory(yr, ck, idx, rowObj, subjectCode) {
+      const sch = currentSchool();
+      const histMap = getYearHistoryMap(sch, yr);
+      if (!histMap[ck]) {
+        const rows = [];
+        for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) rows.push(makeRow(i));
+        histMap[ck] = { subject: subjectCode || "", rows: rows };
+      }
+      while (histMap[ck].rows.length <= idx) {
+        histMap[ck].rows.push(makeRow(histMap[ck].rows.length + 1));
+      }
+      const existing = histMap[ck].rows[idx];
+      existing.no = rowObj.no;
+      if (rowObj.name && rowObj.name.trim() !== "") existing.name = rowObj.name;
+      else if (rowObj.name === "") existing.name = "";
+
+      if (!existing.sem1Scores) existing.sem1Scores = {};
+      if (!existing.sem2Scores) existing.sem2Scores = {};
+      if (!existing.subjectAssess) existing.subjectAssess = {};
+
+      if (subjectCode) {
+        if (rowObj.sem1Scores && rowObj.sem1Scores[subjectCode] !== undefined) {
+          existing.sem1Scores[subjectCode] = rowObj.sem1Scores[subjectCode];
+        } else {
+          delete existing.sem1Scores[subjectCode];
+        }
+        if (rowObj.sem2Scores && rowObj.sem2Scores[subjectCode] !== undefined) {
+          existing.sem2Scores[subjectCode] = rowObj.sem2Scores[subjectCode];
+        } else {
+          delete existing.sem2Scores[subjectCode];
+        }
+        if (rowObj.subjectAssess && rowObj.subjectAssess[subjectCode]) {
+          existing.subjectAssess[subjectCode] = Object.assign({}, rowObj.subjectAssess[subjectCode]);
+        }
+      } else {
+        Object.assign(existing.sem1Scores, rowObj.sem1Scores || {});
+        Object.assign(existing.sem2Scores, rowObj.sem2Scores || {});
+      }
+
+      existing.late = Number(rowObj.late ?? existing.late ?? 0);
+      existing.conduct = rowObj.conduct !== undefined ? rowObj.conduct : (existing.conduct || "");
+      existing.note = rowObj.note !== undefined ? rowObj.note : (existing.note || "");
+    }
+
+    function saveStore() {
+      try {
+        const persistedUrl = readPersistedUrlOnly();
+        if (persistedUrl && !store.cloudUrl) store.cloudUrl = persistedUrl;
+        const serialized = JSON.stringify(store);
+        try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+        if (store.cloudUrl) {
+          try { localStorage.setItem(SAVED_URL_KEY, store.cloudUrl); } catch (e) {}
+        }
+        writeWindowBackup(serialized);
+        writeIDBBackup(serialized);
+      } catch (err) {}
+    }
+
+    function restoreFromIDBIfEmpty() {
+      restoreUrlFromIDBIfMissing();
+      try {
+        if (!("indexedDB" in window)) return;
+        if (localStorage.getItem(STORAGE_KEY)) return;
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function () {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = function () {
+          try {
+            const tx = req.result.transaction(IDB_STORE, "readonly");
+            const getReq = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+            getReq.onsuccess = function () {
+              if (getReq.result) {
+                try {
+                  store = normalizeStore(JSON.parse(getReq.result));
+                  localStorage.setItem(STORAGE_KEY, getReq.result);
+                  refreshAllViews();
+                } catch (e) {}
+              }
+            };
+          } catch (e) {}
+        };
+      } catch (e) {}
+    }
+
+    function setGlobalStatus(msg) {
+      document.getElementById("globalStatus").textContent = msg;
+    }
+
+    function getActiveHomeSubjectCode(cls) {
+      const sch = currentSchool();
+      if (sch.owner === "Subject Teacher") return sch.permSubject || "";
+      return cls.subject || "";
+    }
+
+    function getRowSubjectAssess(r, subCode, semNum) {
+      if (!subCode) return emptyAssess();
+      if (!r.subjectAssess || typeof r.subjectAssess !== "object") r.subjectAssess = {};
+      if (!r.subjectAssess[subCode]) {
+        r.subjectAssess[subCode] = { sem1: emptyAssess(), sem2: emptyAssess() };
+      }
+      const s1 = r.subjectAssess[subCode].sem1 || emptyAssess();
+      const s2 = r.subjectAssess[subCode].sem2 || emptyAssess();
+      if (s1.q === undefined) s1.q = s1.h || "";
+      if (s2.q === undefined) s2.q = s2.h || "";
+      r.subjectAssess[subCode].sem1 = s1;
+      r.subjectAssess[subCode].sem2 = s2;
+      return semNum === 1 ? s1 : s2;
+    }
+
+    function ensureClass(groupId, sec, yearOverride) {
+      const sch = currentSchool();
+      const yr = yearOverride || sch.academicYear || "2019 ዓ.ም";
+      if (!sch.years[yr]) sch.years[yr] = buildYearClassesMap();
+      const yearMap = sch.years[yr];
+      const k = `${groupId}__${sec}`;
+      if (!yearMap[k]) {
+        const rows = [];
+        for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) rows.push(makeRow(i));
+        yearMap[k] = { subject: "", rows: rows };
+      } else if (yearMap[k].rows.length < DEFAULT_CLASS_SIZE) {
+        const rows = yearMap[k].rows;
+        for (let i = rows.length + 1; i <= DEFAULT_CLASS_SIZE; i++) rows.push(makeRow(i));
+      }
+      const activeSub = yearMap[k].subject || "";
+      yearMap[k].rows.forEach(r => {
+        if (!r.subjectAssess || typeof r.subjectAssess !== "object") r.subjectAssess = {};
+        if (!r.sem1Scores || typeof r.sem1Scores !== "object") r.sem1Scores = {};
+        if (!r.sem2Scores || typeof r.sem2Scores !== "object") r.sem2Scores = {};
+        if (activeSub) {
+          getRowSubjectAssess(r, activeSub, 1);
+          getRowSubjectAssess(r, activeSub, 2);
+        }
+      });
+      return yearMap[k];
+    }
+
+    function isSchoolPrincipal() {
+      return currentSchool().owner === "School Principal";
+    }
+
+    function verifySchoolPrincipalPassword(inputVal) {
+      const sch = currentSchool();
+      const entered = (inputVal || "").trim();
+      const expected = (sch.principalPassword || getSchoolDefaultPassword(store.activeSchool)).trim();
+      return entered !== "" && entered === expected;
+    }
+
+    function getCurrentHomeUnlockKey(subCode) {
+      const sch = currentSchool();
+      return `${store.activeSchool}__${sch.groupId}__${sch.sec}__${subCode}`;
+    }
+
+    function isHomeSubjectUnlocked(subCode) {
+      if (!subCode) return false;
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) return false;
+      if (sch.owner === "Subject Teacher") {
+        return sch.permClassKey === `${sch.groupId}__${sch.sec}` && sch.permSubject === subCode;
+      }
+      return sessionUnlockedHomeKey === getCurrentHomeUnlockKey(subCode);
+    }
+
+    function isHomeroomUnlocked() {
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) return false;
+      const curKey = `${sch.groupId}__${sch.sec}`;
+      if (sessionUnlockedPrincipal12Subjects && isSchoolPrincipal()) return true;
+      if (sch.owner === "Homeroom" && sch.permClassKey === curKey) return true;
+      return sessionUnlockedHomeroomKeys.has(`${store.activeSchool}__${curKey}`);
+    }
+
+    function canPrincipalEdit12SubjectScores() {
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) return false;
+      return isSchoolPrincipal() && sessionUnlockedPrincipal12Subjects;
+    }
+
+    function syncHistoryEditLockState() {
+      const unlocked = sessionUnlockedHistoryStaff;
+      document.getElementById("edLate").disabled = !unlocked;
+      document.getElementById("edConduct").disabled = !unlocked;
+      document.getElementById("edNote").disabled = !unlocked;
+    }
+
+    function promptUnlockCurrentHomeSubject() {
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) {
+        promptUnlockArchivedYear("home");
+        return;
+      }
+      const cls = ensureClass(sch.groupId, sch.sec);
+      const subCode = getActiveHomeSubjectCode(cls);
+      if (!subCode) {
+        setGlobalStatus("መጀመሪያ ከ 'Subject' ድሮፕዳውን ትምህርት ምረጥ።");
+        return;
+      }
+      const cfg = getGroupConfig(sch.groupId);
+      const expectedPin = getClassSubjectPin(store.activeSchool, sch.groupId, subCode);
+      const entered = prompt(`${cfg.label} - ${sch.sec} (${subCode.trim()}) የመምህር ኮድ ያስገቡ፡`);
+      if (entered && entered.trim() === expectedPin) {
+        sessionUnlockedHomeKey = getCurrentHomeUnlockKey(subCode);
+        persistSessionUnlocks();
+        renderHome();
+        setGlobalStatus(`${cfg.label} - ${sch.sec} (${subCode.trim()}) ኮድ ተረጋግጧል። Roster ተከፍቷል።`);
+      } else {
+        setGlobalStatus("ኮዱ ትክክል አይደለም ወይም አልገባም።");
+      }
+    }
+
+    function promptUnlockCurrentHomeroom() {
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) {
+        promptUnlockArchivedYear("subjects");
+        return;
+      }
+      const cfg = getGroupConfig(sch.groupId);
+      const expectedHrPin = getHomeroomPin(store.activeSchool, sch.groupId, sch.sec);
+      const entered = prompt(`${cfg.label} - ${sch.sec} የስምጠሪ ኮድ ወይም የርዕሰ መምህር ፓስዋርድ ያስገቡ፡`);
+      if (!entered) {
+        setGlobalStatus("ኮድ ወይም ፓስዋርድ አልገባም።");
+        return;
+      }
+      const trimmed = entered.trim();
+      if (verifySchoolPrincipalPassword(trimmed)) {
+        sessionUnlockedPrincipal12Subjects = true;
+        sessionUnlockedHomeroomKeys.add(`${store.activeSchool}__${sch.groupId}__${sch.sec}`);
+        persistSessionUnlocks();
+        renderSubjects();
+        setGlobalStatus(`የርዕሰ መምህር ፓስዋርድ ተረጋግጧል። ${cfg.label} - ${sch.sec} ስም እና 12 ትምህርቶች ውጤት ኤዲት ማድረግ ይችላሉ።`);
+        return;
+      }
+      if (trimmed === expectedHrPin) {
+        sessionUnlockedHomeroomKeys.add(`${store.activeSchool}__${sch.groupId}__${sch.sec}`);
+        persistSessionUnlocks();
+        renderSubjects();
+        setGlobalStatus(`${cfg.label} - ${sch.sec} የስምጠሪ ኮድ ተረጋግጧል። የተማሪ ስም መጻፍ ይችላሉ።`);
+      } else {
+        setGlobalStatus("ኮዱ ወይም ፓስዋርዱ ትክክል አይደለም።");
+      }
+    }
+
+    function refreshAllViews() {
+      const sch = currentSchool();
+      ensureClass(sch.groupId, sch.sec);
+      syncAllDropdowns();
+      onOwnerChange();
+      onTeacherPinTypeChange();
+      syncHomeInputs();
+      syncSubjectInputs();
+      syncHistoryEditLockState();
+      updateArchivedLockBanners();
+      syncWelcomeScreenFromRoster();
+      renderHome();
+      renderSubjects();
+      renderHistory();
+      renderFailedReport();
+      dirtyTabs = { subjects: false, history: false, failed: false };
+    }
+
+    function onSchoolChange() {
+      flushPendingSave();
+      clearSessionUnlocks();
+      hideTeacherPinsPanel(true);
+      document.getElementById("edName").value = "";
+      document.getElementById("edLate").value = "0";
+      document.getElementById("edConduct").value = "";
+      document.getElementById("edNote").value = "";
+      document.getElementById("staffEditPin").value = "";
+      store.activeSchool = document.getElementById("topSchoolSelect").value;
+      const sch = currentSchool();
+      ensureClass(sch.groupId, sch.sec);
+      saveStore();
+      refreshAllViews();
+      const cfg = getGroupConfig(sch.groupId);
+      setGlobalStatus(`ትምህርት ቤት ተቀይሯል፡ ${getSchoolLabel(store.activeSchool)} — ${sch.academicYear} | ${cfg.label} - ${sch.sec} (ፓስዋርድ/ኮድ ገብቶ Roster ይከፈት)`);
+    }
+
+    function applyAcademicYearSelection(chosenYr) {
+      flushPendingSave();
+      const sch = currentSchool();
+      if (!ACADEMIC_YEARS.includes(chosenYr)) return;
+      sch.academicYear = chosenYr;
+      ensureClass(sch.groupId, sch.sec, chosenYr);
+      saveStore();
+      refreshAllViews();
+      if (isPastYearLockedByReset(chosenYr, sch)) {
+        setGlobalStatus(`"${chosenYr}" በReset ተቆልፏል። ለመክፈት የ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ያስገቡ።`);
+      } else {
+        setGlobalStatus(`የHome ዓመተ ምህረት ወደ "${chosenYr}" ተቀይሯል (${getSchoolLabel(store.activeSchool)})።`);
+      }
+    }
+
+    function onHomeYearChange() {
+      applyAcademicYearSelection(document.getElementById("hYear").value);
+    }
+
+    function onSubjectYearChange() {
+      applyAcademicYearSelection(document.getElementById("sYear").value);
+    }
+
+    function canEditNamesAndStructure() {
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) return false;
+      if (sch.owner === "School Principal") return true;
+      const curKey = `${sch.groupId}__${sch.sec}`;
+      if (sch.owner === "Homeroom") return sch.permClassKey === curKey;
+      return false;
+    }
+
+    function revealTeacherPinsWithPrincipalAuth() {
+      const passVal = document.getElementById("directorAuthPass").value;
+      if (!verifySchoolPrincipalPassword(passVal)) {
+        setGlobalStatus("የርዕሰ መምህር ፓስዋርድ ስላልገባ ወይም ስለተሳሳተ የመምህራን ፓስዋርድ አይታይም።");
+        return;
+      }
+      const panel = document.getElementById("teacherPinsSecretPanel");
+      const sLabel = getSchoolLabel(store.activeSchool);
+      const staffCodeCurrent = getStaffPin(store.activeSchool);
+      const classBlocks = CLASS_GROUPS.map(grp => {
+        const subPins = grp.subjects.map(code =>
+          `<code>${code.trim()}</code>: <code>${getClassSubjectPin(store.activeSchool, grp.id, code)}</code>`
+        ).join(" | ");
+        const hrPins = sectionsForGroup(grp.id).map(sec =>
+          `<code>${grp.id}${sec} HR</code>: <code>${getHomeroomPin(store.activeSchool, grp.id, sec)}</code>`
+        ).join(" | ");
+        return `<div style="margin-top:5px;"><strong>${esc(grp.label)}</strong> — ${subPins}<div style="margin-top:2px;"><em>ስምጠሪ ኮዶች:</em> ${hrPins}</div></div>`;
+      }).join("");
+
+      panel.innerHTML =
+        `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">` +
+          `<strong>የ${esc(sLabel)} የክፍል፣ የትምህርት፣ የስምጠሪ እና የስታፍ ኮዶች (በርዕሰ መምህር ፍቃድ የተከፈተ):</strong>` +
+          `<button type="button" class="b-red" onclick="hideTeacherPinsPanel()">ዝጋ</button>` +
+        `</div>` +
+        `<div style="margin-top:4px;"><strong>የስታፍ ኮድ (ባህሪ/ማርፈድ/ማስታወሻ):</strong> <code>${esc(staffCodeCurrent)}</code></div>` +
+        classBlocks;
+      panel.style.display = "block";
+      setGlobalStatus(`የ${sLabel} ኮዶች ታይተዋል። "ዝጋ" ሲነካ ፓስዋርዱ ይጸዳና ኮዶቹ ይሸፈናሉ።`);
+    }
+
+    function hideTeacherPinsPanel(silent) {
+      const panel = document.getElementById("teacherPinsSecretPanel");
+      if (panel) {
+        panel.innerHTML = "";
+        panel.style.display = "none";
+      }
+      const dirPassInput = document.getElementById("directorAuthPass");
+      if (dirPassInput) dirPassInput.value = "";
+      if (!silent) {
+        setGlobalStatus("የርዕሰ መምህር ፓስዋርድ ተጸድቷል፤ የመምህራን ኮዶችም ተሸፍነዋል።");
+      }
+    }
+
+    function setSchoolStaffPinByPrincipal() {
+      const passVal = document.getElementById("directorAuthPass").value;
+      if (!verifySchoolPrincipalPassword(passVal)) {
+        setGlobalStatus(`የስታፍ ኮድ ለማስቀመጥ የ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ያስገቡ።`);
+        return;
+      }
+      const nextStaffPin = (document.getElementById("principalStaffPinInput").value || "").trim();
+      if (!nextStaffPin) {
+        setGlobalStatus("እባክህ አዲስ ኮድ ጻፍ።");
+        return;
+      }
+      const sch = currentSchool();
+      sch.staffPin = nextStaffPin;
+      document.getElementById("principalStaffPinInput").value = "";
+      saveStore();
+      setGlobalStatus(`የስታፍ ኮድ ወደ "${nextStaffPin}" ተቀይሯል።`);
+    }
+
+    function onTeacherPinTypeChange() {
+      const pinTypeEl = document.getElementById("teacherPinType");
+      if (!pinTypeEl) return;
+      const isHr = pinTypeEl.value === "HR";
+      document.getElementById("subPinClassWrap").style.display = isHr ? "none" : "flex";
+      document.getElementById("subPinSubjectWrap").style.display = isHr ? "none" : "flex";
+      document.getElementById("hrPinClassSecWrap").style.display = isHr ? "flex" : "none";
+    }
+
+    function changeOwnTeacherPin() {
+      const sch = currentSchool();
+      const pinType = document.getElementById("teacherPinType").value;
+      const oldPin = document.getElementById("teacherOldPinInput").value.trim();
+      const newPin = document.getElementById("teacherNewPinInput").value.trim();
+
+      if (!newPin) {
+        setGlobalStatus("እባክህ አዲስ ኮድ ጻፍ።");
+        return;
+      }
+
+      if (!sch.customPins || typeof sch.customPins !== "object") {
+        sch.customPins = {};
+      }
+
+      if (pinType === "HR") {
+        const classSecVal = document.getElementById("hrPinClassSec").value;
+        const parts = classSecVal.split("__");
+        const grpId = parts[0];
+        const sec = parts[1];
+        const cfg = getGroupConfig(grpId);
+        const currentHrPin = getHomeroomPin(store.activeSchool, grpId, sec);
+        if (oldPin !== currentHrPin) {
+          setGlobalStatus(`የአሁኑ የ${cfg.label} - ${sec} ስምጠሪ ኮድ ትክክል አይደለም።`);
+          return;
+        }
+        sch.customPins[`HR__${grpId}__${sec}`] = newPin;
+        document.getElementById("teacherOldPinInput").value = "";
+        document.getElementById("teacherNewPinInput").value = "";
+        saveStore();
+        setGlobalStatus(`${cfg.label} - ${sec} የስምጠሪ ኮድ በተሳካ ሁኔታ ተቀይሯል።`);
+        return;
+      }
+
+      const grpId = document.getElementById("teacherPinClass").value;
+      const subCode = document.getElementById("teacherPinSubject").value;
+      const cfg = getGroupConfig(grpId);
+      const currentSubPin = getClassSubjectPin(store.activeSchool, grpId, subCode);
+      if (oldPin !== currentSubPin) {
+        setGlobalStatus(`የአሁኑ የ${cfg.label} (${subCode.trim()}) የመምህር ኮድ ትክክል አይደለም።`);
+        return;
+      }
+      sch.customPins[`${grpId}__${subCode.trim()}`] = newPin;
+      document.getElementById("teacherOldPinInput").value = "";
+      document.getElementById("teacherNewPinInput").value = "";
+      saveStore();
+      setGlobalStatus(`${cfg.label} (${subCode.trim()}) የመምህር ኮድ በተሳካ ሁኔታ ተቀይሯል።`);
+    }
+
+    function applyPasswordChange(oldPassVal, newPassVal, oldInputId, newInputId) {
+      const sch = currentSchool();
+      if (!verifySchoolPrincipalPassword(oldPassVal)) {
+        setGlobalStatus(`የድሮው ፓስዋርድ ትክክል አይደለም። የ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ያስገቡ።`);
+        return;
+      }
+      const nextPass = (newPassVal || "").trim();
+      if (!nextPass) {
+        setGlobalStatus("እባክህ አዲስ ፓስዋርድ ጻፍ።");
+        return;
+      }
+      sch.principalPassword = nextPass;
+      if (oldInputId) document.getElementById(oldInputId).value = "";
+      if (newInputId) document.getElementById(newInputId).value = "";
+      saveStore();
+      setGlobalStatus(`የ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ በተሳካ ሁኔታ ተቀይሯል።`);
+    }
+
+    function setCustomSchoolPassword() {
+      applyPasswordChange(
+        document.getElementById("yearResetPassword").value,
+        document.getElementById("newTeacherPasswordInput").value,
+        "yearResetPassword",
+        "newTeacherPasswordInput"
+      );
+    }
+
+    function changePasswordFromSync() {
+      applyPasswordChange(
+        document.getElementById("directorAuthPass").value,
+        document.getElementById("syncNewPasswordInput").value,
+        "directorAuthPass",
+        "syncNewPasswordInput"
+      );
+    }
+
+    function fillYearDropdown(el, includeAll, selectedVal) {
+      let html = includeAll ? `<option value="ALL">ሁሉም ዓመታት (2018 - 2025)</option>` : "";
+      ACADEMIC_YEARS.forEach(yr => {
+        html += `<option value="${esc(yr)}">${esc(yr)}</option>`;
+      });
+      el.innerHTML = html;
+      el.value = selectedVal || (includeAll ? "ALL" : "2019 ዓ.ም");
+    }
+
+    function fillSubjectSelect(selectEl, selectedCode) {
+      let html = `<option value="">Subject (ትምህርት ምረጥ)</option>`;
+      html += ALL_SUBJECT_OPTIONS.map(s =>
+        `<option value="${esc(s.code)}">${esc(s.label)}</option>`
+      ).join("");
+      selectEl.innerHTML = html;
+      selectEl.value = selectedCode || "";
+    }
+
+    function fillTeacherPinSubjectSelect(selectEl) {
+      selectEl.innerHTML = ALL_SUBJECT_OPTIONS.map(s =>
+        `<option value="${esc(s.code)}">${esc(s.label)}</option>`
+      ).join("");
+    }
+
+    function fillHrClassSecDropdown(selectEl) {
+      const sch = currentSchool();
+      const opts = [];
+      CLASS_GROUPS.forEach(g => {
+        sectionsForGroup(g.id).forEach(sec => {
+          opts.push(`<option value="${g.id}__${sec}">${g.label} - ${sec} (ስምጠሪ)</option>`);
+        });
+      });
+      selectEl.innerHTML = opts.join("");
+      selectEl.value = `${sch.groupId}__${sch.sec}`;
+    }
+
+    function fillGroupDropdown(el, includeAll) {
+      let html = includeAll ? `<option value="ALL">ሁሉም ክፍሎች (9ኛ - 12ኛ)</option>` : "";
+      CLASS_GROUPS.forEach(g => {
+        html += `<option value="${g.id}">${g.label}</option>`;
+      });
+      el.innerHTML = html;
+    }
+
+    function fillSecDropdown(el, groupId, includeAll) {
+      let html = includeAll ? `<option value="ALL">ሁሉም</option>` : "";
+      sectionsForGroup(groupId).forEach(s => {
+        html += `<option value="${s}">${s}</option>`;
+      });
+      el.innerHTML = html;
+    }
+
+    function fillPermClassDropdown() {
+      const sch = currentSchool();
+      const sel = document.getElementById("permClass");
+      const opts = [];
+      CLASS_GROUPS.forEach(g => {
+        sectionsForGroup(g.id).forEach(sec => {
+          opts.push(`<option value="${g.id}__${sec}">${g.label} - ${sec}</option>`);
+        });
+      });
+      sel.innerHTML = opts.join("");
+      sel.value = sch.permClassKey || "9__A";
+    }
+
+    function applyRoleLockToControls() {
+      const sch = currentSchool();
+      const principal = isSchoolPrincipal();
+      const isSubTeacher = sch.owner === "Subject Teacher";
+      const yearLocked = isPastYearLockedByReset(sch.academicYear, sch);
+
+      document.getElementById("hClass").disabled = !principal;
+      document.getElementById("hSec").disabled = !principal;
+      document.getElementById("hSub").disabled = yearLocked || (!principal && isSubTeacher);
+      document.getElementById("hCountInput").disabled = yearLocked || !canEditNamesAndStructure();
+
+      document.getElementById("sClass").disabled = !principal;
+      document.getElementById("sSec").disabled = !principal;
+      document.getElementById("sCountInput").disabled = yearLocked || !canEditNamesAndStructure();
+    }
+
+    function formatActiveOwnerLabel(sch) {
+      const pName = getSchoolPrincipalLabel(store.activeSchool);
+      if (sch.owner === "School Principal") return `Owner: ${pName}`;
+      if (sch.owner === "Subject Teacher") return `Owner: ${sch.owner} [${sch.permClassKey.replace("__", " - ")} | ${(sch.permSubject || "Subject").trim()} ብቻ]`;
+      if (sch.owner === "Homeroom") return `Owner: ${sch.owner} [${sch.permClassKey.replace("__", " - ")}]`;
+      return `Owner: ${sch.owner}`;
+    }
+
+    function syncAllDropdowns() {
+      const sch = currentSchool();
+      const cls = ensureClass(sch.groupId, sch.sec);
+
+      document.getElementById("topSchoolSelect").value = store.activeSchool;
+
+      fillYearDropdown(document.getElementById("hYear"), false, sch.academicYear);
+      fillGroupDropdown(document.getElementById("hClass"), false);
+      document.getElementById("hClass").value = sch.groupId;
+      fillSecDropdown(document.getElementById("hSec"), sch.groupId, false);
+      document.getElementById("hSec").value = sch.sec;
+      const activeSub = getActiveHomeSubjectCode(cls);
+      fillSubjectSelect(document.getElementById("hSub"), activeSub);
+
+      fillYearDropdown(document.getElementById("sYear"), false, sch.academicYear);
+      fillGroupDropdown(document.getElementById("sClass"), false);
+      document.getElementById("sClass").value = sch.groupId;
+      fillSecDropdown(document.getElementById("sSec"), sch.groupId, false);
+      document.getElementById("sSec").value = sch.sec;
+
+      fillYearDropdown(document.getElementById("hisYear"), false, sch.academicYear || "2019 ዓ.ም");
+      fillGroupDropdown(document.getElementById("hisClass"), true);
+      document.getElementById("hisClass").value = "ALL";
+      fillSecDropdown(document.getElementById("hisSec"), "9", true);
+      document.getElementById("hisSec").value = "ALL";
+
+      fillYearDropdown(document.getElementById("fYear"), true, "ALL");
+      fillGroupDropdown(document.getElementById("fClass"), true);
+      document.getElementById("fClass").value = "ALL";
+      fillSecDropdown(document.getElementById("fSec"), "9", true);
+      document.getElementById("fSec").value = "ALL";
+
+      fillGroupDropdown(document.getElementById("teacherPinClass"), false);
+      document.getElementById("teacherPinClass").value = sch.groupId;
+      fillTeacherPinSubjectSelect(document.getElementById("teacherPinSubject"));
+      fillHrClassSecDropdown(document.getElementById("hrPinClassSec"));
+
+      fillPermClassDropdown();
+      fillSubjectSelect(document.getElementById("permSubject"), sch.permSubject || "");
+      document.getElementById("ownerSelect").value = sch.owner;
+
+      const persistedUrl = cleanUrlValue(store.cloudUrl || "") || readPersistedUrlOnly();
+      if (persistedUrl) store.cloudUrl = persistedUrl;
+      const urlInp = document.getElementById("cloudUrlInput");
+      if (urlInp && (persistedUrl || !urlInp.value)) {
+        urlInp.value = persistedUrl;
+      }
+
+      applyRoleLockToControls();
+      updateHeaderBadges();
+    }
+
+    function updateHeaderBadges() {
+      const online = navigator.onLine;
+      const netBadge = document.getElementById("netStatusBadge");
+      if (netBadge) {
+        netBadge.textContent = online ? "Online Service" : "Offline Service";
+        netBadge.className = `net-pill ${online ? "net-on" : "net-off"}`;
+      }
+
+      const sch = currentSchool();
+      const cfg = getGroupConfig(sch.groupId);
+      const lockTag = isPastYearLockedByReset(sch.academicYear, sch) ? " [🔒 የተቆለፈ]" : "";
+      document.getElementById("schoolBadge").textContent = `School: ${getSchoolLabel(store.activeSchool)}`;
+      document.getElementById("activeLabel").textContent = `${sch.academicYear}${lockTag} | ክፍል: ${cfg.label} - ${sch.sec}`;
+      document.getElementById("ownerBadge").textContent = formatActiveOwnerLabel(sch);
+      syncWelcomeScreenFromRoster();
+    }
+
+    function applySheetTheme(tab) {
+      const sheetEl = document.getElementById("mainSheet");
+      sheetEl.classList.remove("theme-history", "theme-failed");
+      if (tab === "history") sheetEl.classList.add("theme-history");
+      if (tab === "failed") sheetEl.classList.add("theme-failed");
+    }
+
+    function onClassChange(which) {
+      if (!isSchoolPrincipal()) {
+        setGlobalStatus(`ክፍል መቀየር የሚችለው ${getSchoolPrincipalLabel(store.activeSchool)} ብቻ ነው።`);
+        syncAllDropdowns();
+        return;
+      }
+      flushPendingSave();
+      sessionUnlockedHomeKey = "";
+      const sch = currentSchool();
+      const selId = which === "home" ? "hClass" : "sClass";
+      const secId = which === "home" ? "hSec" : "sSec";
+      sch.groupId = document.getElementById(selId).value;
+      fillSecDropdown(document.getElementById(secId), sch.groupId, false);
+      sch.sec = document.getElementById(secId).value;
+      ensureClass(sch.groupId, sch.sec);
+      persistSessionUnlocks();
+      saveStore();
+      refreshAllViews();
+      if (which === "subjects" && !isPastYearLockedByReset(sch.academicYear, sch) && !isHomeroomUnlocked()) {
+        promptUnlockCurrentHomeroom();
+      }
+    }
+
+    function onSecChange(which) {
+      if (!isSchoolPrincipal()) {
+        setGlobalStatus(`ሴክሽን መቀየር የሚችለው ${getSchoolPrincipalLabel(store.activeSchool)} ብቻ ነው።`);
+        syncAllDropdowns();
+        return;
+      }
+      flushPendingSave();
+      sessionUnlockedHomeKey = "";
+      const sch = currentSchool();
+      const secId = which === "home" ? "hSec" : "sSec";
+      sch.sec = document.getElementById(secId).value;
+      ensureClass(sch.groupId, sch.sec);
+      persistSessionUnlocks();
+      saveStore();
+      refreshAllViews();
+      if (which === "subjects" && !isPastYearLockedByReset(sch.academicYear, sch) && !isHomeroomUnlocked()) {
+        promptUnlockCurrentHomeroom();
+      }
+    }
+
+    function onHistoryFilterChange() {
+      const gVal = document.getElementById("hisClass").value;
+      fillSecDropdown(document.getElementById("hisSec"), gVal === "ALL" ? "9" : gVal, true);
+      renderHistory();
+    }
+
+    function onFailedFilterChange() {
+      const gVal = document.getElementById("fClass").value;
+      fillSecDropdown(document.getElementById("fSec"), gVal === "ALL" ? "9" : gVal, true);
+      renderFailedReport();
+    }
+
+    function switchTab(tab) {
+      flushPendingSave();
+      saveCloudUrl();
+      if (tab !== "history" && sessionUnlockedHistoryStaff) {
+        sessionUnlockedHistoryStaff = false;
+        persistSessionUnlocks();
+      }
+
+      ["home", "subjects", "history", "failed", "sync"].forEach(t => {
+        document.getElementById(`page-${t}`).classList.toggle("active", t === tab);
+        document.getElementById(`tab-${t}`).classList.toggle("active", t === tab);
+      });
+      applySheetTheme(tab);
+      const titles = {
+        home: "የመምህር ሮስተር — 1ኛ & 2ኛ ሴሚስተር (Home)",
+        subjects: "የ12 ትምህርቶች ድምር፣ አማካኝ እና ደረጃ (12 Subjects)",
+        history: "የዓመታት ሂስትሪ — ያለፉና የወደቁ ተማሪዎች (History)",
+        failed: "በየዓመቱ የወደቁ ተማሪዎች — መጠንና ዝርዝር (Failed)",
+        sync: "Owner፣ የፓስዋርድ መቀየሪያ እና ኦንላይን ሲንክ (Sync)"
+      };
+      document.getElementById("pageTitle").textContent = titles[tab];
+      syncHistoryEditLockState();
+      updateArchivedLockBanners();
+      if (tab === "home") { syncHomeInputs(); renderHome(); }
+      if (tab === "subjects") {
+        syncSubjectInputs();
+        renderSubjects();
+        dirtyTabs.subjects = false;
+      }
+      if (tab === "history") {
+        if (!document.getElementById("edLate").value) document.getElementById("edLate").value = "0";
+        renderHistory();
+        dirtyTabs.history = false;
+      }
+      if (tab === "failed") {
+        renderFailedReport();
+        dirtyTabs.failed = false;
+      }
+      if (tab === "sync") {
+        const persistedUrl = cleanUrlValue(store.cloudUrl || "") || readPersistedUrlOnly();
+        const urlInp = document.getElementById("cloudUrlInput");
+        if (urlInp) {
+          if (persistedUrl) urlInp.value = persistedUrl;
+          else if (!urlInp.value) urlInp.value = "";
+        }
+      }
+    }
+
+    function toggleDrawer(id) {
+      document.getElementById(id).classList.toggle("open");
+    }
+
+    function toNum(v, max) {
+      if (v === "" || v === null || v === undefined) return null;
+      let n = parseFloat(v);
+      if (Number.isNaN(n)) return null;
+      if (n < 0) n = 0;
+      if (typeof max === "number" && n > max) n = max;
+      return n;
+    }
+
+    function calcAssessSem(ass) {
+      const qVal = ass?.q !== undefined ? ass.q : (ass?.h || "");
+      const hasAny = ass && (qVal !== "" || ass.m !== "" || ass.a !== "" || ass.f !== "");
+      const total = +(
+        (toNum(qVal, 10) ?? 0) +
+        (toNum(ass?.m, 15) ?? 0) +
+        (toNum(ass?.a, 15) ?? 0) +
+        (toNum(ass?.f, 60) ?? 0)
+      ).toFixed(2);
+      return { total: total, hasAny: hasAny };
+    }
+
+    function calcHomeRowForSubject(r, subCode) {
+      if (!subCode) {
+        return {
+          a1: { total: 0, hasAny: false },
+          a2: { total: 0, hasAny: false },
+          hasBoth: false,
+          finalAvg: null,
+          rankScore: 0,
+          hasAny: r.name.trim() !== ""
+        };
+      }
+      const s1 = getRowSubjectAssess(r, subCode, 1);
+      const s2 = getRowSubjectAssess(r, subCode, 2);
+      const a1 = calcAssessSem(s1);
+      const a2 = calcAssessSem(s2);
+      const hasName = r.name.trim() !== "";
+      const hasBoth = a1.hasAny && a2.hasAny;
+      const hasAny = hasName || a1.hasAny || a2.hasAny;
+      const finalAvg = hasBoth ? +((a1.total + a2.total) / 2).toFixed(2) : null;
+      const rankScore = hasBoth
+        ? finalAvg
+        : (a1.hasAny ? a1.total : (a2.hasAny ? a2.total : 0));
+      return { a1: a1, a2: a2, hasBoth: hasBoth, finalAvg: finalAvg, rankScore: rankScore, hasAny: hasAny };
+    }
+
+    function syncHomeRowToRoster(cls, r, rowIdx) {
+      const sch = currentSchool();
+      const subCode = getActiveHomeSubjectCode(cls);
+      if (subCode) {
+        const s1 = getRowSubjectAssess(r, subCode, 1);
+        const s2 = getRowSubjectAssess(r, subCode, 2);
+        const a1 = calcAssessSem(s1);
+        const a2 = calcAssessSem(s2);
+
+        if (a1.hasAny) r.sem1Scores[subCode] = String(a1.total);
+        else delete r.sem1Scores[subCode];
+
+        if (a2.hasAny) r.sem2Scores[subCode] = String(a2.total);
+        else delete r.sem2Scores[subCode];
+      }
+
+      const ck = `${sch.groupId}__${sch.sec}`;
+      archiveRowToHistory(sch.academicYear, ck, rowIdx, r, subCode);
+    }
+
+    function calcSimpleSemStats(scoreMap, subjectCodes) {
+      let sum = 0;
+      let count = 0;
+      subjectCodes.forEach(code => {
+        const val = toNum(scoreMap?.[code], 100);
+        if (val !== null) {
+          sum += val;
+          count += 1;
+        }
+      });
+      const roundedSum = +sum.toFixed(2);
+      const avg = count > 0 ? +(roundedSum / count).toFixed(2) : 0;
+      return { sum: roundedSum, avg: avg, count: count };
+    }
+
+    function calcStudentFullStats(r, subjectCodes) {
+      const s1 = calcSimpleSemStats(r.sem1Scores, subjectCodes);
+      const s2 = calcSimpleSemStats(r.sem2Scores, subjectCodes);
+
+      const subFinals = {};
+      const failedSubjects = [];
+      let finalSum = 0;
+      let finalCount = 0;
+      let failSubCount = 0;
+
+      subjectCodes.forEach(code => {
+        const v1 = toNum(r.sem1Scores?.[code], 100);
+        const v2 = toNum(r.sem2Scores?.[code], 100);
+
+        if (v1 !== null && v2 !== null) {
+          const fVal = +((v1 + v2) / 2).toFixed(2);
+          subFinals[code] = fVal;
+          finalSum += fVal;
+          finalCount += 1;
+          if (fVal < 50) {
+            failSubCount += 1;
+            failedSubjects.push(`${code.trim()} (${fVal.toFixed(1)})`);
+          }
+        }
+      });
+
+      const roundedFinalSum = +finalSum.toFixed(2);
+      const finalAvg = finalCount > 0 ? +(roundedFinalSum / finalCount).toFixed(2) : 0;
+      const hasAny = r.name.trim() !== "" || s1.count > 0 || s2.count > 0 || finalCount > 0;
+
+      return {
+        s1: s1,
+        s2: s2,
+        subFinals: subFinals,
+        failedSubjects: failedSubjects,
+        finalSum: roundedFinalSum,
+        finalAvg: finalAvg,
+        finalCount: finalCount,
+        failSubCount: failSubCount,
+        hasAny: hasAny
+      };
+    }
+
+    function evaluatePassFail(stats, passMark, allowedFailSubs) {
+      const hasFinal = stats.finalCount > 0;
+      const avgToCheck = hasFinal ? stats.finalAvg : stats.s1.avg;
+      const failSubsToCheck = hasFinal ? stats.failSubCount : 0;
+      const subFail = failSubsToCheck > allowedFailSubs;
+      const avgFail = avgToCheck < passMark;
+
+      if (!subFail && !avgFail) return { passed: true, label: "Pass", reason: "" };
+      if (subFail && !avgFail) return { passed: false, label: `Fail (ቅብ ${failSubsToCheck} > ${allowedFailSubs})`, reason: `ቅብ ${failSubsToCheck} (> ${allowedFailSubs})` };
+      if (!subFail && avgFail) return { passed: false, label: `Fail (Avg < ${passMark})`, reason: `አማካይ ${avgToCheck.toFixed(2)}% (< ${passMark}%)` };
+      return { passed: false, label: `Fail (Avg & ቅብ ${failSubsToCheck})`, reason: `አማካይ ${avgToCheck.toFixed(2)}% & ቅብ ${failSubsToCheck}` };
+    }
+
+    function calcRanks(list, getter) {
+      const sorted = [...list].sort((a, b) => getter(b) - getter(a));
+      let rk = 0;
+      let prev = null;
+      const map = new Map();
+      sorted.forEach((item, i) => {
+        const val = getter(item);
+        if (val !== prev) {
+          rk = i + 1;
+          prev = val;
+        }
+        map.set(item.no, rk);
+      });
+      return map;
+    }
+
+    function syncHomeInputs() {
+      const sch = currentSchool();
+      const cls = ensureClass(sch.groupId, sch.sec);
+      fillSubjectSelect(document.getElementById("hSub"), getActiveHomeSubjectCode(cls));
+      document.getElementById("hCountInput").value = cls.rows.length;
+    }
+
+    function syncSubjectInputs() {
+      const sch = currentSchool();
+      const cls = ensureClass(sch.groupId, sch.sec);
+      document.getElementById("sCountInput").value = cls.rows.length;
+    }
+
+    function saveSubject() {
+      flushPendingSave();
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) {
+        syncHomeInputs();
+        promptUnlockArchivedYear("home");
+        return;
+      }
+      const cls = ensureClass(sch.groupId, sch.sec);
+      const chosen = document.getElementById("hSub").value;
+      const prevSub = getActiveHomeSubjectCode(cls);
+
+      if (chosen === "") {
+        sessionUnlockedHomeKey = "";
+        persistSessionUnlocks();
+        cls.subject = "";
+        saveStore();
+        renderHome();
+        setGlobalStatus("ትምህርት ወደ 'Subject' ተቀይሯል። ባዶ Roster ነው — ትምህርት መርጠህ ኮድ አስገባ።");
+        return;
+      }
+
+      if (sch.owner === "Subject Teacher" && sch.permSubject !== chosen) {
+        setGlobalStatus(`የፈቃድ ገደብ፡ የተመደብከው ለ"${sch.permSubject.trim()}" ትምህርት ብቻ ነው።`);
+        syncHomeInputs();
+        return;
+      }
+
+      if (chosen !== prevSub) {
+        sessionUnlockedHomeKey = "";
+        persistSessionUnlocks();
+      }
+
+      cls.subject = chosen;
+      saveStore();
+
+      if (!isHomeSubjectUnlocked(chosen)) {
+        const cfg = getGroupConfig(sch.groupId);
+        const expectedPin = getClassSubjectPin(store.activeSchool, sch.groupId, chosen);
+        const entered = prompt(`${cfg.label} - ${sch.sec} (${chosen.trim()}) የመምህር ኮድ ያስገቡ፡`);
+        if (entered && entered.trim() === expectedPin) {
+          sessionUnlockedHomeKey = getCurrentHomeUnlockKey(chosen);
+          persistSessionUnlocks();
+          setGlobalStatus(`${cfg.label} - ${sch.sec} (${chosen.trim()}) ኮድ ተረጋግጧል። Roster ተከፍቷል።`);
+        } else {
+          setGlobalStatus(`የ${cfg.label} - ${sch.sec} (${chosen.trim()}) ኮድ ስላልገባ Roster ባዶ ሆኖ ተደብቋል።`);
+        }
+      }
+
+      renderHome();
+    }
+
+    function applyStudentCount(which) {
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) {
+        promptUnlockArchivedYear(which);
+        return;
+      }
+      if (which === "subjects" && !isHomeroomUnlocked()) {
+        promptUnlockCurrentHomeroom();
+        return;
+      }
+      if (!canEditNamesAndStructure()) {
+        setGlobalStatus(`የተማሪ ብዛት ማስተካከል የሚችሉት ${getSchoolPrincipalLabel(store.activeSchool)} ወይም Homeroom ብቻ ናቸው።`);
+        return;
+      }
+      const cls = ensureClass(sch.groupId, sch.sec);
+      const inputId = which === "home" ? "hCountInput" : "sCountInput";
+      const rawTarget = parseInt(document.getElementById(inputId).value, 10) || DEFAULT_CLASS_SIZE;
+      const target = Math.max(DEFAULT_CLASS_SIZE, Math.min(150, rawTarget));
+      document.getElementById(inputId).value = target;
+
+      if (target > cls.rows.length) {
+        for (let i = cls.rows.length + 1; i <= target; i++) cls.rows.push(makeRow(i));
+      } else if (target < cls.rows.length) {
+        cls.rows = cls.rows.slice(0, target);
+      }
+      cls.rows.forEach((r, idx) => { r.no = idx + 1; });
+      saveStore();
+      syncHomeInputs();
+      syncSubjectInputs();
+      renderHome();
+      renderSubjects();
+      setGlobalStatus(`የተማሪ ረድፍ ብዛት ወደ ${target} ተስተካክሏል።`);
+    }
+
+    function addStudentRow(which) {
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) {
+        promptUnlockArchivedYear(which);
+        return;
+      }
+      if (which === "subjects" && !isHomeroomUnlocked()) {
+        promptUnlockCurrentHomeroom();
+        return;
+      }
+      if (!canEditNamesAndStructure()) {
+        setGlobalStatus(`አዲስ ተማሪ መጨመር የሚችሉት ${getSchoolPrincipalLabel(store.activeSchool)} ወይም Homeroom ብቻ ናቸው።`);
+        return;
+      }
+      const cls = ensureClass(sch.groupId, sch.sec);
+      cls.rows.push(makeRow(cls.rows.length + 1));
+      saveStore();
+      syncHomeInputs();
+      syncSubjectInputs();
+      renderHome();
+      renderSubjects();
+    }
+
+    /* Reset ONLY Home/Live roster data & automatically lock that reset year; preserve History, Failed, and Passwords */
+    function passwordResetCurrentClassScores() {
+      const passVal = document.getElementById("yearResetPassword").value;
+      if (!verifySchoolPrincipalPassword(passVal)) {
+        setGlobalStatus("ፓስዋርዱ ትክክል አይደለም።");
+        return;
+      }
+      const ok = confirm("የHome የዚህን ክፍል ውጤት ማጽዳት እና ይህን ዓመት መቆለፍ እርግጠኛ ነህ? (History፣ Failed እና ፓስዋርድ አይጠፉም)");
+      if (!ok) return;
+      const sch = currentSchool();
+      const targetYear = sch.academicYear;
+      const cls = ensureClass(sch.groupId, sch.sec, targetYear);
+      cls.rows.forEach(r => {
+        r.subjectAssess = {};
+        r.sem1Scores = {};
+        r.sem2Scores = {};
+      });
+      lockYearAfterReset(targetYear, sch);
+      document.getElementById("yearResetPassword").value = "";
+      saveStore();
+      refreshAllViews();
+      setGlobalStatus(`የHome (${targetYear}) የክፍል ውጤት ተጸድቷል እና "${targetYear}" በራሱ ተቆልፏል (በ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ብቻ ይከፈታል)።`);
+    }
+
+    function passwordResetCurrentClassFull() {
+      const passVal = document.getElementById("yearResetPassword").value;
+      if (!verifySchoolPrincipalPassword(passVal)) {
+        setGlobalStatus("ፓስዋርዱ ትክክል አይደለም።");
+        return;
+      }
+      const sch = currentSchool();
+      const targetYear = sch.academicYear;
+      const cfg = getGroupConfig(sch.groupId);
+      const ok = confirm(`የHome (${targetYear}) ${cfg.label} - ${sch.sec} ስምና ውጤት ማጽዳት እና ይህን ዓመት መቆለፍ እርግጠኛ ነህ? (History፣ Failed እና ፓስዋርድ አይጠፉም)`);
+      if (!ok) return;
+      const yearMap = getActiveYearClasses(sch);
+      const rows = [];
+      for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) rows.push(makeRow(i));
+      yearMap[`${sch.groupId}__${sch.sec}`] = { subject: "", rows: rows };
+      lockYearAfterReset(targetYear, sch);
+      document.getElementById("yearResetPassword").value = "";
+      saveStore();
+      refreshAllViews();
+      setGlobalStatus(`የHome (${targetYear}) ${cfg.label} - ${sch.sec} ተጸድቷል እና "${targetYear}" በራሱ ተቆልፏል (በ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ብቻ ይከፈታል)።`);
+    }
+
+    function passwordResetAllSchoolClassesFull() {
+      const passVal = document.getElementById("yearResetPassword").value;
+      if (!verifySchoolPrincipalPassword(passVal)) {
+        setGlobalStatus("ፓስዋርዱ ትክክል አይደለም።");
+        return;
+      }
+      const sch = currentSchool();
+      const targetYear = sch.academicYear;
+      const ok = confirm(`የHome (${targetYear}) ክፍሎችን ማጽዳት እና "${targetYear}"ን በራሱ መቆለፍ እርግጠኛ ነህ? (History፣ Failed እና ፓስዋርድ አልተነኩም)`);
+      if (!ok) return;
+      const yearMap = getActiveYearClasses(sch);
+      Object.keys(yearMap).forEach(k => {
+        const rows = [];
+        for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) rows.push(makeRow(i));
+        yearMap[k].rows = rows;
+        yearMap[k].subject = "";
+      });
+      lockYearAfterReset(targetYear, sch);
+      document.getElementById("yearResetPassword").value = "";
+      saveStore();
+      refreshAllViews();
+      setGlobalStatus(`የHome (${targetYear}) ክፍሎች ተጸድተዋል እና "${targetYear}" በራሱ ተቆልፏል (በ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ብቻ ይከፈታል)።`);
+    }
+
+    /* Fast single-row DOM update while typing in Home */
+    function updateSingleHomeRowFast(rowIdx, cls, subCode) {
+      const r = cls.rows[rowIdx];
+      if (!r) return;
+      const c = calcHomeRowForSubject(r, subCode);
+      const cut = parseFloat(document.getElementById("hTutCut").value) || 55;
+
+      const t1El = document.getElementById(`ht1-${rowIdx}`);
+      const t2El = document.getElementById(`ht2-${rowIdx}`);
+      const finAvgEl = document.getElementById(`hfinavg-${rowIdx}`);
+      const stEl = document.getElementById(`hst-${rowIdx}`);
+
+      if (t1El) t1El.textContent = c.a1.hasAny ? c.a1.total.toFixed(2) : "";
+      if (t2El) t2El.textContent = c.a2.hasAny ? c.a2.total.toFixed(2) : "";
+      if (finAvgEl) finAvgEl.textContent = c.hasBoth ? c.finalAvg.toFixed(2) : "";
+
+      if (stEl) {
+        if (!c.hasAny || (!c.a1.hasAny && !c.a2.hasAny)) {
+          stEl.textContent = "";
+          stEl.className = "";
+        } else if (c.rankScore < cut) {
+          stEl.textContent = "ቲቶሪያል";
+          stEl.className = "tut-flag";
+        } else {
+          stEl.textContent = "ጥሩ";
+          stEl.className = "pass-flag";
+        }
+      }
+    }
+
+    function onHomeNameInput(rowIdx, val) {
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) {
+        promptUnlockArchivedYear("home");
+        renderHome();
+        return;
+      }
+      const cls = ensureClass(sch.groupId, sch.sec);
+      const subCode = getActiveHomeSubjectCode(cls);
+      if (!isHomeSubjectUnlocked(subCode)) {
+        promptUnlockCurrentHomeSubject();
+        renderHome();
+        return;
+      }
+      if (!canEditNamesAndStructure()) {
+        setGlobalStatus(`የተማሪ ስም መቀየር የሚችሉት ${getSchoolPrincipalLabel(store.activeSchool)} ወይም Homeroom ብቻ ናቸው።`);
+        renderHome();
+        return;
+      }
+      if (cls.rows[rowIdx]) {
+        cls.rows[rowIdx].name = val;
+        archiveRowToHistory(sch.academicYear, `${sch.groupId}__${sch.sec}`, rowIdx, cls.rows[rowIdx], subCode);
+        markOtherTabsDirty();
+        scheduleSaveStore();
+        scheduleHomeSummaryRefresh();
+      }
+    }
+
+    function onHomeSemInput(rowIdx, semNum, field, val, max, inputEl) {
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) {
+        if (inputEl) inputEl.value = "";
+        promptUnlockArchivedYear("home");
+        return;
+      }
+      const cls = ensureClass(sch.groupId, sch.sec);
+      const subCode = getActiveHomeSubjectCode(cls);
+      if (!isHomeSubjectUnlocked(subCode)) {
+        if (inputEl) inputEl.value = "";
+        promptUnlockCurrentHomeSubject();
+        return;
+      }
+
+      const r = cls.rows[rowIdx];
+      if (!r) return;
+      if (val !== "" && typeof max === "number") {
+        const n = parseFloat(val);
+        if (!Number.isNaN(n) && n > max) {
+          val = String(max);
+          if (inputEl) inputEl.value = val;
+        }
+      }
+      const semObj = getRowSubjectAssess(r, subCode, semNum);
+      semObj[field] = val;
+      syncHomeRowToRoster(cls, r, rowIdx);
+      updateSingleHomeRowFast(rowIdx, cls, subCode);
+      markOtherTabsDirty();
+      scheduleSaveStore();
+      scheduleHomeSummaryRefresh();
+    }
+
+    function refreshHomeComputedCells() {
+      const sch = currentSchool();
+      const cls = ensureClass(sch.groupId, sch.sec);
+      const subCode = getActiveHomeSubjectCode(cls);
+      const subDisplay = subCode ? subCode.trim() : "Subject";
+      const unlocked = isHomeSubjectUnlocked(subCode);
+      const cut = parseFloat(document.getElementById("hTutCut").value) || 55;
+
+      const list = cls.rows.map(r => ({ no: r.no, name: r.name, calc: calcHomeRowForSubject(r, subCode) }));
+      const active = unlocked ? list.filter(x => x.calc.hasAny && (x.calc.a1.hasAny || x.calc.a2.hasAny)) : [];
+      const rMap = calcRanks(active, x => x.calc.rankScore);
+      const tut = active.filter(x => x.calc.rankScore < cut).sort((a, b) => a.calc.rankScore - b.calc.rankScore);
+      const top = [...active].sort((a, b) => b.calc.rankScore - a.calc.rankScore);
+
+      document.getElementById("hSummary").innerHTML =
+        `<span><strong>ዓ.ም:</strong> ${esc(sch.academicYear)}</span>` +
+        `<span><strong>ትምህርት:</strong> ${subDisplay}</span>` +
+        `<span><strong>ጠቅላላ መስመር:</strong> ${cls.rows.length}</span>` +
+        `<span><strong>የተሞሉ:</strong> ${unlocked ? active.length : 0}</span>` +
+        `<span><strong>ከፍተኛ ውጤት (ከ100):</strong> ${unlocked && top.length ? Math.max(...top.map(x => Math.max(x.calc.a1.total, x.calc.a2.total))).toFixed(2) : "0.00"}</span>` +
+        `<span><strong>ቲቶሪያል (&lt;${cut}):</strong> ${unlocked ? tut.length : 0}</span>`;
+
+      list.forEach((item, idx) => {
+        const no = item.no;
+        const c = item.calc;
+        const t1El = document.getElementById(`ht1-${idx}`);
+        const t2El = document.getElementById(`ht2-${idx}`);
+        const finAvgEl = document.getElementById(`hfinavg-${idx}`);
+        const rkEl = document.getElementById(`hrk-${idx}`);
+        const stEl = document.getElementById(`hst-${idx}`);
+        if (!t1El) return;
+
+        if (!unlocked) {
+          t1El.textContent = "";
+          t2El.textContent = "";
+          finAvgEl.textContent = "";
+          rkEl.textContent = "";
+          stEl.textContent = "";
+          stEl.className = "";
+          return;
+        }
+
+        t1El.textContent = c.a1.hasAny ? c.a1.total.toFixed(2) : "";
+        t2El.textContent = c.a2.hasAny ? c.a2.total.toFixed(2) : "";
+
+        if (!c.hasAny || (!c.a1.hasAny && !c.a2.hasAny)) {
+          finAvgEl.textContent = "";
+          rkEl.textContent = "";
+          stEl.textContent = "";
+          stEl.className = "";
+        } else {
+          finAvgEl.textContent = c.hasBoth ? c.finalAvg.toFixed(2) : "";
+          rkEl.textContent = `#${rMap.get(no)}`;
+          if (c.rankScore < cut) {
+            stEl.textContent = "ቲቶሪያል";
+            stEl.className = "tut-flag";
+          } else {
+            stEl.textContent = "ጥሩ";
+            stEl.className = "pass-flag";
+          }
+        }
+      });
+
+      const yearLockedMsg = isPastYearLockedByReset(sch.academicYear, sch)
+        ? `<div><strong>🔒 "${esc(sch.academicYear)}" በReset ተቆልፏል:</strong> የ${esc(getSchoolPrincipalLabel(store.activeSchool))} ፓስዋርድ ገብቶ ሲከፈት ብቻ ይታያል (መረጃው በHistory ላይ አለ)።</div>`
+        : `<div><strong>ባዶ Roster:</strong> ፓስዋርድ/ኮድ እስካልገባ ድረስ የ${subDisplay} ስምም ሆነ ውጤት አይታይም። ኮድ ገብቶ ይክፈቱ።</div>`;
+
+      document.getElementById("hLists").innerHTML = unlocked
+        ? (`<div><strong>ከፍተኛ ውጤት (ራንክ - ${subDisplay}):</strong> ${top.length ? top.slice(0, 5).map(x => `#${rMap.get(x.no)} ${x.name || "ተማሪ #" + x.no} (${x.calc.rankScore.toFixed(2)})`).join(" | ") : "የለም"}</div>` +
+           `<div style="margin-top:3px;"><strong>ለቲቶሪያል የሚያስፈልጉ:</strong> ${tut.length ? tut.map(x => `${x.name || "ተማሪ #" + x.no} [Rank #${rMap.get(x.no)}: ${x.calc.rankScore.toFixed(2)}]`).join(", ") : "የለም"}</div>`)
+        : yearLockedMsg;
+    }
+
+    function renderHome() {
+      const sch = currentSchool();
+      const cls = ensureClass(sch.groupId, sch.sec);
+      const subCode = getActiveHomeSubjectCode(cls);
+      const subDisplay = subCode ? subCode.trim() : "Subject";
+      const yearLocked = isPastYearLockedByReset(sch.academicYear, sch);
+      const unlocked = isHomeSubjectUnlocked(subCode);
+      const allowName = (unlocked && canEditNamesAndStructure()) ? "" : "disabled";
+
+      document.getElementById("hThead").innerHTML = `
+        <tr>
+          <th rowspan="2">#</th>
+          <th rowspan="2">የተማሪ ስም</th>
+          <th colspan="5" class="sem1-head">1ኛ ሴሚስተር (${esc(subDisplay)}) — ከ100</th>
+          <th colspan="5" class="sem2-head">2ኛ ሴሚስተር (${esc(subDisplay)}) — ከ100</th>
+          <th colspan="3" class="final-head">Final አማካኝ = (1ኛ + 2ኛ) / 2</th>
+        </tr>
+        <tr>
+          <th class="sem1-head">Quiz (10)</th>
+          <th class="sem1-head">Mid (15)</th>
+          <th class="sem1-head">Assign (15)</th>
+          <th class="sem1-head">Final (60)</th>
+          <th class="sem1-head">1ኛ ድምር</th>
+          <th class="sem2-head">Quiz (10)</th>
+          <th class="sem2-head">Mid (15)</th>
+          <th class="sem2-head">Assign (15)</th>
+          <th class="sem2-head">Final (60)</th>
+          <th class="sem2-head">2ኛ ድምር</th>
+          <th class="final-head">Final አማካኝ</th>
+          <th class="final-head">ራንክ</th>
+          <th class="final-head">ቲቶሪያል</th>
+        </tr>
+      `;
+
+      const tbody = document.getElementById("hTbody");
+      tbody.innerHTML = cls.rows.map((r, idx) => {
+        const a1 = (unlocked && subCode) ? getRowSubjectAssess(r, subCode, 1) : emptyAssess();
+        const a2 = (unlocked && subCode) ? getRowSubjectAssess(r, subCode, 2) : emptyAssess();
+        const q1Val = a1.q !== undefined ? a1.q : (a1.h || "");
+        const q2Val = a2.q !== undefined ? a2.q : (a2.h || "");
+
+        const nameCellHtml = unlocked
+          ? `<input type="text" ${allowName} value="${esc(r.name)}" placeholder="የተማሪ ስም..." oninput="onHomeNameInput(${idx}, this.value)" />`
+          : `<button type="button" class="name-mask-btn" onclick="${yearLocked ? "promptUnlockArchivedYear('home')" : "promptUnlockCurrentHomeSubject()"}">${yearLocked ? "🔒 በርዕሰ መምህር ፓስዋርድ ክፈት" : "🔒 ኮድ አስገባ"}</button>`;
+
+        return `
+          <tr>
+            <td class="no-col">${r.no}</td>
+            <td class="name-col ${!unlocked || allowName ? "locked-cell" : ""}">${nameCellHtml}</td>
+            <td class="score-col"><input type="number" step="any" min="0" max="10" value="${esc(q1Val)}" oninput="onHomeSemInput(${idx}, 1, 'q', this.value, 10, this)" /></td>
+            <td class="score-col"><input type="number" step="any" min="0" max="15" value="${esc(a1.m)}" oninput="onHomeSemInput(${idx}, 1, 'm', this.value, 15, this)" /></td>
+            <td class="score-col"><input type="number" step="any" min="0" max="15" value="${esc(a1.a)}" oninput="onHomeSemInput(${idx}, 1, 'a', this.value, 15, this)" /></td>
+            <td class="score-col"><input type="number" step="any" min="0" max="60" value="${esc(a1.f)}" oninput="onHomeSemInput(${idx}, 1, 'f', this.value, 60, this)" /></td>
+            <td class="sem1-cell" id="ht1-${idx}"></td>
+            <td class="score-col"><input type="number" step="any" min="0" max="10" value="${esc(q2Val)}" oninput="onHomeSemInput(${idx}, 2, 'q', this.value, 10, this)" /></td>
+            <td class="score-col"><input type="number" step="any" min="0" max="15" value="${esc(a2.m)}" oninput="onHomeSemInput(${idx}, 2, 'm', this.value, 15, this)" /></td>
+            <td class="score-col"><input type="number" step="any" min="0" max="15" value="${esc(a2.a)}" oninput="onHomeSemInput(${idx}, 2, 'a', this.value, 15, this)" /></td>
+            <td class="score-col"><input type="number" step="any" min="0" max="60" value="${esc(a2.f)}" oninput="onHomeSemInput(${idx}, 2, 'f', this.value, 60, this)" /></td>
+            <td class="sem2-cell" id="ht2-${idx}"></td>
+            <td class="final-cell" id="hfinavg-${idx}"></td>
+            <td class="out-bold" id="hrk-${idx}"></td>
+            <td id="hst-${idx}"></td>
+          </tr>
+        `;
+      }).join("");
+
+      refreshHomeComputedCells();
+    }
+
+    function updateSingleSubjectRowFast(rowIdx, cls, cfg) {
+      const r = cls.rows[rowIdx];
+      if (!r) return;
+      const st = calcStudentFullStats(r, cfg.subjects);
+      const passMark = parseFloat(document.getElementById("sPassMark").value) || 55;
+      const maxFailSub = parseInt(document.getElementById("sMaxFailSub").value, 10);
+      const allowedFailSubs = Number.isNaN(maxFailSub) ? 4 : maxFailSub;
+
+      cfg.subjects.forEach((code, cIdx) => {
+        const sfEl = document.getElementById(`sfin-${rowIdx}-${cIdx}`);
+        if (sfEl) sfEl.textContent = st.subFinals[code] !== undefined ? st.subFinals[code].toFixed(2) : "";
+      });
+
+      const s1SumEl = document.getElementById(`s1sum-${rowIdx}`);
+      const s2SumEl = document.getElementById(`s2sum-${rowIdx}`);
+      const finSumEl = document.getElementById(`finsum-${rowIdx}`);
+      const finAvgEl = document.getElementById(`finavg-${rowIdx}`);
+      const finFailEl = document.getElementById(`finfail-${rowIdx}`);
+      const finStEl = document.getElementById(`finst-${rowIdx}`);
+
+      if (s1SumEl) s1SumEl.textContent = st.s1.count > 0 ? st.s1.sum.toFixed(2) : "";
+      if (s2SumEl) s2SumEl.textContent = st.s2.count > 0 ? st.s2.sum.toFixed(2) : "";
+
+      if (st.finalCount > 0) {
+        if (finSumEl) finSumEl.textContent = st.finalSum.toFixed(2);
+        if (finAvgEl) finAvgEl.textContent = `${st.finalAvg.toFixed(2)}%`;
+        if (finFailEl) finFailEl.textContent = String(st.failSubCount);
+        if (finStEl) {
+          const verdict = evaluatePassFail(st, passMark, allowedFailSubs);
+          finStEl.textContent = verdict.label;
+          finStEl.className = verdict.passed ? "pass-flag" : "fail-flag";
+        }
+      } else {
+        if (finSumEl) finSumEl.textContent = "";
+        if (finAvgEl) finAvgEl.textContent = "";
+        if (finFailEl) finFailEl.textContent = "";
+        if (finStEl) {
+          finStEl.textContent = "";
+          finStEl.className = "";
+        }
+      }
+    }
+
+    function onSubjectNameInput(rowIdx, val) {
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) {
+        promptUnlockArchivedYear("subjects");
+        renderSubjects();
+        return;
+      }
+      if (!isHomeroomUnlocked()) {
+        promptUnlockCurrentHomeroom();
+        renderSubjects();
+        return;
+      }
+      const cls = ensureClass(sch.groupId, sch.sec);
+      if (cls.rows[rowIdx]) {
+        cls.rows[rowIdx].name = val;
+        const subCode = getActiveHomeSubjectCode(cls);
+        archiveRowToHistory(sch.academicYear, `${sch.groupId}__${sch.sec}`, rowIdx, cls.rows[rowIdx], subCode);
+        markOtherTabsDirty();
+        scheduleSaveStore();
+        scheduleSubjectSummaryRefresh();
+      }
+    }
+
+    function onPrincipal12ScoreInput(rowIdx, semNum, subCode, val, inputEl) {
+      const sch = currentSchool();
+      if (isPastYearLockedByReset(sch.academicYear, sch)) {
+        if (inputEl) inputEl.value = "";
+        promptUnlockArchivedYear("subjects");
+        return;
+      }
+      if (!canPrincipalEdit12SubjectScores()) {
+        if (inputEl) inputEl.value = "";
+        promptUnlockCurrentHomeroom();
+        return;
+      }
+      const cfg = getGroupConfig(sch.groupId);
+      const cls = ensureClass(sch.groupId, sch.sec);
+      const r = cls.rows[rowIdx];
+      if (!r) return;
+
+      let cleanVal = "";
+      if (val !== "") {
+        let n = parseFloat(val);
+        if (Number.isNaN(n)) return;
+        if (n < 0) n = 0;
+        if (n > 100) n = 100;
+        cleanVal = String(n);
+        if (inputEl && inputEl.value !== cleanVal) inputEl.value = cleanVal;
+      }
+
+      if (semNum === 1) {
+        if (cleanVal === "") delete r.sem1Scores[subCode];
+        else r.sem1Scores[subCode] = cleanVal;
+      } else {
+        if (cleanVal === "") delete r.sem2Scores[subCode];
+        else r.sem2Scores[subCode] = cleanVal;
+      }
+
+      const activeSub = getActiveHomeSubjectCode(cls);
+      archiveRowToHistory(sch.academicYear, `${sch.groupId}__${sch.sec}`, rowIdx, r, activeSub);
+      updateSingleSubjectRowFast(rowIdx, cls, cfg);
+      markOtherTabsDirty();
+      scheduleSaveStore();
+      scheduleSubjectSummaryRefresh();
+    }
+
+    function refreshSubjectComputedCells() {
+      const sch = currentSchool();
+      const cfg = getGroupConfig(sch.groupId);
+      const cls = ensureClass(sch.groupId, sch.sec);
+      const unlocked = isHomeroomUnlocked();
+      const passMark = parseFloat(document.getElementById("sPassMark").value) || 55;
+      const maxFailSub = parseInt(document.getElementById("sMaxFailSub").value, 10);
+      const allowedFailSubs = Number.isNaN(maxFailSub) ? 4 : maxFailSub;
+
+      const computedList = cls.rows.map((r, idx) => ({
+        idx: idx,
+        no: r.no,
+        stats: calcStudentFullStats(r, cfg.subjects)
+      }));
+
+      const sem1Active = unlocked ? computedList.filter(x => x.stats.s1.count > 0) : [];
+      const finalActive = unlocked ? computedList.filter(x => x.stats.finalCount > 0) : [];
+      const allActive = unlocked ? computedList.filter(x => x.stats.hasAny && (x.stats.finalCount > 0 || x.stats.s1.count > 0)) : [];
+
+      const sem1Ranks = calcRanks(sem1Active, x => x.stats.s1.avg);
+      const finalRanks = calcRanks(finalActive, x => x.stats.finalAvg);
+
+      const passCnt = allActive.filter(x => evaluatePassFail(x.stats, passMark, allowedFailSubs).passed).length;
+      const failCnt = allActive.length - passCnt;
+
+      document.getElementById("sSummary").innerHTML =
+        `<span><strong>ዓ.ም:</strong> ${esc(sch.academicYear)}</span>` +
+        `<span><strong>ት/ቤት:</strong> ${getSchoolLabel(store.activeSchool)}</span>` +
+        `<span><strong>ክፍል:</strong> ${cfg.label} - ${sch.sec}</span>` +
+        `<span><strong>ማለፊያ አማካኝ:</strong> ${passMark}% (ቅብ ከ ${allowedFailSubs} በላይ &lt;50 ወዳቂ ያደርጋል)</span>` +
+        `<span><strong>Pass:</strong> ${unlocked ? passCnt : 0}</span>` +
+        `<span><strong>Fail:</strong> ${unlocked ? failCnt : 0}</span>`;
+
+      computedList.forEach(item => {
+        const idx = item.idx;
+        const no = item.no;
+        const st = item.stats;
+
+        const s1SumEl = document.getElementById(`s1sum-${idx}`);
+        const s1RkEl = document.getElementById(`s1rk-${idx}`);
+        const s2SumEl = document.getElementById(`s2sum-${idx}`);
+        const finSumEl = document.getElementById(`finsum-${idx}`);
+        const finAvgEl = document.getElementById(`finavg-${idx}`);
+        const finRkEl = document.getElementById(`finrk-${idx}`);
+        const finFailEl = document.getElementById(`finfail-${idx}`);
+        const finStEl = document.getElementById(`finst-${idx}`);
+        if (!s1SumEl) return;
+
+        if (!unlocked) {
+          cfg.subjects.forEach((code, cIdx) => {
+            const sfEl = document.getElementById(`sfin-${idx}-${cIdx}`);
+            if (sfEl) sfEl.textContent = "";
+          });
+          s1SumEl.textContent = "";
+          s1RkEl.textContent = "";
+          s2SumEl.textContent = "";
+          finSumEl.textContent = "";
+          finAvgEl.textContent = "";
+          finRkEl.textContent = "";
+          finFailEl.textContent = "";
+          finStEl.textContent = "";
+          finStEl.className = "";
+          return;
+        }
+
+        cfg.subjects.forEach((code, cIdx) => {
+          const sfEl = document.getElementById(`sfin-${idx}-${cIdx}`);
+          if (sfEl) sfEl.textContent = st.subFinals[code] !== undefined ? st.subFinals[code].toFixed(2) : "";
+        });
+
+        if (st.s1.count > 0) {
+          s1SumEl.textContent = st.s1.sum.toFixed(2);
+          s1RkEl.textContent = `#${sem1Ranks.get(no)}`;
+        } else {
+          s1SumEl.textContent = "";
+          s1RkEl.textContent = "";
+        }
+
+        s2SumEl.textContent = st.s2.count > 0 ? st.s2.sum.toFixed(2) : "";
+
+        if (st.finalCount > 0) {
+          finSumEl.textContent = st.finalSum.toFixed(2);
+          finAvgEl.textContent = `${st.finalAvg.toFixed(2)}%`;
+          finRkEl.textContent = `#${finalRanks.get(no)}`;
+          finFailEl.textContent = String(st.failSubCount);
+
+          const verdict = evaluatePassFail(st, passMark, allowedFailSubs);
+          finStEl.textContent = verdict.label;
+          finStEl.className = verdict.passed ? "pass-flag" : "fail-flag";
+        } else {
+          finSumEl.textContent = "";
+          finAvgEl.textContent = "";
+          finRkEl.textContent = "";
+          finFailEl.textContent = "";
+          finStEl.textContent = "";
+          finStEl.className = "";
+        }
+      });
+    }
+
+    function renderSubjects() {
+      const sch = currentSchool();
+      const cfg = getGroupConfig(sch.groupId);
+      const cls = ensureClass(sch.groupId, sch.sec);
+      const yearLocked = isPastYearLockedByReset(sch.academicYear, sch);
+      const unlocked = isHomeroomUnlocked();
+      const principalEditable = canPrincipalEdit12SubjectScores();
+
+      const s1Cols = cfg.subjects.map(code => `<th class="sem1-head">1ኛ ${esc(code.trim())}</th>`).join("");
+      const s2Cols = cfg.subjects.map(code => `<th class="sem2-head">2ኛ ${esc(code.trim())}</th>`).join("");
+      const finSubCols = cfg.subjects.map(code => `<th class="final-head">Final ${esc(code.trim())}</th>`).join("");
+
+      document.getElementById("sThead").innerHTML = `
+        <tr>
+          <th rowspan="2">#</th>
+          <th rowspan="2">የተማሪ ስም (ስም ጥሪ)</th>
+          <th colspan="${cfg.subjects.length + 2}" class="sem1-head">1ኛ ሴሚስተር (${principalEditable ? "ርዕሰ መምህር ኤዲት" : "ከHome ኦቶማቲክ"})</th>
+          <th colspan="${cfg.subjects.length + 1}" class="sem2-head">2ኛ ሴሚስተር (${principalEditable ? "ርዕሰ መምህር ኤዲት" : "ከHome ኦቶማቲክ"})</th>
+          <th colspan="${cfg.subjects.length + 5}" class="final-head">Final = (1ኛ + 2ኛ) / 2 (ሁለቱም ሲሞሉ ብቻ)</th>
+        </tr>
+        <tr>
+          ${s1Cols}
+          <th class="sem1-head">1ኛ ድምር</th>
+          <th class="sem1-head">1ኛ ደረጃ</th>
+          ${s2Cols}
+          <th class="sem2-head">2ኛ ድምር</th>
+          ${finSubCols}
+          <th class="final-head">ድምር</th>
+          <th class="final-head">አማካኝ</th>
+          <th class="final-head">ደረጃ</th>
+          <th class="final-head">ቅብ (&lt;50)</th>
+          <th class="final-head">ሁኔታ</th>
+        </tr>
+      `;
+
+      const tbody = document.getElementById("sTbody");
+      tbody.innerHTML = cls.rows.map((r, idx) => {
+        const s1Cells = cfg.subjects.map(code => {
+          const val = unlocked ? (r.sem1Scores?.[code] ?? "") : "";
+          if (principalEditable) {
+            return `<td class="score-col"><input type="number" step="any" min="0" max="100" value="${esc(val)}" oninput="onPrincipal12ScoreInput(${idx}, 1, '${esc(code)}', this.value, this)" /></td>`;
+          }
+          return `<td class="auto-cell">${val !== "" ? esc(Number(val).toFixed(2)) : ""}</td>`;
+        }).join("");
+
+        const s2Cells = cfg.subjects.map(code => {
+          const val = unlocked ? (r.sem2Scores?.[code] ?? "") : "";
+          if (principalEditable) {
+            return `<td class="score-col"><input type="number" step="any" min="0" max="100" value="${esc(val)}" oninput="onPrincipal12ScoreInput(${idx}, 2, '${esc(code)}', this.value, this)" /></td>`;
+          }
+          return `<td class="auto-cell">${val !== "" ? esc(Number(val).toFixed(2)) : ""}</td>`;
+        }).join("");
+
+        const finSubCells = cfg.subjects.map((code, cIdx) =>
+          `<td class="final-cell" id="sfin-${idx}-${cIdx}"></td>`
+        ).join("");
+
+        const nameCellHtml = unlocked
+          ? `<input type="text" value="${esc(r.name)}" placeholder="የተማሪ ስም ጻፍ..." oninput="onSubjectNameInput(${idx}, this.value)" />`
+          : `<button type="button" class="name-mask-btn" onclick="${yearLocked ? "promptUnlockArchivedYear('subjects')" : "promptUnlockCurrentHomeroom()"}">${yearLocked ? "🔒 በርዕሰ መምህር ፓስዋርድ ክፈት" : "🔒 ኮድ አስገባ"}</button>`;
+
+        return `
+          <tr>
+            <td class="no-col">${r.no}</td>
+            <td class="name-col ${!unlocked ? "locked-cell" : ""}">${nameCellHtml}</td>
+            ${s1Cells}
+            <td class="sem1-cell" id="s1sum-${idx}"></td>
+            <td class="sem1-cell" id="s1rk-${idx}"></td>
+            ${s2Cells}
+            <td class="sem2-cell" id="s2sum-${idx}"></td>
+            ${finSubCells}
+            <td class="final-cell" id="finsum-${idx}"></td>
+            <td class="final-cell" id="finavg-${idx}"></td>
+            <td class="out-bold" id="finrk-${idx}"></td>
+            <td class="out-bold" id="finfail-${idx}"></td>
+            <td id="finst-${idx}"></td>
+          </tr>
+        `;
+      }).join("");
+
+      refreshSubjectComputedCells();
+    }
+
+    function renderHistory() {
+      const hisYearEl = document.getElementById("hisYear");
+      if (!hisYearEl) return;
+      const sch = currentSchool();
+      const yr = hisYearEl.value || sch.academicYear || "2019 ዓ.ም";
+      const gSel = document.getElementById("hisClass").value;
+      const sSel = document.getElementById("hisSec").value;
+      const q = (document.getElementById("hisSearchName").value || "").trim().toLowerCase();
+
+      const passMark = parseFloat(document.getElementById("sPassMark")?.value) || 55;
+      const maxFailSub = parseInt(document.getElementById("sMaxFailSub")?.value, 10);
+      const allowedFailSubs = Number.isNaN(maxFailSub) ? 4 : maxFailSub;
+
+      const histMap = getYearHistoryMap(sch, yr);
+      const rowsOut = [];
+      let passTotal = 0;
+      let failTotal = 0;
+
+      Object.entries(histMap).forEach(([ck, cls]) => {
+        const parts = ck.split("__");
+        const grpId = parts[0];
+        const sec = parts[1];
+        if (gSel !== "ALL" && grpId !== gSel) return;
+        if (sSel !== "ALL" && sec !== sSel) return;
+        const cfg = getGroupConfig(grpId);
+
+        (cls.rows || []).forEach((r, idx) => {
+          const st = calcStudentFullStats(r, cfg.subjects);
+          const hasLog = Number(r.late || 0) > 0 || (r.conduct || "").trim() !== "" || (r.note || "").trim() !== "";
+          if (!st.hasAny && !hasLog) return;
+          const displayName = r.name && r.name.trim() !== "" ? r.name.trim() : `ተማሪ #${r.no}`;
+          if (q && !displayName.toLowerCase().includes(q)) return;
+
+          let statusLabel = "-";
+          let statusClass = "";
+          if (st.finalCount > 0 || st.s1.count > 0) {
+            const verdict = evaluatePassFail(st, passMark, allowedFailSubs);
+            statusLabel = verdict.passed ? "Pass (አለፈ)" : `Fail (ወደቀ: ${verdict.reason})`;
+            statusClass = verdict.passed ? "pass-flag" : "fail-flag";
+            if (verdict.passed) passTotal += 1;
+            else failTotal += 1;
+          }
+
+          let logText = "-";
+          if (sessionUnlockedHistoryStaff) {
+            const logParts = [];
+            if (Number(r.late || 0) > 0) logParts.push(`ማርፈድ: ${r.late}`);
+            if ((r.conduct || "").trim() !== "") logParts.push(`ጸባይ: ${r.conduct}`);
+            if ((r.note || "").trim() !== "") logParts.push(`ማስታወሻ: ${r.note}`);
+            logText = logParts.length ? logParts.join(" | ") : "-";
+          } else if (hasLog) {
+            logText = "•••••••• (ኮድ ያስገቡ)";
+          }
+
+          rowsOut.push({
+            yr: yr,
+            ck: ck,
+            idx: idx,
+            classLabel: cfg.label,
+            sec: sec,
+            no: r.no,
+            name: displayName,
+            s1Sum: st.s1.count > 0 ? st.s1.sum.toFixed(2) : "-",
+            s2Sum: st.s2.count > 0 ? st.s2.sum.toFixed(2) : "-",
+            finAvg: st.finalCount > 0 ? `${st.finalAvg.toFixed(2)}%` : "-",
+            failSubs: st.finalCount > 0 ? String(st.failSubCount) : "-",
+            statusLabel: statusLabel,
+            statusClass: statusClass,
+            logText: logText
+          });
+        });
+      });
+
+      document.getElementById("hisSummary").innerHTML =
+        `<span><strong>ዓ.ም ሂስትሪ:</strong> ${esc(yr)}</span>` +
+        `<span><strong>ጠቅላላ ተመዝጋቢ ተማሪዎች:</strong> ${rowsOut.length}</span>` +
+        `<span><strong>ያለፉ (Pass):</strong> ${passTotal}</span>` +
+        `<span><strong>የወደቁ (Fail):</strong> ${failTotal}</span>` +
+        `<span><strong>ባህሪ/ማርፈድ ሁኔታ:</strong> ${sessionUnlockedHistoryStaff ? "ተከፍቷል" : "ተቆልፏል (ኮድ ያስገቡ)"}</span>`;
+
+      const tbody = document.getElementById("hisTbody");
+      if (!rowsOut.length) {
+        tbody.innerHTML = `<tr><td colspan="11">በ${esc(yr)} ሂስትሪ ውስጥ የተመዘገበ ተማሪ የለም።</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rowsOut.map(item => `
+        <tr onclick="pickHistoryRow('${esc(item.yr)}', '${item.ck}', ${item.idx})" style="cursor:pointer;">
+          <td>${esc(item.yr)}</td>
+          <td>${esc(item.classLabel)}</td>
+          <td><strong>${esc(item.sec)}</strong></td>
+          <td class="no-col">${item.no}</td>
+          <td style="text-align:left;"><strong>${esc(item.name)}</strong></td>
+          <td class="sem1-cell">${item.s1Sum}</td>
+          <td class="sem2-cell">${item.s2Sum}</td>
+          <td class="final-cell">${item.finAvg}</td>
+          <td class="out-bold">${item.failSubs}</td>
+          <td class="${item.statusClass}">${esc(item.statusLabel)}</td>
+          <td style="text-align:left;">${esc(item.logText)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function onStaffPinBoxInput(val) {
+      if (isValidHistoryEditCode(store.activeSchool, val)) {
+        sessionUnlockedHistoryStaff = true;
+        persistSessionUnlocks();
+        syncHistoryEditLockState();
+        renderHistory();
+        setGlobalStatus("ኮድ ተረጋግጧል። የማርፈድ፣ ጸባይ/ባህሪ እና ማስታወሻ ሳጥኖች ተከፍተዋል።");
+      }
+    }
+
+    function promptUnlockHistoryStaff() {
+      const entered = prompt("የባህሪ / የማርፈድ / የማስታወሻ ሳጥኖችን ለመክፈት የስታፍ ኮድ፣ የርዕሰ መምህር ፓስዋርድ ወይም የመምህር ኮድ ያስገቡ፡");
+      if (entered && isValidHistoryEditCode(store.activeSchool, entered)) {
+        sessionUnlockedHistoryStaff = true;
+        persistSessionUnlocks();
+        document.getElementById("staffEditPin").value = entered.trim();
+        syncHistoryEditLockState();
+        renderHistory();
+        setGlobalStatus("ኮድ ተረጋግጧል። ከሂስትሪ እስካልወጣህ ወይም Refresh እስካላደረግህ የፈለከውን ያክል መጻፍና ኤዲት ማድረግ ትችላለህ።");
+      } else {
+        setGlobalStatus("ኮዱ ስላልገባ ወይም ስለተሳሳተ ሳጥኖቹ ተቆልፈው ቆይተዋል።");
+      }
+    }
+
+    function lockAndHideHistoryEditor() {
+      sessionUnlockedHistoryStaff = false;
+      persistSessionUnlocks();
+      document.getElementById("staffEditPin").value = "";
+      syncHistoryEditLockState();
+      renderHistory();
+      setGlobalStatus("የሂስትሪ የባህሪና የማርፈድ ሳጥኖች ተቆልፈዋል።");
+    }
+
+    function pickHistoryRow(yr, ck, idx) {
+      const sch = currentSchool();
+      sch.selectedRef = { yr: yr, ck: ck, idx: idx };
+
+      if (!sessionUnlockedHistoryStaff) {
+        const entered = prompt("የባህሪ / የማርፈድ / የማስታወሻ ሳጥኖችን ለመክፈት የስታፍ ኮድ፣ የርዕሰ መምህር ፓስዋርድ ወይም የመምህር ኮድ ያስገቡ፡");
+        if (!entered || !isValidHistoryEditCode(store.activeSchool, entered, ck)) {
+          syncHistoryEditLockState();
+          setGlobalStatus("ኮዱ ስላልገባ ወይም ስለተሳሳተ ሳጥኖቹ ተቆልፈዋል። ኮድ አስገብተው ይክፈቱ።");
+          return;
+        }
+        sessionUnlockedHistoryStaff = true;
+        persistSessionUnlocks();
+        document.getElementById("staffEditPin").value = entered.trim();
+      }
+
+      const r = sch.history?.[yr]?.[ck]?.rows?.[idx] || sch.years?.[yr]?.[ck]?.rows?.[idx];
+      if (!r) return;
+
+      syncHistoryEditLockState();
+      document.getElementById("edName").value = r.name || `ተማሪ #${r.no}`;
+      document.getElementById("edLate").value = String(Number(r.late || 0));
+      document.getElementById("edConduct").value = r.conduct || "";
+      document.getElementById("edNote").value = r.note || "";
+      renderHistory();
+      setGlobalStatus(`ኮድ ተረጋግጧል። "${r.name || "#" + r.no}" (${yr}) ተመርጧል — ከሂስትሪ እስካልወጣህ ወይም Refresh እስካላደረግህ የፈለከውን ያክል መጻፍና ኤዲት ማድረግ ትችላለህ።`);
+    }
+
+    function renderFailedReport() {
+      const fYearEl = document.getElementById("fYear");
+      const fClassEl = document.getElementById("fClass");
+      const fSecEl = document.getElementById("fSec");
+      const fNameEl = document.getElementById("fSearchName");
+      if (!fYearEl) return;
+
+      const sch = currentSchool();
+      const ySel = fYearEl.value;
+      const gSel = fClassEl.value;
+      const sSel = fSecEl.value;
+      const qName = (fNameEl.value || "").trim().toLowerCase();
+
+      const passMark = parseFloat(document.getElementById("sPassMark")?.value) || 55;
+      const maxFailSub = parseInt(document.getElementById("sMaxFailSub")?.value, 10);
+      const allowedFailSubs = Number.isNaN(maxFailSub) ? 4 : maxFailSub;
+
+      const yearsToScan = ySel === "ALL" ? ACADEMIC_YEARS : [ySel];
+      const classCounts = [];
+      const failedStudents = [];
+
+      yearsToScan.forEach(yr => {
+        const histMap = getYearHistoryMap(sch, yr);
+        Object.entries(histMap).forEach(([ck, cls]) => {
+          const parts = ck.split("__");
+          const grpId = parts[0];
+          const sec = parts[1];
+          if (gSel !== "ALL" && grpId !== gSel) return;
+          if (sSel !== "ALL" && sec !== sSel) return;
+          const cfg = getGroupConfig(grpId);
+
+          let failedInClass = 0;
+          (cls.rows || []).forEach(r => {
+            const st = calcStudentFullStats(r, cfg.subjects);
+            if (!st.hasAny || st.finalCount === 0) return;
+            const verdict = evaluatePassFail(st, passMark, allowedFailSubs);
+            if (!verdict.passed) {
+              failedInClass += 1;
+              const displayName = r.name && r.name.trim() !== "" ? r.name.trim() : `ተማሪ #${r.no}`;
+              if (!qName || displayName.toLowerCase().includes(qName)) {
+                failedStudents.push({
+                  yr: yr,
+                  classLabel: cfg.label,
+                  sec: sec,
+                  no: r.no,
+                  name: displayName,
+                  finalAvg: st.finalAvg,
+                  failSubCount: st.failSubCount,
+                  failedSubjectsText: st.failedSubjects.length ? st.failedSubjects.join(", ") : "-",
+                  reason: verdict.reason
+                });
+              }
+            }
+          });
+
+          if (failedInClass > 0) {
+            classCounts.push({
+              yr: yr,
+              classLabel: cfg.label,
+              sec: sec,
+              count: failedInClass
+            });
+          }
+        });
+      });
+
+      const totalFailedStudents = failedStudents.length;
+      document.getElementById("fSummary").innerHTML =
+        `<span><strong>ት/ቤት:</strong> ${getSchoolLabel(store.activeSchool)}</span>` +
+        `<span><strong>ዓ.ም:</strong> ${esc(ySel === "ALL" ? "ሁሉም ዓመታት (2018 - 2025)" : ySel)}</span>` +
+        `<span><strong>የወደቁ ተማሪዎች ብዛት (መጠን):</strong> <strong class="fail-flag" style="padding:1px 6px;border-radius:3px;">${totalFailedStudents}</strong></span>` +
+        `<span><strong>የወደቁባቸው ክፍል/ሴክሽን ብዛት:</strong> ${classCounts.length}</span>`;
+
+      const breakdownBody = document.getElementById("fClassBreakdownBody");
+      if (!classCounts.length) {
+        breakdownBody.innerHTML = `<tr><td colspan="4">በተመረጠው ዓ.ም እና ክፍል የወደቀ ተማሪ የለም።</td></tr>`;
+      } else {
+        breakdownBody.innerHTML = classCounts.map(item => `
+          <tr>
+            <td><strong>${esc(item.yr)}</strong></td>
+            <td>${esc(item.classLabel)}</td>
+            <td><strong>${esc(item.sec)}</strong></td>
+            <td class="fail-flag">${item.count}</td>
+          </tr>
+        `).join("");
+      }
+
+      const studentsBody = document.getElementById("fStudentsBody");
+      if (!failedStudents.length) {
+        studentsBody.innerHTML = `<tr><td colspan="9">በተመረጠው ዓ.ም እና ክፍል የወደቀ ተማሪ አልተገኘም።</td></tr>`;
+      } else {
+        studentsBody.innerHTML = failedStudents.map(s => `
+          <tr>
+            <td>${esc(s.yr)}</td>
+            <td>${esc(s.classLabel)}</td>
+            <td><strong>${esc(s.sec)}</strong></td>
+            <td class="no-col">${s.no}</td>
+            <td style="text-align:left;"><strong>${esc(s.name)}</strong></td>
+            <td class="out-bold">${s.finalAvg.toFixed(2)}%</td>
+            <td class="out-bold">${s.failSubCount}</td>
+            <td style="text-align:left;">${esc(s.failedSubjectsText)}</td>
+            <td class="fail-flag">${esc(s.reason)}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function postOfflineRecord() {
+      const sch = currentSchool();
+      const targetCk = sch.selectedRef ? sch.selectedRef.ck : `${sch.groupId}__${sch.sec}`;
+      const staffPinVal = (document.getElementById("staffEditPin").value || "").trim();
+
+      if (!sessionUnlockedHistoryStaff && !isValidHistoryEditCode(store.activeSchool, staffPinVal, targetCk)) {
+        setGlobalStatus("የባህሪ/ማርፈድ ለመለጠፍ ወይም ኤዲት ለማድረግ ትክክለኛ የስታፍ ኮድ፣ የርዕሰ መምህር ፓስዋርድ ወይም የመምህር ኮድ ያስገቡ።");
+        return;
+      }
+      if (staffPinVal && !isValidHistoryEditCode(store.activeSchool, staffPinVal, targetCk)) {
+        setGlobalStatus("ያስገባኸው ኮድ ትክክል አይደለም።");
+        return;
+      }
+
+      sessionUnlockedHistoryStaff = true;
+      persistSessionUnlocks();
+      syncHistoryEditLockState();
+
+      if (!sch.selectedRef) {
+        setGlobalStatus("መጀመሪያ ከሂስትሪ ዝርዝር ውስጥ ተማሪን ንካ ብለህ ምረጥ።");
+        return;
+      }
+
+      const lateVal = Math.max(0, parseInt(document.getElementById("edLate").value, 10) || 0);
+      const cond = document.getElementById("edConduct").value.trim();
+      const note = document.getElementById("edNote").value.trim();
+
+      const targetYr = sch.selectedRef.yr;
+      const targetIdx = sch.selectedRef.idx;
+
+      const histMap = getYearHistoryMap(sch, targetYr);
+      const hRow = histMap?.[targetCk]?.rows?.[targetIdx];
+      if (!hRow) {
+        setGlobalStatus("የተመረጠው ተማሪ በሂስትሪ አልተገኘም።");
+        return;
+      }
+
+      hRow.late = lateVal;
+      hRow.conduct = cond;
+      hRow.note = note;
+
+      const parts = targetCk.split("__");
+      const liveCls = ensureClass(parts[0], parts[1], targetYr);
+      if (liveCls.rows[targetIdx]) {
+        liveCls.rows[targetIdx].late = lateVal;
+        liveCls.rows[targetIdx].conduct = cond;
+        liveCls.rows[targetIdx].note = note;
+      }
+
+      saveStore();
+      updateHeaderBadges();
+      renderHistory();
+      setGlobalStatus(`የ"${hRow.name || "#" + hRow.no}" ማርፈድ፣ ጸባይ/ባህሪ እና ማስታወሻ ተለጥፏል/ተቀምጧል (ነጥብ አልተቀየረም)።`);
+    }
+
+    function onOwnerChange() {
+      const o = document.getElementById("ownerSelect").value;
+      document.getElementById("assignedSubWrap").style.display = o === "Subject Teacher" ? "flex" : "none";
+      document.getElementById("assignedClassWrap").style.display = (o === "Homeroom" || o === "Subject Teacher") ? "flex" : "none";
+    }
+
+    function applyOwnerPermission() {
+      flushPendingSave();
+      const sch = currentSchool();
+      const selectedOwner = document.getElementById("ownerSelect").value;
+      sch.owner = selectedOwner;
+      sch.permClassKey = document.getElementById("permClass").value;
+      sch.permSubject = document.getElementById("permSubject").value;
+
+      if (selectedOwner === "Homeroom" || selectedOwner === "Subject Teacher") {
+        const parts = sch.permClassKey.split("__");
+        sch.groupId = parts[0];
+        sch.sec = parts[1];
+        const cls = ensureClass(sch.groupId, sch.sec);
+        if (selectedOwner === "Subject Teacher" && sch.permSubject) {
+          cls.subject = sch.permSubject;
+        }
+      }
+
+      saveStore();
+      refreshAllViews();
+      setGlobalStatus(`Owner እና ምደባ ተቀምጧል፡ ${selectedOwner} (${getSchoolLabel(store.activeSchool)})።`);
+    }
+
+    /* Protected URL persistence: never accidentally wiped when empty unless user explicitly changes/deletes */
+    function onCloudUrlInputChange() {
+      const inp = document.getElementById("cloudUrlInput");
+      const typed = cleanUrlValue(inp ? inp.value : "");
+      if (typed) {
+        persistUrlEverywhere(typed);
+        scheduleSaveStore();
+      }
+    }
+
+    function saveCloudUrl() {
+      const inp = document.getElementById("cloudUrlInput");
+      const typed = cleanUrlValue(inp ? inp.value : "");
+      const existing = cleanUrlValue(store.cloudUrl || "") || readPersistedUrlOnly();
+      if (typed) {
+        persistUrlEverywhere(typed);
+        if (inp) inp.value = typed;
+      } else if (existing) {
+        store.cloudUrl = existing;
+        persistUrlEverywhere(existing);
+        if (inp) inp.value = existing;
+      }
+      saveStore();
+    }
+
+    /* Shared online sync: fetches existing remote records (GET), merges with local edits, and writes back (PUT) so all devices/viewers stay in sync */
+    async function syncNowAndFlushQueue() {
+      flushPendingSave();
+      saveCloudUrl();
+      updateHeaderBadges();
+      if (!navigator.onLine) {
+        setGlobalStatus("አሁን Offline Service ነው — መረጃዎች በስልክህ ተቀምጠዋል፤ ዩአርኤሉም ተጠብቋል።");
+        return;
+      }
+      const activeUrl = cleanUrlValue(store.cloudUrl) || readPersistedUrlOnly();
+      if (!activeUrl) {
+        saveStore();
+        renderHistory();
+        renderFailedReport();
+        setGlobalStatus(`Online Service — የ${getSchoolLabel(store.activeSchool)} መረጃ በስልክህ ታድሷል። (የኦንላይን ዳታቤዝ ዩአርኤል አንድ ጊዜ ከገባ ሁሌ ይቀመጣል)`);
+        return;
+      }
+      store.cloudUrl = activeUrl;
+      persistUrlEverywhere(activeUrl);
+      try {
+        const schoolPath = `${activeUrl}/smart_roster_${store.activeSchool.toLowerCase()}.json`;
+        let remoteData = null;
+        try {
+          const getRes = await fetch(schoolPath, { method: "GET" });
+          if (getRes.ok) {
+            remoteData = await getRes.json();
+          }
+        } catch (readErr) {}
+
+        const currentLocal = currentSchool();
+        const mergedBucket = mergeSchoolBucketWithRemote(currentLocal, remoteData);
+        store.schools[store.activeSchool] = mergedBucket;
+
+        const payload = {
+          updatedAt: new Date().toISOString(),
+          school: store.activeSchool,
+          lockedYears: mergedBucket.lockedYears || [],
+          customPins: mergedBucket.customPins || {},
+          years: mergedBucket.years,
+          history: mergedBucket.history
+        };
+        const putRes = await fetch(schoolPath, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!putRes.ok) throw new Error("Write failed");
+        saveStore();
+        refreshAllViews();
+        setGlobalStatus(`Online Service — የ${getSchoolLabel(store.activeSchool)} መረጃ ተዋህዶ ተቀምጧል (ለሌሎች ተጠቃሚዎችና ሂስትሪ ተደራሽ ሆኗል)።`);
+      } catch (err) {
+        setGlobalStatus("ኦንላይን ሲንክ አልተሳካም። የURL ወይም የኢንተርኔት ግንኙነት ያረጋግጡ (ዩአርኤሉ ግን ተቀምጧል)።");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        saveCloudUrl();
+        flushPendingSave();
+        clearSessionUnlocks();
+        saveStore();
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      saveCloudUrl();
+      flushPendingSave();
+      clearSessionUnlocks();
+      saveStore();
+    });
+
+    window.addEventListener("online", () => {
+      updateHeaderBadges();
+      if (store.cloudUrl) syncNowAndFlushQueue();
+      else setGlobalStatus("Online Service ተጀምሯል።");
+    });
+
+    window.addEventListener("offline", () => {
+      updateHeaderBadges();
+      setGlobalStatus("Offline Service — ኢንተርኔት ስለሌለ በስልክህ መረጃዎች ይቀመጣሉ።");
+    });
+
+    function esc(v) {
+      return String(v ?? "").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    loadSessionUnlocks();
+    refreshAllViews();
+    restoreFromIDBIfEmpty();
+    setTimeout(dismissWelcomeSplash, 3000);
+  </script>
+</body>
+</html>
