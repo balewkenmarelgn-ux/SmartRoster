@@ -3754,5 +3754,94 @@
     restoreFromIDBIfEmpty();
     setTimeout(dismissWelcomeSplash, 3000);
   </script>
+  <script>
+(function () {
+  function sanitizeFirebasePayload(obj) {
+    if (Array.isArray(obj)) return obj.map(sanitizeFirebasePayload);
+    if (obj && typeof obj === "object") {
+      const clean = {};
+      for (const [k, v] of Object.entries(obj)) {
+        const safeKey = String(k).replace(/[.#$[\]/]/g, "_");
+        clean[safeKey] = sanitizeFirebasePayload(v);
+      }
+      return clean;
+    }
+    return obj;
+  }
+
+  if (typeof window.fetch === "function" && !window.__smartRosterPatched) {
+    window.__smartRosterPatched = true;
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async function (input, init) {
+      const url = typeof input === "string" ? input : (input && input.url) || "";
+      const method = (init && init.method ? init.method : "GET").toUpperCase();
+      let nextInit = init;
+      if (url.includes("firebaseio.com") && (method === "PUT" || method === "PATCH") && init && typeof init.body === "string") {
+        try {
+          const parsed = JSON.parse(init.body);
+          nextInit = Object.assign({}, init, {
+            body: JSON.stringify(sanitizeFirebasePayload(parsed))
+          });
+        } catch (_) {}
+      }
+      const res = await origFetch(input, nextInit);
+      if (url.includes("firebaseio.com") && !res.ok) {
+        try {
+          const errText = await res.clone().text();
+          console.warn("Firebase error:", method, res.status, errText);
+        } catch (_) {}
+      }
+      return res;
+    };
+  }
+
+  function updateSem1AverageUI() {
+    const subjectsTab = document.querySelector("#tab-subjects, [data-tab='subjects'], .subjects-view") || document.body;
+    const rows = Array.from(document.querySelectorAll("table tr"));
+    let total1 = 0;
+    let count1 = 0;
+
+    rows.forEach((tr) => {
+      const cells = Array.from(tr.children).map((c) => (c.textContent || "").trim());
+      if (cells.length >= 2) {
+        const label = (cells[0] || "").toLowerCase();
+        const isSummary = /total|ድምር|rank|ደረጃ|average|አቬሬጅ/.test(label);
+        if (!isSummary) {
+          const val = parseFloat(cells[1].replace(/[^\d.-]/g, ""));
+          if (!Number.isNaN(val)) {
+            total1 += val;
+            count1 += 1;
+          }
+        }
+      }
+    });
+
+    if (count1 > 0) {
+      const avg1 = (total1 / count1).toFixed(2);
+      let badge = document.getElementById("sem1-avg-badge");
+      if (!badge) {
+        badge = document.createElement("div");
+        badge.id = "sem1-avg-badge";
+        badge.style.cssText = "margin:8px 0;padding:8px 12px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-weight:700;";
+        const target = rows.find((tr) => /ድምር|total/i.test(tr.textContent || ""));
+        if (target && target.parentElement) {
+          target.parentElement.insertAdjacentElement("afterend", badge);
+        } else {
+          subjectsTab.prepend(badge);
+        }
+      }
+      badge.textContent = `1ኛ ሴሚስተር አቬሬጅ (Average): ${avg1} (ከ ${count1} ትምህርቶች)`;
+    }
+  }
+
+  const observer = new MutationObserver(() => updateSem1AverageUI());
+  document.addEventListener("DOMContentLoaded", () => {
+    updateSem1AverageUI();
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+  setInterval(updateSem1AverageUI, 1500);
+})();
+</script>
+
 </body>
 </html>
