@@ -353,25 +353,6 @@
       margin-bottom: 7px;
     }
 
-    .honors-panel {
-      background: #0c4a6e;
-      border: 1px solid #fde047;
-      border-radius: 5px;
-      padding: 7px 9px;
-      margin-bottom: 7px;
-      font-size: 0.74rem;
-      color: #fefce8;
-    }
-    .honors-panel strong.h-title {
-      color: #fde047;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .honors-row {
-      margin-top: 3px;
-      line-height: 1.45;
-    }
-
     .archived-lock-banner {
       display: none;
       background: #fef2f2;
@@ -512,7 +493,6 @@
   </style>
 </head>
 <body>
-  <!-- PROFESSIONAL WELCOME SPLASH WITH ROTATING RING (FROM ROSTER SCHOOL DATA) -->
   <div id="welcomeSplash" onclick="dismissWelcomeSplash()">
     <div class="splash-card">
       <div class="splash-ring-wrap">
@@ -527,7 +507,6 @@
   </div>
 
   <div class="sheet" id="mainSheet">
-    <!-- TOP APP BRANDING, SCHOOL SELECTOR & ONLINE/OFFLINE SERVICE -->
     <div class="brand-top">
       <div>
         <h1 class="app-brand-title">Smart Roster</h1>
@@ -546,7 +525,6 @@
       </div>
     </div>
 
-    <!-- ACTIVE SECTION & OWNER STATUS -->
     <div class="header-sub">
       <h2 class="page-title" id="pageTitle">የመምህር ሮስተር — 1ኛ & 2ኛ ሴሚስተር (Home)</h2>
       <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
@@ -710,9 +688,6 @@
 
       <div class="summary-strip" id="hisSummary"></div>
 
-      <!-- 90%+ HONOR ROLL / AWARD STUDENTS -->
-      <div class="honors-panel" id="hisHonorsPanel"></div>
-
       <div class="grid-wrap">
         <table>
           <thead>
@@ -734,7 +709,6 @@
         </table>
       </div>
 
-      <!-- ALWAYS VISIBLE CONDUCT / LATE / NOTE PANEL FOR HISTORY ONLY; UNLOCKS WITH STAFF CODE, PRINCIPAL PASSWORD, OR TEACHER/HR CODE -->
       <div id="historyEditPanel" style="margin-top: 7px;">
         <div class="controls">
           <div class="ctrl">
@@ -846,7 +820,6 @@
         </div>
       </div>
 
-      <!-- PRINCIPAL CAN ALSO UPDATE STAFF CODE -->
       <div class="controls">
         <div class="ctrl">
           <label for="principalStaffPinInput">አዲስ የስታፍ ኮድ (በርዕሰ መምህር)</label>
@@ -857,7 +830,6 @@
         </div>
       </div>
 
-      <!-- TEACHERS & HOMEROOM TEACHERS CAN CHANGE THEIR OWN CODES -->
       <div class="controls">
         <div class="ctrl">
           <label for="teacherPinType">የኮድ አይነት (Subject / HR ስምጠሪ)</label>
@@ -920,7 +892,7 @@
       <div class="controls" style="margin-top:7px;">
         <div class="ctrl" style="flex:2;">
           <label for="cloudUrlInput">ኦንላይን ሲንክ URL (አንድ ጊዜ አስገባ — ሁሌ ይቀመጣል)</label>
-          <input id="cloudUrlInput" type="text" placeholder="https://smartroster-1b95a-default-rtdb.firebaseio.com" oninput="onCloudUrlInputChange()" onchange="saveCloudUrl()" onblur="saveCloudUrl()" />
+          <input id="cloudUrlInput" type="text" placeholder="https://your-project-default-rtdb.firebaseio.com" oninput="onCloudUrlInputChange()" onchange="saveCloudUrl()" onblur="saveCloudUrl()" />
         </div>
       </div>
 
@@ -930,7 +902,6 @@
     </section>
   </div>
 
-  <!-- BOTTOM NAVIGATION -->
   <div class="bottom-bar">
     <button class="tab-btn active" id="tab-home" onclick="switchTab('home')">Home</button>
     <button class="tab-btn" id="tab-subjects" onclick="switchTab('subjects')">12 Subjects</button>
@@ -949,53 +920,23 @@
     const DEFAULT_STAFF_PIN = "schoolstaff";
 
     const ACADEMIC_YEARS = [
-      "2018 ዓ.ም",
-      "2019 ዓ.ም",
-      "2020 ዓ.ም",
-      "2021 ዓ.ም",
-      "2022 ዓ.ም",
-      "2023 ዓ.ም",
-      "2024 ዓ.ም",
-      "2025 ዓ.ም"
+      "2018 ዓ.ም", "2019 ዓ.ም", "2020 ዓ.ም", "2021 ዓ.ም",
+      "2022 ዓ.ም", "2023 ዓ.ም", "2024 ዓ.ም", "2025 ዓ.ም"
     ];
 
     const SCHOOLS = [
-      {
-        id: "HIGH_SCHOOL",
-        prefix: "hs",
-        label: "High School (ሃይ ስኩል)",
-        principalTitle: "የሃይ ስኩል ርዕሰ መምህር",
-        defaultPassword: "alexo1234"
-      },
-      {
-        id: "PREPARATORY",
-        prefix: "pr",
-        label: "Preparatory (መሰናዶ)",
-        principalTitle: "የመሰናዶ ርዕሰ መምህር",
-        defaultPassword: "mesenado1234"
-      },
-      {
-        id: "ANTERA_SECONDARY",
-        prefix: "an",
-        label: "Antera Secondary School (አንተራ ሁለተኛ ደረጃ ት/ቤት)",
-        principalTitle: "የአንተራ ሁለተኛ ደረጃ ት/ቤት ርዕሰ መምህር",
-        defaultPassword: "antra1234"
-      }
+      { id: "HIGH_SCHOOL", prefix: "hs", label: "High School (ሃይ ስኩል)", principalTitle: "የሃይ ስኩል ርዕሰ መምህር", defaultPassword: "alexo1234" },
+      { id: "PREPARATORY", prefix: "pr", label: "Preparatory (መሰናዶ)", principalTitle: "የመሰናዶ ርዕሰ መምህር", defaultPassword: "mesenado1234" },
+      { id: "ANTERA_SECONDARY", prefix: "an", label: "Antera Secondary School (አንተራ ሁለተኛ ደረጃ ት/ቤት)", principalTitle: "የአንተራ ሁለተኛ ደረጃ ት/ቤት ርዕሰ መምህር", defaultPassword: "antra1234" }
     ];
 
     const ALL_SUBJECT_OPTIONS = [
-      { code: "PHS", label: "PHS - Physics" },
-      { code: "BIO", label: "BIO - Biology" },
-      { code: "CHE", label: "CHE - Chemistry" },
-      { code: "MAT", label: "MAT - Mathematics" },
-      { code: "ENG", label: "ENG - English" },
-      { code: "AM",  label: "AM - Amharic" },
-      { code: "HIS", label: "HIS - History" },
-      { code: "GEO", label: "GEO - Geography" },
-      { code: "ECO", label: "ECO - Economics" },
-      { code: "IT ", label: "IT  - IT" },
-      { code: "CIT", label: "CIT - Citizenship" },
-      { code: "HPE", label: "HPE - HPE" }
+      { code: "PHS", label: "PHS - Physics" }, { code: "BIO", label: "BIO - Biology" },
+      { code: "CHE", label: "CHE - Chemistry" }, { code: "MAT", label: "MAT - Mathematics" },
+      { code: "ENG", label: "ENG - English" }, { code: "AM",  label: "AM - Amharic" },
+      { code: "HIS", label: "HIS - History" }, { code: "GEO", label: "GEO - Geography" },
+      { code: "ECO", label: "ECO - Economics" }, { code: "IT ", label: "IT  - IT" },
+      { code: "CIT", label: "CIT - Citizenship" }, { code: "HPE", label: "HPE - HPE" }
     ];
 
     const CLASS_GROUPS = [
@@ -1013,23 +954,33 @@
     let sessionUnlockedHistoryStaff = false;
     let sessionUnlockedArchivedYears = new Set();
 
-    /* Fast Typing Debounce Timers & Dirty Flags */
     let saveTimer = null;
     let homeStatsTimer = null;
     let subjectStatsTimer = null;
     let hisSearchTimer = null;
     let failSearchTimer = null;
-    let dirtyTabs = { home: false, subjects: false, history: false, failed: false };
+    let dirtyTabs = { subjects: false, history: false, failed: false };
+
+    function sanitizeFirebasePayload(obj) {
+      if (Array.isArray(obj)) return obj.map(sanitizeFirebasePayload);
+      if (obj && typeof obj === "object") {
+        const clean = {};
+        for (const [k, v] of Object.entries(obj)) {
+          const safeKey = String(k).replace(/[.#$[\]/]/g, "_");
+          clean[safeKey] = sanitizeFirebasePayload(v);
+        }
+        return clean;
+      }
+      return obj;
+    }
 
     function cleanUrlValue(raw) {
-      return (raw || "").trim().replace(/\/+$/, "").replace(/\.json$/i, "");
+      return (raw || "").trim().replace(/\/+$/, "");
     }
 
     function readPersistedUrlOnly() {
       let val = "";
-      try {
-        val = cleanUrlValue(localStorage.getItem(SAVED_URL_KEY) || "");
-      } catch (e) {}
+      try { val = cleanUrlValue(localStorage.getItem(SAVED_URL_KEY) || ""); } catch (e) {}
       if (!val) {
         try {
           if (window.name && window.name.includes("SR_URL:")) {
@@ -1045,9 +996,7 @@
       const cleaned = cleanUrlValue(urlVal);
       if (!cleaned) return;
       store.cloudUrl = cleaned;
-      try {
-        localStorage.setItem(SAVED_URL_KEY, cleaned);
-      } catch (e) {}
+      try { localStorage.setItem(SAVED_URL_KEY, cleaned); } catch (e) {}
       try {
         if (!window.name || !window.name.startsWith("SR_BK:")) {
           window.name = "SR_URL:" + cleaned + "|";
@@ -1102,57 +1051,29 @@
 
     function scheduleSaveStore() {
       if (saveTimer) clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => {
-        saveTimer = null;
-        saveStore();
-      }, 350);
+      saveTimer = setTimeout(() => { saveTimer = null; saveStore(); }, 350);
     }
-
     function flushPendingSave() {
-      if (saveTimer) {
-        clearTimeout(saveTimer);
-        saveTimer = null;
-        saveStore();
-      }
+      if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; saveStore(); }
     }
-
     function scheduleHomeSummaryRefresh() {
       if (homeStatsTimer) clearTimeout(homeStatsTimer);
-      homeStatsTimer = setTimeout(() => {
-        homeStatsTimer = null;
-        refreshHomeComputedCells();
-      }, 260);
+      homeStatsTimer = setTimeout(() => { homeStatsTimer = null; refreshHomeComputedCells(); }, 260);
     }
-
     function scheduleSubjectSummaryRefresh() {
       if (subjectStatsTimer) clearTimeout(subjectStatsTimer);
-      subjectStatsTimer = setTimeout(() => {
-        subjectStatsTimer = null;
-        refreshSubjectComputedCells();
-      }, 260);
+      subjectStatsTimer = setTimeout(() => { subjectStatsTimer = null; refreshSubjectComputedCells(); }, 260);
     }
-
     function scheduleHistorySearch() {
       if (hisSearchTimer) clearTimeout(hisSearchTimer);
-      hisSearchTimer = setTimeout(() => {
-        hisSearchTimer = null;
-        renderHistory();
-      }, 180);
+      hisSearchTimer = setTimeout(() => { hisSearchTimer = null; renderHistory(); }, 180);
     }
-
     function scheduleFailedSearch() {
       if (failSearchTimer) clearTimeout(failSearchTimer);
-      failSearchTimer = setTimeout(() => {
-        failSearchTimer = null;
-        renderFailedReport();
-      }, 180);
+      failSearchTimer = setTimeout(() => { failSearchTimer = null; renderFailedReport(); }, 180);
     }
-
     function markOtherTabsDirty() {
-      dirtyTabs.home = true;
-      dirtyTabs.subjects = true;
-      dirtyTabs.history = true;
-      dirtyTabs.failed = true;
+      dirtyTabs.subjects = true; dirtyTabs.history = true; dirtyTabs.failed = true;
     }
 
     function syncWelcomeScreenFromRoster() {
@@ -1161,21 +1082,13 @@
       const grp = getGroupConfig(sch.groupId);
       const appTitleEl = document.querySelector(".app-brand-title");
       const madeByEl = document.querySelector(".app-made-by");
-
-      const splashAppTitle = document.getElementById("splashAppTitle");
-      const splashSchoolName = document.getElementById("splashSchoolName");
-      const splashMetaInfo = document.getElementById("splashMetaInfo");
-      const splashMonogram = document.getElementById("splashMonogram");
-
-      if (splashAppTitle && appTitleEl) splashAppTitle.textContent = appTitleEl.textContent.trim();
-      if (splashSchoolName) splashSchoolName.textContent = sCfg.label;
-      if (splashMetaInfo) {
+      if (document.getElementById("splashAppTitle") && appTitleEl) document.getElementById("splashAppTitle").textContent = appTitleEl.textContent.trim();
+      if (document.getElementById("splashSchoolName")) document.getElementById("splashSchoolName").textContent = sCfg.label;
+      if (document.getElementById("splashMetaInfo")) {
         const madeByTxt = madeByEl ? madeByEl.textContent.trim() : "Made by Balewken";
-        splashMetaInfo.textContent = `${madeByTxt} • ${sch.academicYear} (${grp.label} - ${sch.sec})`;
+        document.getElementById("splashMetaInfo").textContent = `${madeByTxt} • ${sch.academicYear} (${grp.label} - ${sch.sec})`;
       }
-      if (splashMonogram) {
-        splashMonogram.textContent = (sCfg.prefix || "SR").toUpperCase();
-      }
+      if (document.getElementById("splashMonogram")) document.getElementById("splashMonogram").textContent = (sCfg.prefix || "SR").toUpperCase();
     }
 
     function dismissWelcomeSplash() {
@@ -1183,22 +1096,10 @@
       if (splash) splash.classList.add("hide");
     }
 
-    function getSchoolConfig(schoolId) {
-      return SCHOOLS.find(s => s.id === schoolId) || SCHOOLS[0];
-    }
-
-    function getSchoolLabel(schoolId) {
-      return getSchoolConfig(schoolId).label;
-    }
-
-    function getSchoolPrincipalLabel(schoolId) {
-      return getSchoolConfig(schoolId).principalTitle;
-    }
-
-    function getSchoolDefaultPassword(schoolId) {
-      return getSchoolConfig(schoolId).defaultPassword;
-    }
-
+    function getSchoolConfig(schoolId) { return SCHOOLS.find(s => s.id === schoolId) || SCHOOLS[0]; }
+    function getSchoolLabel(schoolId) { return getSchoolConfig(schoolId).label; }
+    function getSchoolPrincipalLabel(schoolId) { return getSchoolConfig(schoolId).principalTitle; }
+    function getSchoolDefaultPassword(schoolId) { return getSchoolConfig(schoolId).defaultPassword; }
     function getStaffPin(schoolId) {
       const sch = store.schools?.[schoolId];
       return (sch && sch.staffPin) ? sch.staffPin : DEFAULT_STAFF_PIN;
@@ -1236,24 +1137,18 @@
       const entered = (codeVal || "").trim();
       if (!entered) return false;
       const sch = store.schools?.[schoolId] || currentSchool();
-
       if (entered === getStaffPin(schoolId)) return true;
-
       const principalPass = (sch.principalPassword || getSchoolDefaultPassword(schoolId)).trim();
       if (entered === principalPass) return true;
-
       const ck = targetCk || (sch.selectedRef ? sch.selectedRef.ck : `${sch.groupId}__${sch.sec}`);
       const parts = ck.split("__");
       const grpId = parts[0] || sch.groupId;
       const sec = parts[1] || sch.sec;
-
       if (entered === getHomeroomPin(schoolId, grpId, sec)) return true;
-
       const grpCfg = getGroupConfig(grpId);
       for (const subCode of grpCfg.subjects) {
         if (entered === getClassSubjectPin(schoolId, grpId, subCode)) return true;
       }
-
       for (const g of CLASS_GROUPS) {
         for (const s of sectionsForGroup(g.id)) {
           if (entered === getHomeroomPin(schoolId, g.id, s)) return true;
@@ -1262,7 +1157,6 @@
           if (entered === getClassSubjectPin(schoolId, g.id, sub)) return true;
         }
       }
-
       return false;
     }
 
@@ -1300,35 +1194,17 @@
       try { sessionStorage.removeItem(SESSION_UNLOCK_KEY); } catch (e) {}
     }
 
-    function getGroupConfig(groupId) {
-      return CLASS_GROUPS.find(g => g.id === groupId) || CLASS_GROUPS[0];
-    }
-
+    function getGroupConfig(groupId) { return CLASS_GROUPS.find(g => g.id === groupId) || CLASS_GROUPS[0]; }
     function sectionsForGroup(groupId) {
       const cfg = getGroupConfig(groupId);
       const arr = [];
-      for (let c = "A".charCodeAt(0); c <= cfg.maxSec.charCodeAt(0); c++) {
-        arr.push(String.fromCharCode(c));
-      }
+      for (let c = "A".charCodeAt(0); c <= cfg.maxSec.charCodeAt(0); c++) arr.push(String.fromCharCode(c));
       return arr;
     }
 
-    function emptyAssess() {
-      return { q: "", m: "", a: "", f: "" };
-    }
-
+    function emptyAssess() { return { q: "", m: "", a: "", f: "" }; }
     function makeRow(no) {
-      return {
-        no: no,
-        name: "",
-        subjectAssess: {},
-        sem1Scores: {},
-        sem2Scores: {},
-        late: 0,
-        conduct: "",
-        note: "",
-        pendingSync: false
-      };
+      return { no: no, name: "", subjectAssess: {}, sem1Scores: {}, sem2Scores: {}, late: 0, conduct: "", note: "", pendingSync: false };
     }
 
     function buildYearClassesMap() {
@@ -1336,9 +1212,7 @@
       CLASS_GROUPS.forEach(grp => {
         sectionsForGroup(grp.id).forEach(sec => {
           const rows = [];
-          for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) {
-            rows.push(makeRow(i));
-          }
+          for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) rows.push(makeRow(i));
           classes[`${grp.id}__${sec}`] = { subject: "", rows: rows };
         });
       });
@@ -1353,21 +1227,10 @@
         history[yr] = buildYearClassesMap();
       });
       return {
-        schoolId: schoolId,
-        academicYear: "2019 ዓ.ም",
-        lockedYears: [],
-        groupId: "9",
-        sec: "A",
-        owner: "School Principal",
-        principalPassword: getSchoolDefaultPassword(schoolId),
-        staffPin: DEFAULT_STAFF_PIN,
-        customPins: {},
-        permClassKey: "9__A",
-        permSubject: "",
-        selectedRef: null,
-        offlineQueue: [],
-        years: years,
-        history: history
+        schoolId: schoolId, academicYear: "2019 ዓ.ም", lockedYears: [], groupId: "9", sec: "A",
+        owner: "School Principal", principalPassword: getSchoolDefaultPassword(schoolId),
+        staffPin: DEFAULT_STAFF_PIN, customPins: {}, permClassKey: "9__A", permSubject: "",
+        selectedRef: null, offlineQueue: [], years: years, history: history
       };
     }
 
@@ -1404,10 +1267,8 @@
           let yr = old.academicYear || "2019 ዓ.ም";
           if (!ACADEMIC_YEARS.includes(yr)) yr = "2019 ዓ.ም";
           bucket.academicYear = yr;
-
           if (!bucket.years || typeof bucket.years !== "object") bucket.years = {};
           if (!bucket.history || typeof bucket.history !== "object") bucket.history = {};
-
           ACADEMIC_YEARS.forEach(y => {
             if (!bucket.years[y]) bucket.years[y] = buildYearClassesMap();
             if (!bucket.history[y]) bucket.history[y] = JSON.parse(JSON.stringify(bucket.years[y]));
@@ -1418,33 +1279,21 @@
       return base;
     }
 
-    /* Merge remote cloud school data with local school data without losing either side's records */
     function mergeSchoolBucketWithRemote(localBucket, remoteBucket) {
       if (!remoteBucket || typeof remoteBucket !== "object") return localBucket;
       const merged = Object.assign(createEmptySchoolBucket(localBucket.schoolId), localBucket);
-
       if (Array.isArray(remoteBucket.lockedYears)) {
         const setLocked = new Set(merged.lockedYears || []);
-        remoteBucket.lockedYears.forEach(y => {
-          if (ACADEMIC_YEARS.includes(y)) setLocked.add(y);
-        });
+        remoteBucket.lockedYears.forEach(y => { if (ACADEMIC_YEARS.includes(y)) setLocked.add(y); });
         merged.lockedYears = Array.from(setLocked);
       }
-
       if (remoteBucket.customPins && typeof remoteBucket.customPins === "object") {
         merged.customPins = Object.assign({}, remoteBucket.customPins, merged.customPins || {});
       }
-
       ACADEMIC_YEARS.forEach(yr => {
-        const locY = merged.years?.[yr] || buildYearClassesMap();
-        const remY = remoteBucket.years?.[yr] || {};
-        merged.years[yr] = mergeYearMap(locY, remY);
-
-        const locH = merged.history?.[yr] || buildYearClassesMap();
-        const remH = remoteBucket.history?.[yr] || {};
-        merged.history[yr] = mergeYearMap(locH, remH);
+        merged.years[yr] = mergeYearMap(merged.years?.[yr] || buildYearClassesMap(), remoteBucket.years?.[yr] || {});
+        merged.history[yr] = mergeYearMap(merged.history?.[yr] || buildYearClassesMap(), remoteBucket.history?.[yr] || {});
       });
-
       return merged;
     }
 
@@ -1464,27 +1313,20 @@
           const lRow = out[ck].rows[i];
           const rRow = rCls.rows[i];
           if (!rRow) continue;
-          if ((!lRow.name || !lRow.name.trim()) && rRow.name && rRow.name.trim()) {
-            lRow.name = rRow.name;
-          }
+          if ((!lRow.name || !lRow.name.trim()) && rRow.name && rRow.name.trim()) lRow.name = rRow.name;
           lRow.sem1Scores = Object.assign({}, rRow.sem1Scores || {}, lRow.sem1Scores || {});
           lRow.sem2Scores = Object.assign({}, rRow.sem2Scores || {}, lRow.sem2Scores || {});
-
           const mergedAssess = Object.assign({}, lRow.subjectAssess || {});
           Object.keys(rRow.subjectAssess || {}).forEach(subKey => {
             const lSub = mergedAssess[subKey];
             const rSub = rRow.subjectAssess[subKey];
-            if (!lSub) {
-              mergedAssess[subKey] = Object.assign({}, rSub);
-            } else {
-              mergedAssess[subKey] = {
-                sem1: Object.assign({}, rSub?.sem1 || {}, lSub.sem1 || {}),
-                sem2: Object.assign({}, rSub?.sem2 || {}, lSub.sem2 || {})
-              };
-            }
+            if (!lSub) mergedAssess[subKey] = Object.assign({}, rSub);
+            else mergedAssess[subKey] = {
+              sem1: Object.assign({}, rSub?.sem1 || {}, lSub.sem1 || {}),
+              sem2: Object.assign({}, rSub?.sem2 || {}, lSub.sem2 || {})
+            };
           });
           lRow.subjectAssess = mergedAssess;
-
           lRow.late = Math.max(Number(lRow.late || 0), Number(rRow.late || 0));
           if (!lRow.conduct && rRow.conduct) lRow.conduct = rRow.conduct;
           if (!lRow.note && rRow.note) lRow.note = rRow.note;
@@ -1501,9 +1343,7 @@
         const pipeIdx = jsonPart.indexOf("|SR_URL:");
         if (pipeIdx !== -1) jsonPart = jsonPart.slice(0, pipeIdx);
         return JSON.parse(jsonPart);
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     function writeWindowBackup(serialized) {
@@ -1525,9 +1365,7 @@
           try {
             const tx = req.result.transaction(IDB_STORE, "readwrite");
             tx.objectStore(IDB_STORE).put(serialized, STORAGE_KEY);
-            if (store.cloudUrl) {
-              tx.objectStore(IDB_STORE).put(store.cloudUrl, SAVED_URL_KEY);
-            }
+            if (store.cloudUrl) tx.objectStore(IDB_STORE).put(store.cloudUrl, SAVED_URL_KEY);
           } catch (e) {}
         };
       } catch (e) {}
@@ -1535,34 +1373,24 @@
 
     function loadStore() {
       let parsed = null;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) parsed = JSON.parse(raw);
-      } catch (err) {
-        parsed = null;
-      }
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) parsed = JSON.parse(raw); } catch (err) { parsed = null; }
       if (!parsed) parsed = readWindowBackup();
       const norm = normalizeStore(parsed);
-      if (norm.cloudUrl) {
-        try { localStorage.setItem(SAVED_URL_KEY, norm.cloudUrl); } catch (e) {}
-      }
+      if (norm.cloudUrl) { try { localStorage.setItem(SAVED_URL_KEY, norm.cloudUrl); } catch (e) {} }
       return norm;
     }
 
     let store = loadStore();
 
     function currentSchool() {
-      if (!store.schools[store.activeSchool]) {
-        store.schools[store.activeSchool] = createEmptySchoolBucket(store.activeSchool);
-      }
+      if (!store.schools[store.activeSchool]) store.schools[store.activeSchool] = createEmptySchoolBucket(store.activeSchool);
       return store.schools[store.activeSchool];
     }
 
     function isPastYearLockedByReset(yr, sch) {
       const target = sch || currentSchool();
       const yearToCheck = yr || target.academicYear || "2019 ዓ.ም";
-      if (!Array.isArray(target.lockedYears)) return false;
-      if (!target.lockedYears.includes(yearToCheck)) return false;
+      if (!Array.isArray(target.lockedYears) || !target.lockedYears.includes(yearToCheck)) return false;
       return !sessionUnlockedArchivedYears.has(`${store.activeSchool}__${yearToCheck}`);
     }
 
@@ -1570,9 +1398,7 @@
       const target = sch || currentSchool();
       if (!yr || !ACADEMIC_YEARS.includes(yr)) return;
       if (!Array.isArray(target.lockedYears)) target.lockedYears = [];
-      if (!target.lockedYears.includes(yr)) {
-        target.lockedYears.push(yr);
-      }
+      if (!target.lockedYears.includes(yr)) target.lockedYears.push(yr);
       sessionUnlockedArchivedYears.delete(`${store.activeSchool}__${yr}`);
       persistSessionUnlocks();
     }
@@ -1582,21 +1408,18 @@
       const yr = sch.academicYear || "2019 ዓ.ም";
       if (!sch.lockedYears || !sch.lockedYears.includes(yr)) return true;
       if (sessionUnlockedArchivedYears.has(`${store.activeSchool}__${yr}`)) return true;
-
       const pTitle = getSchoolPrincipalLabel(store.activeSchool);
       const entered = prompt(`"${yr}" በReset ተቆልፏል። ለመክፈት የ${pTitle} ፓስዋርድ ያስገቡ፡`);
       if (entered && verifySchoolPrincipalPassword(entered)) {
         sessionUnlockedArchivedYears.add(`${store.activeSchool}__${yr}`);
         persistSessionUnlocks();
         updateArchivedLockBanners();
-        if (tabContext === "subjects") renderSubjects();
-        else renderHome();
+        if (tabContext === "subjects") renderSubjects(); else renderHome();
         setGlobalStatus(`የ${pTitle} ፓስዋርድ ተረጋግጧል። "${yr}" ተከፍቷል።`);
         return true;
-      } else {
-        setGlobalStatus(`ፓስዋርዱ ትክክል አይደለም። "${yr}" ተቆልፎ ቆይቷል (የ${pTitle} ፓስዋርድ ብቻ ይከፍተዋል)።`);
-        return false;
       }
+      setGlobalStatus(`ፓስዋርዱ ትክክል አይደለም። "${yr}" ተቆልፎ ቆይቷል (የ${pTitle} ፓስዋርድ ብቻ ይከፍተዋል)።`);
+      return false;
     }
 
     function updateArchivedLockBanners() {
@@ -1604,14 +1427,12 @@
       const yr = sch.academicYear || "2019 ዓ.ም";
       const isLocked = isPastYearLockedByReset(yr, sch);
       const pTitle = getSchoolPrincipalLabel(store.activeSchool);
-
       const hBanner = document.getElementById("homeArchivedLockBanner");
       const hText = document.getElementById("homeArchivedLockText");
       if (hBanner && hText) {
         hText.textContent = `🔒 "${yr}" በReset ተቆልፏል (መረጃው በHistory ላይ ተጠብቋል)። ለመክፈት የ${pTitle} ፓስዋርድ ያስገቡ።`;
         hBanner.classList.toggle("open", isLocked);
       }
-
       const sBanner = document.getElementById("subjectsArchivedLockBanner");
       const sText = document.getElementById("subjectsArchivedLockText");
       if (sBanner && sText) {
@@ -1644,37 +1465,24 @@
         for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) rows.push(makeRow(i));
         histMap[ck] = { subject: subjectCode || "", rows: rows };
       }
-      while (histMap[ck].rows.length <= idx) {
-        histMap[ck].rows.push(makeRow(histMap[ck].rows.length + 1));
-      }
+      while (histMap[ck].rows.length <= idx) histMap[ck].rows.push(makeRow(histMap[ck].rows.length + 1));
       const existing = histMap[ck].rows[idx];
       existing.no = rowObj.no;
       if (rowObj.name && rowObj.name.trim() !== "") existing.name = rowObj.name;
       else if (rowObj.name === "") existing.name = "";
-
       if (!existing.sem1Scores) existing.sem1Scores = {};
       if (!existing.sem2Scores) existing.sem2Scores = {};
       if (!existing.subjectAssess) existing.subjectAssess = {};
-
       if (subjectCode) {
-        if (rowObj.sem1Scores && rowObj.sem1Scores[subjectCode] !== undefined) {
-          existing.sem1Scores[subjectCode] = rowObj.sem1Scores[subjectCode];
-        } else {
-          delete existing.sem1Scores[subjectCode];
-        }
-        if (rowObj.sem2Scores && rowObj.sem2Scores[subjectCode] !== undefined) {
-          existing.sem2Scores[subjectCode] = rowObj.sem2Scores[subjectCode];
-        } else {
-          delete existing.sem2Scores[subjectCode];
-        }
-        if (rowObj.subjectAssess && rowObj.subjectAssess[subjectCode]) {
-          existing.subjectAssess[subjectCode] = Object.assign({}, rowObj.subjectAssess[subjectCode]);
-        }
+        if (rowObj.sem1Scores && rowObj.sem1Scores[subjectCode] !== undefined) existing.sem1Scores[subjectCode] = rowObj.sem1Scores[subjectCode];
+        else delete existing.sem1Scores[subjectCode];
+        if (rowObj.sem2Scores && rowObj.sem2Scores[subjectCode] !== undefined) existing.sem2Scores[subjectCode] = rowObj.sem2Scores[subjectCode];
+        else delete existing.sem2Scores[subjectCode];
+        if (rowObj.subjectAssess && rowObj.subjectAssess[subjectCode]) existing.subjectAssess[subjectCode] = Object.assign({}, rowObj.subjectAssess[subjectCode]);
       } else {
         Object.assign(existing.sem1Scores, rowObj.sem1Scores || {});
         Object.assign(existing.sem2Scores, rowObj.sem2Scores || {});
       }
-
       existing.late = Number(rowObj.late ?? existing.late ?? 0);
       existing.conduct = rowObj.conduct !== undefined ? rowObj.conduct : (existing.conduct || "");
       existing.note = rowObj.note !== undefined ? rowObj.note : (existing.note || "");
@@ -1686,9 +1494,7 @@
         if (persistedUrl && !store.cloudUrl) store.cloudUrl = persistedUrl;
         const serialized = JSON.stringify(store);
         try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
-        if (store.cloudUrl) {
-          try { localStorage.setItem(SAVED_URL_KEY, store.cloudUrl); } catch (e) {}
-        }
+        if (store.cloudUrl) { try { localStorage.setItem(SAVED_URL_KEY, store.cloudUrl); } catch (e) {} }
         writeWindowBackup(serialized);
         writeIDBBackup(serialized);
       } catch (err) {}
@@ -1697,8 +1503,7 @@
     function restoreFromIDBIfEmpty() {
       restoreUrlFromIDBIfMissing();
       try {
-        if (!("indexedDB" in window)) return;
-        if (localStorage.getItem(STORAGE_KEY)) return;
+        if (!("indexedDB" in window) || localStorage.getItem(STORAGE_KEY)) return;
         const req = indexedDB.open(IDB_NAME, 1);
         req.onupgradeneeded = function () {
           const db = req.result;
@@ -1722,22 +1527,16 @@
       } catch (e) {}
     }
 
-    function setGlobalStatus(msg) {
-      document.getElementById("globalStatus").textContent = msg;
-    }
-
+    function setGlobalStatus(msg) { document.getElementById("globalStatus").textContent = msg; }
     function getActiveHomeSubjectCode(cls) {
       const sch = currentSchool();
-      if (sch.owner === "Subject Teacher") return sch.permSubject || "";
-      return cls.subject || "";
+      return sch.owner === "Subject Teacher" ? (sch.permSubject || "") : (cls.subject || "");
     }
 
     function getRowSubjectAssess(r, subCode, semNum) {
       if (!subCode) return emptyAssess();
       if (!r.subjectAssess || typeof r.subjectAssess !== "object") r.subjectAssess = {};
-      if (!r.subjectAssess[subCode]) {
-        r.subjectAssess[subCode] = { sem1: emptyAssess(), sem2: emptyAssess() };
-      }
+      if (!r.subjectAssess[subCode]) r.subjectAssess[subCode] = { sem1: emptyAssess(), sem2: emptyAssess() };
       const s1 = r.subjectAssess[subCode].sem1 || emptyAssess();
       const s2 = r.subjectAssess[subCode].sem2 || emptyAssess();
       if (s1.q === undefined) s1.q = s1.h || "";
@@ -1766,18 +1565,12 @@
         if (!r.subjectAssess || typeof r.subjectAssess !== "object") r.subjectAssess = {};
         if (!r.sem1Scores || typeof r.sem1Scores !== "object") r.sem1Scores = {};
         if (!r.sem2Scores || typeof r.sem2Scores !== "object") r.sem2Scores = {};
-        if (activeSub) {
-          getRowSubjectAssess(r, activeSub, 1);
-          getRowSubjectAssess(r, activeSub, 2);
-        }
+        if (activeSub) { getRowSubjectAssess(r, activeSub, 1); getRowSubjectAssess(r, activeSub, 2); }
       });
       return yearMap[k];
     }
 
-    function isSchoolPrincipal() {
-      return currentSchool().owner === "School Principal";
-    }
-
+    function isSchoolPrincipal() { return currentSchool().owner === "School Principal"; }
     function verifySchoolPrincipalPassword(inputVal) {
       const sch = currentSchool();
       const entered = (inputVal || "").trim();
@@ -1794,9 +1587,7 @@
       if (!subCode) return false;
       const sch = currentSchool();
       if (isPastYearLockedByReset(sch.academicYear, sch)) return false;
-      if (sch.owner === "Subject Teacher") {
-        return sch.permClassKey === `${sch.groupId}__${sch.sec}` && sch.permSubject === subCode;
-      }
+      if (sch.owner === "Subject Teacher") return sch.permClassKey === `${sch.groupId}__${sch.sec}` && sch.permSubject === subCode;
       return sessionUnlockedHomeKey === getCurrentHomeUnlockKey(subCode);
     }
 
@@ -1824,16 +1615,10 @@
 
     function promptUnlockCurrentHomeSubject() {
       const sch = currentSchool();
-      if (isPastYearLockedByReset(sch.academicYear, sch)) {
-        promptUnlockArchivedYear("home");
-        return;
-      }
+      if (isPastYearLockedByReset(sch.academicYear, sch)) { promptUnlockArchivedYear("home"); return; }
       const cls = ensureClass(sch.groupId, sch.sec);
       const subCode = getActiveHomeSubjectCode(cls);
-      if (!subCode) {
-        setGlobalStatus("መጀመሪያ ከ 'Subject' ድሮፕዳውን ትምህርት ምረጥ።");
-        return;
-      }
+      if (!subCode) { setGlobalStatus("መጀመሪያ ከ 'Subject' ድሮፕዳውን ትምህርት ምረጥ።"); return; }
       const cfg = getGroupConfig(sch.groupId);
       const expectedPin = getClassSubjectPin(store.activeSchool, sch.groupId, subCode);
       const entered = prompt(`${cfg.label} - ${sch.sec} (${subCode.trim()}) የመምህር ኮድ ያስገቡ፡`);
@@ -1849,17 +1634,11 @@
 
     function promptUnlockCurrentHomeroom() {
       const sch = currentSchool();
-      if (isPastYearLockedByReset(sch.academicYear, sch)) {
-        promptUnlockArchivedYear("subjects");
-        return;
-      }
+      if (isPastYearLockedByReset(sch.academicYear, sch)) { promptUnlockArchivedYear("subjects"); return; }
       const cfg = getGroupConfig(sch.groupId);
       const expectedHrPin = getHomeroomPin(store.activeSchool, sch.groupId, sch.sec);
       const entered = prompt(`${cfg.label} - ${sch.sec} የስምጠሪ ኮድ ወይም የርዕሰ መምህር ፓስዋርድ ያስገቡ፡`);
-      if (!entered) {
-        setGlobalStatus("ኮድ ወይም ፓስዋርድ አልገባም።");
-        return;
-      }
+      if (!entered) { setGlobalStatus("ኮድ ወይም ፓስዋርድ አልገባም።"); return; }
       const trimmed = entered.trim();
       if (verifySchoolPrincipalPassword(trimmed)) {
         sessionUnlockedPrincipal12Subjects = true;
@@ -1894,7 +1673,7 @@
       renderSubjects();
       renderHistory();
       renderFailedReport();
-      dirtyTabs = { home: false, subjects: false, history: false, failed: false };
+      dirtyTabs = { subjects: false, history: false, failed: false };
     }
 
     function onSchoolChange() {
@@ -1912,7 +1691,7 @@
       saveStore();
       refreshAllViews();
       const cfg = getGroupConfig(sch.groupId);
-      setGlobalStatus(`ትምህርት ቤት ተቀይሯል፡ ${getSchoolLabel(store.activeSchool)} — ${sch.academicYear} | ${cfg.label} - ${sch.sec} (ፓስዋርድ/ኮድ ገብቶ Roster ይከፈት)`);
+      setGlobalStatus(`ትምህርት ቤት ተቀይሯል፡ ${getSchoolLabel(store.activeSchool)} — ${sch.academicYear} | ${cfg.label} - ${sch.sec}`);
     }
 
     function applyAcademicYearSelection(chosenYr) {
@@ -1923,86 +1702,48 @@
       ensureClass(sch.groupId, sch.sec, chosenYr);
       saveStore();
       refreshAllViews();
-      if (isPastYearLockedByReset(chosenYr, sch)) {
-        setGlobalStatus(`"${chosenYr}" በReset ተቆልፏል። ለመክፈት የ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ያስገቡ።`);
-      } else {
-        setGlobalStatus(`የHome ዓመተ ምህረት ወደ "${chosenYr}" ተቀይሯል (${getSchoolLabel(store.activeSchool)})።`);
-      }
+      if (isPastYearLockedByReset(chosenYr, sch)) setGlobalStatus(`"${chosenYr}" በReset ተቆልፏል።`);
+      else setGlobalStatus(`የHome ዓመተ ምህረት ወደ "${chosenYr}" ተቀይሯል።`);
     }
 
-    function onHomeYearChange() {
-      applyAcademicYearSelection(document.getElementById("hYear").value);
-    }
-
-    function onSubjectYearChange() {
-      applyAcademicYearSelection(document.getElementById("sYear").value);
-    }
+    function onHomeYearChange() { applyAcademicYearSelection(document.getElementById("hYear").value); }
+    function onSubjectYearChange() { applyAcademicYearSelection(document.getElementById("sYear").value); }
 
     function canEditNamesAndStructure() {
       const sch = currentSchool();
       if (isPastYearLockedByReset(sch.academicYear, sch)) return false;
       if (sch.owner === "School Principal") return true;
-      const curKey = `${sch.groupId}__${sch.sec}`;
-      if (sch.owner === "Homeroom") return sch.permClassKey === curKey;
-      return false;
+      return sch.owner === "Homeroom" && sch.permClassKey === `${sch.groupId}__${sch.sec}`;
     }
 
     function revealTeacherPinsWithPrincipalAuth() {
       const passVal = document.getElementById("directorAuthPass").value;
-      if (!verifySchoolPrincipalPassword(passVal)) {
-        setGlobalStatus("የርዕሰ መምህር ፓስዋርድ ስላልገባ ወይም ስለተሳሳተ የመምህራን ፓስዋርድ አይታይም።");
-        return;
-      }
+      if (!verifySchoolPrincipalPassword(passVal)) { setGlobalStatus("የርዕሰ መምህር ፓስዋርድ ትክክል አይደለም።"); return; }
       const panel = document.getElementById("teacherPinsSecretPanel");
       const sLabel = getSchoolLabel(store.activeSchool);
       const staffCodeCurrent = getStaffPin(store.activeSchool);
       const classBlocks = CLASS_GROUPS.map(grp => {
-        const subPins = grp.subjects.map(code =>
-          `<code>${code.trim()}</code>: <code>${getClassSubjectPin(store.activeSchool, grp.id, code)}</code>`
-        ).join(" | ");
-        const hrPins = sectionsForGroup(grp.id).map(sec =>
-          `<code>${grp.id}${sec} HR</code>: <code>${getHomeroomPin(store.activeSchool, grp.id, sec)}</code>`
-        ).join(" | ");
+        const subPins = grp.subjects.map(code => `<code>${code.trim()}</code>: <code>${getClassSubjectPin(store.activeSchool, grp.id, code)}</code>`).join(" | ");
+        const hrPins = sectionsForGroup(grp.id).map(sec => `<code>${grp.id}${sec} HR</code>: <code>${getHomeroomPin(store.activeSchool, grp.id, sec)}</code>`).join(" | ");
         return `<div style="margin-top:5px;"><strong>${esc(grp.label)}</strong> — ${subPins}<div style="margin-top:2px;"><em>ስምጠሪ ኮዶች:</em> ${hrPins}</div></div>`;
       }).join("");
-
-      panel.innerHTML =
-        `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">` +
-          `<strong>የ${esc(sLabel)} የክፍል፣ የትምህርት፣ የስምጠሪ እና የስታፍ ኮዶች (በርዕሰ መምህር ፍቃድ የተከፈተ):</strong>` +
-          `<button type="button" class="b-red" onclick="hideTeacherPinsPanel()">ዝጋ</button>` +
-        `</div>` +
-        `<div style="margin-top:4px;"><strong>የስታፍ ኮድ (ባህሪ/ማርፈድ/ማስታወሻ):</strong> <code>${esc(staffCodeCurrent)}</code></div>` +
-        classBlocks;
+      panel.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><strong>የ${esc(sLabel)} ኮዶች:</strong><button type="button" class="b-red" onclick="hideTeacherPinsPanel()">ዝጋ</button></div><div style="margin-top:4px;"><strong>የስታፍ ኮድ:</strong> <code>${esc(staffCodeCurrent)}</code></div>` + classBlocks;
       panel.style.display = "block";
-      setGlobalStatus(`የ${sLabel} ኮዶች ታይተዋል። "ዝጋ" ሲነካ ፓስዋርዱ ይጸዳና ኮዶቹ ይሸፈናሉ።`);
     }
 
     function hideTeacherPinsPanel(silent) {
       const panel = document.getElementById("teacherPinsSecretPanel");
-      if (panel) {
-        panel.innerHTML = "";
-        panel.style.display = "none";
-      }
+      if (panel) { panel.innerHTML = ""; panel.style.display = "none"; }
       const dirPassInput = document.getElementById("directorAuthPass");
       if (dirPassInput) dirPassInput.value = "";
-      if (!silent) {
-        setGlobalStatus("የርዕሰ መምህር ፓስዋርድ ተጸድቷል፤ የመምህራን ኮዶችም ተሸፍነዋል።");
-      }
+      if (!silent) setGlobalStatus("ኮዶቹ ተሸፍነዋል።");
     }
 
     function setSchoolStaffPinByPrincipal() {
-      const passVal = document.getElementById("directorAuthPass").value;
-      if (!verifySchoolPrincipalPassword(passVal)) {
-        setGlobalStatus(`የስታፍ ኮድ ለማስቀመጥ የ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ያስገቡ።`);
-        return;
-      }
+      if (!verifySchoolPrincipalPassword(document.getElementById("directorAuthPass").value)) { setGlobalStatus("የርዕሰ መምህር ፓስዋርድ ያስገቡ።"); return; }
       const nextStaffPin = (document.getElementById("principalStaffPinInput").value || "").trim();
-      if (!nextStaffPin) {
-        setGlobalStatus("እባክህ አዲስ ኮድ ጻፍ።");
-        return;
-      }
-      const sch = currentSchool();
-      sch.staffPin = nextStaffPin;
+      if (!nextStaffPin) { setGlobalStatus("አዲስ ኮድ ጻፍ።"); return; }
+      currentSchool().staffPin = nextStaffPin;
       document.getElementById("principalStaffPinInput").value = "";
       saveStore();
       setGlobalStatus(`የስታፍ ኮድ ወደ "${nextStaffPin}" ተቀይሯል።`);
@@ -2022,147 +1763,76 @@
       const pinType = document.getElementById("teacherPinType").value;
       const oldPin = document.getElementById("teacherOldPinInput").value.trim();
       const newPin = document.getElementById("teacherNewPinInput").value.trim();
-
-      if (!newPin) {
-        setGlobalStatus("እባክህ አዲስ ኮድ ጻፍ።");
-        return;
-      }
-
-      if (!sch.customPins || typeof sch.customPins !== "object") {
-        sch.customPins = {};
-      }
-
+      if (!newPin) { setGlobalStatus("አዲስ ኮድ ጻፍ።"); return; }
+      if (!sch.customPins || typeof sch.customPins !== "object") sch.customPins = {};
       if (pinType === "HR") {
-        const classSecVal = document.getElementById("hrPinClassSec").value;
-        const parts = classSecVal.split("__");
-        const grpId = parts[0];
-        const sec = parts[1];
-        const cfg = getGroupConfig(grpId);
-        const currentHrPin = getHomeroomPin(store.activeSchool, grpId, sec);
-        if (oldPin !== currentHrPin) {
-          setGlobalStatus(`የአሁኑ የ${cfg.label} - ${sec} ስምጠሪ ኮድ ትክክል አይደለም።`);
-          return;
-        }
+        const [grpId, sec] = document.getElementById("hrPinClassSec").value.split("__");
+        if (oldPin !== getHomeroomPin(store.activeSchool, grpId, sec)) { setGlobalStatus("የድሮ ስምጠሪ ኮድ ትክክል አይደለም።"); return; }
         sch.customPins[`HR__${grpId}__${sec}`] = newPin;
-        document.getElementById("teacherOldPinInput").value = "";
-        document.getElementById("teacherNewPinInput").value = "";
-        saveStore();
-        setGlobalStatus(`${cfg.label} - ${sec} የስምጠሪ ኮድ በተሳካ ሁኔታ ተቀይሯል።`);
-        return;
+      } else {
+        const grpId = document.getElementById("teacherPinClass").value;
+        const subCode = document.getElementById("teacherPinSubject").value;
+        if (oldPin !== getClassSubjectPin(store.activeSchool, grpId, subCode)) { setGlobalStatus("የድሮ የመምህር ኮድ ትክክል አይደለም።"); return; }
+        sch.customPins[`${grpId}__${subCode.trim()}`] = newPin;
       }
-
-      const grpId = document.getElementById("teacherPinClass").value;
-      const subCode = document.getElementById("teacherPinSubject").value;
-      const cfg = getGroupConfig(grpId);
-      const currentSubPin = getClassSubjectPin(store.activeSchool, grpId, subCode);
-      if (oldPin !== currentSubPin) {
-        setGlobalStatus(`የአሁኑ የ${cfg.label} (${subCode.trim()}) የመምህር ኮድ ትክክል አይደለም።`);
-        return;
-      }
-      sch.customPins[`${grpId}__${subCode.trim()}`] = newPin;
       document.getElementById("teacherOldPinInput").value = "";
       document.getElementById("teacherNewPinInput").value = "";
       saveStore();
-      setGlobalStatus(`${cfg.label} (${subCode.trim()}) የመምህር ኮድ በተሳካ ሁኔታ ተቀይሯል።`);
+      setGlobalStatus("ኮድ በተሳካ ሁኔታ ተቀይሯል።");
     }
 
     function applyPasswordChange(oldPassVal, newPassVal, oldInputId, newInputId) {
       const sch = currentSchool();
-      if (!verifySchoolPrincipalPassword(oldPassVal)) {
-        setGlobalStatus(`የድሮው ፓስዋርድ ትክክል አይደለም። የ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ያስገቡ።`);
-        return;
-      }
+      if (!verifySchoolPrincipalPassword(oldPassVal)) { setGlobalStatus("የድሮው ፓስዋርድ ትክክል አይደለም።"); return; }
       const nextPass = (newPassVal || "").trim();
-      if (!nextPass) {
-        setGlobalStatus("እባክህ አዲስ ፓስዋርድ ጻፍ።");
-        return;
-      }
+      if (!nextPass) { setGlobalStatus("አዲስ ፓስዋርድ ጻፍ።"); return; }
       sch.principalPassword = nextPass;
       if (oldInputId) document.getElementById(oldInputId).value = "";
       if (newInputId) document.getElementById(newInputId).value = "";
       saveStore();
-      setGlobalStatus(`የ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ በተሳካ ሁኔታ ተቀይሯል።`);
+      setGlobalStatus("የርዕሰ መምህር ፓስዋርድ ተቀይሯል።");
     }
 
-    function setCustomSchoolPassword() {
-      applyPasswordChange(
-        document.getElementById("yearResetPassword").value,
-        document.getElementById("newTeacherPasswordInput").value,
-        "yearResetPassword",
-        "newTeacherPasswordInput"
-      );
-    }
-
-    function changePasswordFromSync() {
-      applyPasswordChange(
-        document.getElementById("directorAuthPass").value,
-        document.getElementById("syncNewPasswordInput").value,
-        "directorAuthPass",
-        "syncNewPasswordInput"
-      );
-    }
+    function setCustomSchoolPassword() { applyPasswordChange(document.getElementById("yearResetPassword").value, document.getElementById("newTeacherPasswordInput").value, "yearResetPassword", "newTeacherPasswordInput"); }
+    function changePasswordFromSync() { applyPasswordChange(document.getElementById("directorAuthPass").value, document.getElementById("syncNewPasswordInput").value, "directorAuthPass", "syncNewPasswordInput"); }
 
     function fillYearDropdown(el, includeAll, selectedVal) {
       let html = includeAll ? `<option value="ALL">ሁሉም ዓመታት (2018 - 2025)</option>` : "";
-      ACADEMIC_YEARS.forEach(yr => {
-        html += `<option value="${esc(yr)}">${esc(yr)}</option>`;
-      });
+      ACADEMIC_YEARS.forEach(yr => { html += `<option value="${esc(yr)}">${esc(yr)}</option>`; });
       el.innerHTML = html;
       el.value = selectedVal || (includeAll ? "ALL" : "2019 ዓ.ም");
     }
 
     function fillSubjectSelect(selectEl, selectedCode) {
-      let html = `<option value="">Subject (ትምህርት ምረጥ)</option>`;
-      html += ALL_SUBJECT_OPTIONS.map(s =>
-        `<option value="${esc(s.code)}">${esc(s.label)}</option>`
-      ).join("");
-      selectEl.innerHTML = html;
+      selectEl.innerHTML = `<option value="">Subject (ትምህርት ምረጥ)</option>` + ALL_SUBJECT_OPTIONS.map(s => `<option value="${esc(s.code)}">${esc(s.label)}</option>`).join("");
       selectEl.value = selectedCode || "";
     }
 
     function fillTeacherPinSubjectSelect(selectEl) {
-      selectEl.innerHTML = ALL_SUBJECT_OPTIONS.map(s =>
-        `<option value="${esc(s.code)}">${esc(s.label)}</option>`
-      ).join("");
+      selectEl.innerHTML = ALL_SUBJECT_OPTIONS.map(s => `<option value="${esc(s.code)}">${esc(s.label)}</option>`).join("");
     }
 
     function fillHrClassSecDropdown(selectEl) {
       const sch = currentSchool();
       const opts = [];
-      CLASS_GROUPS.forEach(g => {
-        sectionsForGroup(g.id).forEach(sec => {
-          opts.push(`<option value="${g.id}__${sec}">${g.label} - ${sec} (ስምጠሪ)</option>`);
-        });
-      });
+      CLASS_GROUPS.forEach(g => sectionsForGroup(g.id).forEach(sec => opts.push(`<option value="${g.id}__${sec}">${g.label} - ${sec} (ስምጠሪ)</option>`)));
       selectEl.innerHTML = opts.join("");
       selectEl.value = `${sch.groupId}__${sch.sec}`;
     }
 
     function fillGroupDropdown(el, includeAll) {
-      let html = includeAll ? `<option value="ALL">ሁሉም ክፍሎች (9ኛ - 12ኛ)</option>` : "";
-      CLASS_GROUPS.forEach(g => {
-        html += `<option value="${g.id}">${g.label}</option>`;
-      });
-      el.innerHTML = html;
+      el.innerHTML = (includeAll ? `<option value="ALL">ሁሉም ክፍሎች (9ኛ - 12ኛ)</option>` : "") + CLASS_GROUPS.map(g => `<option value="${g.id}">${g.label}</option>`).join("");
     }
 
     function fillSecDropdown(el, groupId, includeAll) {
-      let html = includeAll ? `<option value="ALL">ሁሉም</option>` : "";
-      sectionsForGroup(groupId).forEach(s => {
-        html += `<option value="${s}">${s}</option>`;
-      });
-      el.innerHTML = html;
+      el.innerHTML = (includeAll ? `<option value="ALL">ሁሉም</option>` : "") + sectionsForGroup(groupId).map(s => `<option value="${s}">${s}</option>`).join("");
     }
 
     function fillPermClassDropdown() {
       const sch = currentSchool();
       const sel = document.getElementById("permClass");
       const opts = [];
-      CLASS_GROUPS.forEach(g => {
-        sectionsForGroup(g.id).forEach(sec => {
-          opts.push(`<option value="${g.id}__${sec}">${g.label} - ${sec}</option>`);
-        });
-      });
+      CLASS_GROUPS.forEach(g => sectionsForGroup(g.id).forEach(sec => opts.push(`<option value="${g.id}__${sec}">${g.label} - ${sec}</option>`)));
       sel.innerHTML = opts.join("");
       sel.value = sch.permClassKey || "9__A";
     }
@@ -2172,12 +1842,10 @@
       const principal = isSchoolPrincipal();
       const isSubTeacher = sch.owner === "Subject Teacher";
       const yearLocked = isPastYearLockedByReset(sch.academicYear, sch);
-
       document.getElementById("hClass").disabled = !principal;
       document.getElementById("hSec").disabled = !principal;
       document.getElementById("hSub").disabled = yearLocked || (!principal && isSubTeacher);
       document.getElementById("hCountInput").disabled = yearLocked || !canEditNamesAndStructure();
-
       document.getElementById("sClass").disabled = !principal;
       document.getElementById("sSec").disabled = !principal;
       document.getElementById("sCountInput").disabled = yearLocked || !canEditNamesAndStructure();
@@ -2194,16 +1862,13 @@
     function syncAllDropdowns() {
       const sch = currentSchool();
       const cls = ensureClass(sch.groupId, sch.sec);
-
       document.getElementById("topSchoolSelect").value = store.activeSchool;
-
       fillYearDropdown(document.getElementById("hYear"), false, sch.academicYear);
       fillGroupDropdown(document.getElementById("hClass"), false);
       document.getElementById("hClass").value = sch.groupId;
       fillSecDropdown(document.getElementById("hSec"), sch.groupId, false);
       document.getElementById("hSec").value = sch.sec;
-      const activeSub = getActiveHomeSubjectCode(cls);
-      fillSubjectSelect(document.getElementById("hSub"), activeSub);
+      fillSubjectSelect(document.getElementById("hSub"), getActiveHomeSubjectCode(cls));
 
       fillYearDropdown(document.getElementById("sYear"), false, sch.academicYear);
       fillGroupDropdown(document.getElementById("sClass"), false);
@@ -2235,9 +1900,7 @@
       const persistedUrl = cleanUrlValue(store.cloudUrl || "") || readPersistedUrlOnly();
       if (persistedUrl) store.cloudUrl = persistedUrl;
       const urlInp = document.getElementById("cloudUrlInput");
-      if (urlInp && (persistedUrl || !urlInp.value)) {
-        urlInp.value = persistedUrl;
-      }
+      if (urlInp && (persistedUrl || !urlInp.value)) urlInp.value = persistedUrl;
 
       applyRoleLockToControls();
       updateHeaderBadges();
@@ -2250,7 +1913,6 @@
         netBadge.textContent = online ? "Online Service" : "Offline Service";
         netBadge.className = `net-pill ${online ? "net-on" : "net-off"}`;
       }
-
       const sch = currentSchool();
       const cfg = getGroupConfig(sch.groupId);
       const lockTag = isPastYearLockedByReset(sch.academicYear, sch) ? " [🔒 የተቆለፈ]" : "";
@@ -2268,11 +1930,7 @@
     }
 
     function onClassChange(which) {
-      if (!isSchoolPrincipal()) {
-        setGlobalStatus(`ክፍል መቀየር የሚችለው ${getSchoolPrincipalLabel(store.activeSchool)} ብቻ ነው።`);
-        syncAllDropdowns();
-        return;
-      }
+      if (!isSchoolPrincipal()) { setGlobalStatus("ክፍል መቀየር የሚችለው ርዕሰ መምህር ብቻ ነው።"); syncAllDropdowns(); return; }
       flushPendingSave();
       sessionUnlockedHomeKey = "";
       const sch = currentSchool();
@@ -2285,17 +1943,11 @@
       persistSessionUnlocks();
       saveStore();
       refreshAllViews();
-      if (which === "subjects" && !isPastYearLockedByReset(sch.academicYear, sch) && !isHomeroomUnlocked()) {
-        promptUnlockCurrentHomeroom();
-      }
+      if (which === "subjects" && !isPastYearLockedByReset(sch.academicYear, sch) && !isHomeroomUnlocked()) promptUnlockCurrentHomeroom();
     }
 
     function onSecChange(which) {
-      if (!isSchoolPrincipal()) {
-        setGlobalStatus(`ሴክሽን መቀየር የሚችለው ${getSchoolPrincipalLabel(store.activeSchool)} ብቻ ነው።`);
-        syncAllDropdowns();
-        return;
-      }
+      if (!isSchoolPrincipal()) { setGlobalStatus("ሴክሽን መቀየር የሚችለው ርዕሰ መምህር ብቻ ነው።"); syncAllDropdowns(); return; }
       flushPendingSave();
       sessionUnlockedHomeKey = "";
       const sch = currentSchool();
@@ -2305,9 +1957,7 @@
       persistSessionUnlocks();
       saveStore();
       refreshAllViews();
-      if (which === "subjects" && !isPastYearLockedByReset(sch.academicYear, sch) && !isHomeroomUnlocked()) {
-        promptUnlockCurrentHomeroom();
-      }
+      if (which === "subjects" && !isPastYearLockedByReset(sch.academicYear, sch) && !isHomeroomUnlocked()) promptUnlockCurrentHomeroom();
     }
 
     function onHistoryFilterChange() {
@@ -2322,16 +1972,10 @@
       renderFailedReport();
     }
 
-    /* Fast tab switch: only re-render when data changed (dirty) */
     function switchTab(tab) {
       flushPendingSave();
       saveCloudUrl();
-      if (tab !== "history" && sessionUnlockedHistoryStaff) {
-        sessionUnlockedHistoryStaff = false;
-        persistSessionUnlocks();
-        dirtyTabs.history = true;
-      }
-
+      if (tab !== "history" && sessionUnlockedHistoryStaff) { sessionUnlockedHistoryStaff = false; persistSessionUnlocks(); }
       ["home", "subjects", "history", "failed", "sync"].forEach(t => {
         document.getElementById(`page-${t}`).classList.toggle("active", t === tab);
         document.getElementById(`tab-${t}`).classList.toggle("active", t === tab);
@@ -2347,40 +1991,18 @@
       document.getElementById("pageTitle").textContent = titles[tab];
       syncHistoryEditLockState();
       updateArchivedLockBanners();
-
-      if (tab === "home" && dirtyTabs.home) {
-        syncHomeInputs();
-        renderHome();
-        dirtyTabs.home = false;
-      }
-      if (tab === "subjects" && dirtyTabs.subjects) {
-        syncSubjectInputs();
-        renderSubjects();
-        dirtyTabs.subjects = false;
-      }
-      if (tab === "history" && dirtyTabs.history) {
-        if (!document.getElementById("edLate").value) document.getElementById("edLate").value = "0";
-        renderHistory();
-        dirtyTabs.history = false;
-      }
-      if (tab === "failed" && dirtyTabs.failed) {
-        renderFailedReport();
-        dirtyTabs.failed = false;
-      }
+      if (tab === "home") { syncHomeInputs(); renderHome(); }
+      if (tab === "subjects") { syncSubjectInputs(); renderSubjects(); dirtyTabs.subjects = false; }
+      if (tab === "history") { if (!document.getElementById("edLate").value) document.getElementById("edLate").value = "0"; renderHistory(); dirtyTabs.history = false; }
+      if (tab === "failed") { renderFailedReport(); dirtyTabs.failed = false; }
       if (tab === "sync") {
         const persistedUrl = cleanUrlValue(store.cloudUrl || "") || readPersistedUrlOnly();
         const urlInp = document.getElementById("cloudUrlInput");
-        if (urlInp) {
-          if (persistedUrl) urlInp.value = persistedUrl;
-          else if (!urlInp.value) urlInp.value = "";
-        }
+        if (urlInp) { if (persistedUrl) urlInp.value = persistedUrl; else if (!urlInp.value) urlInp.value = ""; }
       }
     }
 
-    function toggleDrawer(id) {
-      document.getElementById(id).classList.toggle("open");
-    }
-
+    function toggleDrawer(id) { document.getElementById(id).classList.toggle("open"); }
     function toNum(v, max) {
       if (v === "" || v === null || v === undefined) return null;
       let n = parseFloat(v);
@@ -2393,26 +2015,12 @@
     function calcAssessSem(ass) {
       const qVal = ass?.q !== undefined ? ass.q : (ass?.h || "");
       const hasAny = ass && (qVal !== "" || ass.m !== "" || ass.a !== "" || ass.f !== "");
-      const total = +(
-        (toNum(qVal, 10) ?? 0) +
-        (toNum(ass?.m, 15) ?? 0) +
-        (toNum(ass?.a, 15) ?? 0) +
-        (toNum(ass?.f, 60) ?? 0)
-      ).toFixed(2);
+      const total = +((toNum(qVal, 10) ?? 0) + (toNum(ass?.m, 15) ?? 0) + (toNum(ass?.a, 15) ?? 0) + (toNum(ass?.f, 60) ?? 0)).toFixed(2);
       return { total: total, hasAny: hasAny };
     }
 
     function calcHomeRowForSubject(r, subCode) {
-      if (!subCode) {
-        return {
-          a1: { total: 0, hasAny: false },
-          a2: { total: 0, hasAny: false },
-          hasBoth: false,
-          finalAvg: null,
-          rankScore: 0,
-          hasAny: r.name.trim() !== ""
-        };
-      }
+      if (!subCode) return { a1: { total: 0, hasAny: false }, a2: { total: 0, hasAny: false }, hasBoth: false, finalAvg: null, rankScore: 0, hasAny: r.name.trim() !== "" };
       const s1 = getRowSubjectAssess(r, subCode, 1);
       const s2 = getRowSubjectAssess(r, subCode, 2);
       const a1 = calcAssessSem(s1);
@@ -2421,9 +2029,7 @@
       const hasBoth = a1.hasAny && a2.hasAny;
       const hasAny = hasName || a1.hasAny || a2.hasAny;
       const finalAvg = hasBoth ? +((a1.total + a2.total) / 2).toFixed(2) : null;
-      const rankScore = hasBoth
-        ? finalAvg
-        : (a1.hasAny ? a1.total : (a2.hasAny ? a2.total : 0));
+      const rankScore = hasBoth ? finalAvg : (a1.hasAny ? a1.total : (a2.hasAny ? a2.total : 0));
       return { a1: a1, a2: a2, hasBoth: hasBoth, finalAvg: finalAvg, rankScore: rankScore, hasAny: hasAny };
     }
 
@@ -2431,77 +2037,46 @@
       const sch = currentSchool();
       const subCode = getActiveHomeSubjectCode(cls);
       if (subCode) {
-        const s1 = getRowSubjectAssess(r, subCode, 1);
-        const s2 = getRowSubjectAssess(r, subCode, 2);
-        const a1 = calcAssessSem(s1);
-        const a2 = calcAssessSem(s2);
-
-        if (a1.hasAny) r.sem1Scores[subCode] = String(a1.total);
-        else delete r.sem1Scores[subCode];
-
-        if (a2.hasAny) r.sem2Scores[subCode] = String(a2.total);
-        else delete r.sem2Scores[subCode];
+        const a1 = calcAssessSem(getRowSubjectAssess(r, subCode, 1));
+        const a2 = calcAssessSem(getRowSubjectAssess(r, subCode, 2));
+        if (a1.hasAny) r.sem1Scores[subCode] = String(a1.total); else delete r.sem1Scores[subCode];
+        if (a2.hasAny) r.sem2Scores[subCode] = String(a2.total); else delete r.sem2Scores[subCode];
       }
-
-      const ck = `${sch.groupId}__${sch.sec}`;
-      archiveRowToHistory(sch.academicYear, ck, rowIdx, r, subCode);
+      archiveRowToHistory(sch.academicYear, `${sch.groupId}__${sch.sec}`, rowIdx, r, subCode);
     }
 
     function calcSimpleSemStats(scoreMap, subjectCodes) {
-      let sum = 0;
-      let count = 0;
+      let sum = 0, count = 0;
       subjectCodes.forEach(code => {
         const val = toNum(scoreMap?.[code], 100);
-        if (val !== null) {
-          sum += val;
-          count += 1;
-        }
+        if (val !== null) { sum += val; count += 1; }
       });
       const roundedSum = +sum.toFixed(2);
-      const avg = count > 0 ? +(roundedSum / count).toFixed(2) : 0;
-      return { sum: roundedSum, avg: avg, count: count };
+      return { sum: roundedSum, avg: count > 0 ? +(roundedSum / count).toFixed(2) : 0, count: count };
     }
 
     function calcStudentFullStats(r, subjectCodes) {
       const s1 = calcSimpleSemStats(r.sem1Scores, subjectCodes);
       const s2 = calcSimpleSemStats(r.sem2Scores, subjectCodes);
-
-      const subFinals = {};
-      const failedSubjects = [];
-      let finalSum = 0;
-      let finalCount = 0;
-      let failSubCount = 0;
-
+      const subFinals = {}, failedSubjects = [];
+      let finalSum = 0, finalCount = 0, failSubCount = 0;
       subjectCodes.forEach(code => {
         const v1 = toNum(r.sem1Scores?.[code], 100);
         const v2 = toNum(r.sem2Scores?.[code], 100);
-
         if (v1 !== null && v2 !== null) {
           const fVal = +((v1 + v2) / 2).toFixed(2);
           subFinals[code] = fVal;
           finalSum += fVal;
           finalCount += 1;
-          if (fVal < 50) {
-            failSubCount += 1;
-            failedSubjects.push(`${code.trim()} (${fVal.toFixed(1)})`);
-          }
+          if (fVal < 50) { failSubCount += 1; failedSubjects.push(`${code.trim()} (${fVal.toFixed(1)})`); }
         }
       });
-
       const roundedFinalSum = +finalSum.toFixed(2);
       const finalAvg = finalCount > 0 ? +(roundedFinalSum / finalCount).toFixed(2) : 0;
-      const hasAny = r.name.trim() !== "" || s1.count > 0 || s2.count > 0 || finalCount > 0;
-
       return {
-        s1: s1,
-        s2: s2,
-        subFinals: subFinals,
-        failedSubjects: failedSubjects,
-        finalSum: roundedFinalSum,
-        finalAvg: finalAvg,
-        finalCount: finalCount,
-        failSubCount: failSubCount,
-        hasAny: hasAny
+        s1: s1, s2: s2, subFinals: subFinals, failedSubjects: failedSubjects,
+        finalSum: roundedFinalSum, finalAvg: finalAvg, finalCount: finalCount, failSubCount: failSubCount,
+        hasAny: r.name.trim() !== "" || s1.count > 0 || s2.count > 0 || finalCount > 0
       };
     }
 
@@ -2511,7 +2086,6 @@
       const failSubsToCheck = hasFinal ? stats.failSubCount : 0;
       const subFail = failSubsToCheck > allowedFailSubs;
       const avgFail = avgToCheck < passMark;
-
       if (!subFail && !avgFail) return { passed: true, label: "Pass", reason: "" };
       if (subFail && !avgFail) return { passed: false, label: `Fail (ቅብ ${failSubsToCheck} > ${allowedFailSubs})`, reason: `ቅብ ${failSubsToCheck} (> ${allowedFailSubs})` };
       if (!subFail && avgFail) return { passed: false, label: `Fail (Avg < ${passMark})`, reason: `አማካይ ${avgToCheck.toFixed(2)}% (< ${passMark}%)` };
@@ -2520,15 +2094,11 @@
 
     function calcRanks(list, getter) {
       const sorted = [...list].sort((a, b) => getter(b) - getter(a));
-      let rk = 0;
-      let prev = null;
+      let rk = 0, prev = null;
       const map = new Map();
       sorted.forEach((item, i) => {
         const val = getter(item);
-        if (val !== prev) {
-          rk = i + 1;
-          prev = val;
-        }
+        if (val !== prev) { rk = i + 1; prev = val; }
         map.set(item.no, rk);
       });
       return map;
@@ -2550,39 +2120,22 @@
     function saveSubject() {
       flushPendingSave();
       const sch = currentSchool();
-      if (isPastYearLockedByReset(sch.academicYear, sch)) {
-        syncHomeInputs();
-        promptUnlockArchivedYear("home");
-        return;
-      }
+      if (isPastYearLockedByReset(sch.academicYear, sch)) { syncHomeInputs(); promptUnlockArchivedYear("home"); return; }
       const cls = ensureClass(sch.groupId, sch.sec);
       const chosen = document.getElementById("hSub").value;
       const prevSub = getActiveHomeSubjectCode(cls);
-
       if (chosen === "") {
-        sessionUnlockedHomeKey = "";
-        persistSessionUnlocks();
-        cls.subject = "";
-        saveStore();
-        renderHome();
-        setGlobalStatus("ትምህርት ወደ 'Subject' ተቀይሯል። ባዶ Roster ነው — ትምህርት መርጠህ ኮድ አስገባ።");
+        sessionUnlockedHomeKey = ""; persistSessionUnlocks(); cls.subject = ""; saveStore(); renderHome();
+        setGlobalStatus("ትምህርት ወደ 'Subject' ተቀይሯል።");
         return;
       }
-
       if (sch.owner === "Subject Teacher" && sch.permSubject !== chosen) {
-        setGlobalStatus(`የፈቃድ ገደብ፡ የተመደብከው ለ"${sch.permSubject.trim()}" ትምህርት ብቻ ነው።`);
-        syncHomeInputs();
-        return;
+        setGlobalStatus(`የፈቃድ ገደብ፡ የተመደብከው ለ"${sch.permSubject.trim()}" ብቻ ነው።`);
+        syncHomeInputs(); return;
       }
-
-      if (chosen !== prevSub) {
-        sessionUnlockedHomeKey = "";
-        persistSessionUnlocks();
-      }
-
+      if (chosen !== prevSub) { sessionUnlockedHomeKey = ""; persistSessionUnlocks(); }
       cls.subject = chosen;
       saveStore();
-
       if (!isHomeSubjectUnlocked(chosen)) {
         const cfg = getGroupConfig(sch.groupId);
         const expectedPin = getClassSubjectPin(store.activeSchool, sch.groupId, chosen);
@@ -2590,233 +2143,121 @@
         if (entered && entered.trim() === expectedPin) {
           sessionUnlockedHomeKey = getCurrentHomeUnlockKey(chosen);
           persistSessionUnlocks();
-          setGlobalStatus(`${cfg.label} - ${sch.sec} (${chosen.trim()}) ኮድ ተረጋግጧል። Roster ተከፍቷል።`);
+          setGlobalStatus(`${cfg.label} - ${sch.sec} (${chosen.trim()}) ኮድ ተረጋግጧል።`);
         } else {
-          setGlobalStatus(`የ${cfg.label} - ${sch.sec} (${chosen.trim()}) ኮድ ስላልገባ Roster ባዶ ሆኖ ተደብቋል።`);
+          setGlobalStatus(`የ${cfg.label} - ${sch.sec} (${chosen.trim()}) ኮድ ስላልገባ Roster ተደብቋል።`);
         }
       }
-
       renderHome();
     }
 
     function applyStudentCount(which) {
       const sch = currentSchool();
-      if (isPastYearLockedByReset(sch.academicYear, sch)) {
-        promptUnlockArchivedYear(which);
-        return;
-      }
-      if (which === "subjects" && !isHomeroomUnlocked()) {
-        promptUnlockCurrentHomeroom();
-        return;
-      }
-      if (!canEditNamesAndStructure()) {
-        setGlobalStatus(`የተማሪ ብዛት ማስተካከል የሚችሉት ${getSchoolPrincipalLabel(store.activeSchool)} ወይም Homeroom ብቻ ናቸው።`);
-        return;
-      }
+      if (isPastYearLockedByReset(sch.academicYear, sch)) { promptUnlockArchivedYear(which); return; }
+      if (which === "subjects" && !isHomeroomUnlocked()) { promptUnlockCurrentHomeroom(); return; }
+      if (!canEditNamesAndStructure()) { setGlobalStatus("የተማሪ ብዛት ማስተካከል አይቻልም።"); return; }
       const cls = ensureClass(sch.groupId, sch.sec);
       const inputId = which === "home" ? "hCountInput" : "sCountInput";
-      const rawTarget = parseInt(document.getElementById(inputId).value, 10) || DEFAULT_CLASS_SIZE;
-      const target = Math.max(DEFAULT_CLASS_SIZE, Math.min(150, rawTarget));
+      const target = Math.max(DEFAULT_CLASS_SIZE, Math.min(150, parseInt(document.getElementById(inputId).value, 10) || DEFAULT_CLASS_SIZE));
       document.getElementById(inputId).value = target;
-
-      if (target > cls.rows.length) {
-        for (let i = cls.rows.length + 1; i <= target; i++) cls.rows.push(makeRow(i));
-      } else if (target < cls.rows.length) {
-        cls.rows = cls.rows.slice(0, target);
-      }
+      if (target > cls.rows.length) for (let i = cls.rows.length + 1; i <= target; i++) cls.rows.push(makeRow(i));
+      else if (target < cls.rows.length) cls.rows = cls.rows.slice(0, target);
       cls.rows.forEach((r, idx) => { r.no = idx + 1; });
-      saveStore();
-      syncHomeInputs();
-      syncSubjectInputs();
-      renderHome();
-      renderSubjects();
-      markOtherTabsDirty();
-      setGlobalStatus(`የተማሪ ረድፍ ብዛት ወደ ${target} ተስተካክሏል።`);
+      saveStore(); syncHomeInputs(); syncSubjectInputs(); renderHome(); renderSubjects();
     }
 
     function addStudentRow(which) {
       const sch = currentSchool();
-      if (isPastYearLockedByReset(sch.academicYear, sch)) {
-        promptUnlockArchivedYear(which);
-        return;
-      }
-      if (which === "subjects" && !isHomeroomUnlocked()) {
-        promptUnlockCurrentHomeroom();
-        return;
-      }
-      if (!canEditNamesAndStructure()) {
-        setGlobalStatus(`አዲስ ተማሪ መጨመር የሚችሉት ${getSchoolPrincipalLabel(store.activeSchool)} ወይም Homeroom ብቻ ናቸው።`);
-        return;
-      }
+      if (isPastYearLockedByReset(sch.academicYear, sch)) { promptUnlockArchivedYear(which); return; }
+      if (which === "subjects" && !isHomeroomUnlocked()) { promptUnlockCurrentHomeroom(); return; }
+      if (!canEditNamesAndStructure()) { setGlobalStatus("አዲስ ተማሪ መጨመር አይቻልም።"); return; }
       const cls = ensureClass(sch.groupId, sch.sec);
       cls.rows.push(makeRow(cls.rows.length + 1));
-      saveStore();
-      syncHomeInputs();
-      syncSubjectInputs();
-      renderHome();
-      renderSubjects();
-      markOtherTabsDirty();
+      saveStore(); syncHomeInputs(); syncSubjectInputs(); renderHome(); renderSubjects();
     }
 
-    /* Reset ONLY Home/Live roster data & automatically lock that reset year; preserve History, Failed, and Passwords */
     function passwordResetCurrentClassScores() {
-      const passVal = document.getElementById("yearResetPassword").value;
-      if (!verifySchoolPrincipalPassword(passVal)) {
-        setGlobalStatus("ፓስዋርዱ ትክክል አይደለም።");
-        return;
-      }
-      const ok = confirm("የHome የዚህን ክፍል ውጤት ማጽዳት እና ይህን ዓመት መቆለፍ እርግጠኛ ነህ? (History፣ Failed እና ፓስዋርድ አይጠፉም)");
-      if (!ok) return;
+      if (!verifySchoolPrincipalPassword(document.getElementById("yearResetPassword").value)) { setGlobalStatus("ፓስዋርዱ ትክክል አይደለም።"); return; }
+      if (!confirm("የHome የዚህን ክፍል ውጤት ማጽዳት እርግጠኛ ነህ?")) return;
       const sch = currentSchool();
       const targetYear = sch.academicYear;
       const cls = ensureClass(sch.groupId, sch.sec, targetYear);
-      cls.rows.forEach(r => {
-        r.subjectAssess = {};
-        r.sem1Scores = {};
-        r.sem2Scores = {};
-      });
+      cls.rows.forEach(r => { r.subjectAssess = {}; r.sem1Scores = {}; r.sem2Scores = {}; });
       lockYearAfterReset(targetYear, sch);
       document.getElementById("yearResetPassword").value = "";
-      saveStore();
-      refreshAllViews();
-      setGlobalStatus(`የHome (${targetYear}) የክፍል ውጤት ተጸድቷል እና "${targetYear}" በራሱ ተቆልፏል (በ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ብቻ ይከፈታል)።`);
+      saveStore(); refreshAllViews();
     }
 
     function passwordResetCurrentClassFull() {
-      const passVal = document.getElementById("yearResetPassword").value;
-      if (!verifySchoolPrincipalPassword(passVal)) {
-        setGlobalStatus("ፓስዋርዱ ትክክል አይደለም።");
-        return;
-      }
+      if (!verifySchoolPrincipalPassword(document.getElementById("yearResetPassword").value)) { setGlobalStatus("ፓስዋርዱ ትክክል አይደለም።"); return; }
       const sch = currentSchool();
-      const targetYear = sch.academicYear;
-      const cfg = getGroupConfig(sch.groupId);
-      const ok = confirm(`የHome (${targetYear}) ${cfg.label} - ${sch.sec} ስምና ውጤት ማጽዳት እና ይህን ዓመት መቆለፍ እርግጠኛ ነህ? (History፣ Failed እና ፓስዋርድ አይጠፉም)`);
-      if (!ok) return;
+      if (!confirm("የHome የዚህን ክፍል ስምና ውጤት ማጽዳት እርግጠኛ ነህ?")) return;
       const yearMap = getActiveYearClasses(sch);
-      const rows = [];
-      for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) rows.push(makeRow(i));
+      const rows = []; for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) rows.push(makeRow(i));
       yearMap[`${sch.groupId}__${sch.sec}`] = { subject: "", rows: rows };
-      lockYearAfterReset(targetYear, sch);
+      lockYearAfterReset(sch.academicYear, sch);
       document.getElementById("yearResetPassword").value = "";
-      saveStore();
-      refreshAllViews();
-      setGlobalStatus(`የHome (${targetYear}) ${cfg.label} - ${sch.sec} ተጸድቷል እና "${targetYear}" በራሱ ተቆልፏል (በ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ብቻ ይከፈታል)።`);
+      saveStore(); refreshAllViews();
     }
 
     function passwordResetAllSchoolClassesFull() {
-      const passVal = document.getElementById("yearResetPassword").value;
-      if (!verifySchoolPrincipalPassword(passVal)) {
-        setGlobalStatus("ፓስዋርዱ ትክክል አይደለም።");
-        return;
-      }
+      if (!verifySchoolPrincipalPassword(document.getElementById("yearResetPassword").value)) { setGlobalStatus("ፓስዋርዱ ትክክል አይደለም።"); return; }
       const sch = currentSchool();
-      const targetYear = sch.academicYear;
-      const ok = confirm(`የHome (${targetYear}) ክፍሎችን ማጽዳት እና "${targetYear}"ን በራሱ መቆለፍ እርግጠኛ ነህ? (History፣ Failed እና ፓስዋርድ አልተነኩም)`);
-      if (!ok) return;
+      if (!confirm("የHome ክፍሎችን ማጽዳት እርግጠኛ ነህ?")) return;
       const yearMap = getActiveYearClasses(sch);
       Object.keys(yearMap).forEach(k => {
-        const rows = [];
-        for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) rows.push(makeRow(i));
-        yearMap[k].rows = rows;
-        yearMap[k].subject = "";
+        const rows = []; for (let i = 1; i <= DEFAULT_CLASS_SIZE; i++) rows.push(makeRow(i));
+        yearMap[k].rows = rows; yearMap[k].subject = "";
       });
-      lockYearAfterReset(targetYear, sch);
+      lockYearAfterReset(sch.academicYear, sch);
       document.getElementById("yearResetPassword").value = "";
-      saveStore();
-      refreshAllViews();
-      setGlobalStatus(`የHome (${targetYear}) ክፍሎች ተጸድተዋል እና "${targetYear}" በራሱ ተቆልፏል (በ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ብቻ ይከፈታል)።`);
+      saveStore(); refreshAllViews();
     }
 
-    /* Fast single-row DOM update while typing in Home */
     function updateSingleHomeRowFast(rowIdx, cls, subCode) {
-      const r = cls.rows[rowIdx];
-      if (!r) return;
+      const r = cls.rows[rowIdx]; if (!r) return;
       const c = calcHomeRowForSubject(r, subCode);
       const cut = parseFloat(document.getElementById("hTutCut").value) || 55;
-
-      const t1El = document.getElementById(`ht1-${rowIdx}`);
-      const t2El = document.getElementById(`ht2-${rowIdx}`);
-      const finAvgEl = document.getElementById(`hfinavg-${rowIdx}`);
-      const stEl = document.getElementById(`hst-${rowIdx}`);
-
+      const t1El = document.getElementById(`ht1-${rowIdx}`), t2El = document.getElementById(`ht2-${rowIdx}`), finAvgEl = document.getElementById(`hfinavg-${rowIdx}`), stEl = document.getElementById(`hst-${rowIdx}`);
       if (t1El) t1El.textContent = c.a1.hasAny ? c.a1.total.toFixed(2) : "";
       if (t2El) t2El.textContent = c.a2.hasAny ? c.a2.total.toFixed(2) : "";
       if (finAvgEl) finAvgEl.textContent = c.hasBoth ? c.finalAvg.toFixed(2) : "";
-
       if (stEl) {
-        if (!c.hasAny || (!c.a1.hasAny && !c.a2.hasAny)) {
-          stEl.textContent = "";
-          stEl.className = "";
-        } else if (c.rankScore < cut) {
-          stEl.textContent = "ቲቶሪያል";
-          stEl.className = "tut-flag";
-        } else {
-          stEl.textContent = "ጥሩ";
-          stEl.className = "pass-flag";
-        }
+        if (!c.hasAny || (!c.a1.hasAny && !c.a2.hasAny)) { stEl.textContent = ""; stEl.className = ""; }
+        else if (c.rankScore < cut) { stEl.textContent = "ቲቶሪያል"; stEl.className = "tut-flag"; }
+        else { stEl.textContent = "ጥሩ"; stEl.className = "pass-flag"; }
       }
     }
 
     function onHomeNameInput(rowIdx, val) {
       const sch = currentSchool();
-      if (isPastYearLockedByReset(sch.academicYear, sch)) {
-        promptUnlockArchivedYear("home");
-        renderHome();
-        return;
-      }
+      if (isPastYearLockedByReset(sch.academicYear, sch)) { promptUnlockArchivedYear("home"); renderHome(); return; }
       const cls = ensureClass(sch.groupId, sch.sec);
       const subCode = getActiveHomeSubjectCode(cls);
-      if (!isHomeSubjectUnlocked(subCode)) {
-        promptUnlockCurrentHomeSubject();
-        renderHome();
-        return;
-      }
-      if (!canEditNamesAndStructure()) {
-        setGlobalStatus(`የተማሪ ስም መቀየር የሚችሉት ${getSchoolPrincipalLabel(store.activeSchool)} ወይም Homeroom ብቻ ናቸው።`);
-        renderHome();
-        return;
-      }
+      if (!isHomeSubjectUnlocked(subCode)) { promptUnlockCurrentHomeSubject(); renderHome(); return; }
+      if (!canEditNamesAndStructure()) { setGlobalStatus("ስም መቀየር አይቻልም።"); renderHome(); return; }
       if (cls.rows[rowIdx]) {
         cls.rows[rowIdx].name = val;
         archiveRowToHistory(sch.academicYear, `${sch.groupId}__${sch.sec}`, rowIdx, cls.rows[rowIdx], subCode);
-        markOtherTabsDirty();
-        scheduleSaveStore();
-        scheduleHomeSummaryRefresh();
+        markOtherTabsDirty(); scheduleSaveStore(); scheduleHomeSummaryRefresh();
       }
     }
 
     function onHomeSemInput(rowIdx, semNum, field, val, max, inputEl) {
       const sch = currentSchool();
-      if (isPastYearLockedByReset(sch.academicYear, sch)) {
-        if (inputEl) inputEl.value = "";
-        promptUnlockArchivedYear("home");
-        return;
-      }
+      if (isPastYearLockedByReset(sch.academicYear, sch)) { if (inputEl) inputEl.value = ""; promptUnlockArchivedYear("home"); return; }
       const cls = ensureClass(sch.groupId, sch.sec);
       const subCode = getActiveHomeSubjectCode(cls);
-      if (!isHomeSubjectUnlocked(subCode)) {
-        if (inputEl) inputEl.value = "";
-        promptUnlockCurrentHomeSubject();
-        return;
-      }
-
-      const r = cls.rows[rowIdx];
-      if (!r) return;
+      if (!isHomeSubjectUnlocked(subCode)) { if (inputEl) inputEl.value = ""; promptUnlockCurrentHomeSubject(); return; }
+      const r = cls.rows[rowIdx]; if (!r) return;
       if (val !== "" && typeof max === "number") {
         const n = parseFloat(val);
-        if (!Number.isNaN(n) && n > max) {
-          val = String(max);
-          if (inputEl) inputEl.value = val;
-        }
+        if (!Number.isNaN(n) && n > max) { val = String(max); if (inputEl) inputEl.value = val; }
       }
-      const semObj = getRowSubjectAssess(r, subCode, semNum);
-      semObj[field] = val;
+      getRowSubjectAssess(r, subCode, semNum)[field] = val;
       syncHomeRowToRoster(cls, r, rowIdx);
       updateSingleHomeRowFast(rowIdx, cls, subCode);
-      markOtherTabsDirty();
-      scheduleSaveStore();
-      scheduleHomeSummaryRefresh();
+      markOtherTabsDirty(); scheduleSaveStore(); scheduleHomeSummaryRefresh();
     }
 
     function refreshHomeComputedCells() {
@@ -2826,7 +2267,6 @@
       const subDisplay = subCode ? subCode.trim() : "Subject";
       const unlocked = isHomeSubjectUnlocked(subCode);
       const cut = parseFloat(document.getElementById("hTutCut").value) || 55;
-
       const list = cls.rows.map(r => ({ no: r.no, name: r.name, calc: calcHomeRowForSubject(r, subCode) }));
       const active = unlocked ? list.filter(x => x.calc.hasAny && (x.calc.a1.hasAny || x.calc.a2.hasAny)) : [];
       const rMap = calcRanks(active, x => x.calc.rankScore);
@@ -2842,54 +2282,25 @@
         `<span><strong>ቲቶሪያል (&lt;${cut}):</strong> ${unlocked ? tut.length : 0}</span>`;
 
       list.forEach((item, idx) => {
-        const no = item.no;
         const c = item.calc;
-        const t1El = document.getElementById(`ht1-${idx}`);
-        const t2El = document.getElementById(`ht2-${idx}`);
-        const finAvgEl = document.getElementById(`hfinavg-${idx}`);
-        const rkEl = document.getElementById(`hrk-${idx}`);
-        const stEl = document.getElementById(`hst-${idx}`);
+        const t1El = document.getElementById(`ht1-${idx}`), t2El = document.getElementById(`ht2-${idx}`), finAvgEl = document.getElementById(`hfinavg-${idx}`), rkEl = document.getElementById(`hrk-${idx}`), stEl = document.getElementById(`hst-${idx}`);
         if (!t1El) return;
-
-        if (!unlocked) {
-          t1El.textContent = "";
-          t2El.textContent = "";
-          finAvgEl.textContent = "";
-          rkEl.textContent = "";
-          stEl.textContent = "";
-          stEl.className = "";
-          return;
-        }
-
+        if (!unlocked) { t1El.textContent = ""; t2El.textContent = ""; finAvgEl.textContent = ""; rkEl.textContent = ""; stEl.textContent = ""; stEl.className = ""; return; }
         t1El.textContent = c.a1.hasAny ? c.a1.total.toFixed(2) : "";
         t2El.textContent = c.a2.hasAny ? c.a2.total.toFixed(2) : "";
-
-        if (!c.hasAny || (!c.a1.hasAny && !c.a2.hasAny)) {
-          finAvgEl.textContent = "";
-          rkEl.textContent = "";
-          stEl.textContent = "";
-          stEl.className = "";
-        } else {
+        if (!c.hasAny || (!c.a1.hasAny && !c.a2.hasAny)) { finAvgEl.textContent = ""; rkEl.textContent = ""; stEl.textContent = ""; stEl.className = ""; }
+        else {
           finAvgEl.textContent = c.hasBoth ? c.finalAvg.toFixed(2) : "";
-          rkEl.textContent = `#${rMap.get(no)}`;
-          if (c.rankScore < cut) {
-            stEl.textContent = "ቲቶሪያል";
-            stEl.className = "tut-flag";
-          } else {
-            stEl.textContent = "ጥሩ";
-            stEl.className = "pass-flag";
-          }
+          rkEl.textContent = `#${rMap.get(item.no)}`;
+          if (c.rankScore < cut) { stEl.textContent = "ቲቶሪያል"; stEl.className = "tut-flag"; }
+          else { stEl.textContent = "ጥሩ"; stEl.className = "pass-flag"; }
         }
       });
-
-      const yearLockedMsg = isPastYearLockedByReset(sch.academicYear, sch)
-        ? `<div><strong>🔒 "${esc(sch.academicYear)}" በReset ተቆልፏል:</strong> የ${esc(getSchoolPrincipalLabel(store.activeSchool))} ፓስዋርድ ገብቶ ሲከፈት ብቻ ይታያል (መረጃው በHistory ላይ አለ)።</div>`
-        : `<div><strong>ባዶ Roster:</strong> ፓስዋርድ/ኮድ እስካልገባ ድረስ የ${subDisplay} ስምም ሆነ ውጤት አይታይም። ኮድ ገብቶ ይክፈቱ።</div>`;
 
       document.getElementById("hLists").innerHTML = unlocked
         ? (`<div><strong>ከፍተኛ ውጤት (ራንክ - ${subDisplay}):</strong> ${top.length ? top.slice(0, 5).map(x => `#${rMap.get(x.no)} ${x.name || "ተማሪ #" + x.no} (${x.calc.rankScore.toFixed(2)})`).join(" | ") : "የለም"}</div>` +
            `<div style="margin-top:3px;"><strong>ለቲቶሪያል የሚያስፈልጉ:</strong> ${tut.length ? tut.map(x => `${x.name || "ተማሪ #" + x.no} [Rank #${rMap.get(x.no)}: ${x.calc.rankScore.toFixed(2)}]`).join(", ") : "የለም"}</div>`)
-        : yearLockedMsg;
+        : `<div><strong>ባዶ Roster:</strong> ኮድ ገብቶ ይክፈቱ።</div>`;
     }
 
     function renderHome() {
@@ -2900,43 +2311,27 @@
       const yearLocked = isPastYearLockedByReset(sch.academicYear, sch);
       const unlocked = isHomeSubjectUnlocked(subCode);
       const allowName = (unlocked && canEditNamesAndStructure()) ? "" : "disabled";
-
       document.getElementById("hThead").innerHTML = `
         <tr>
-          <th rowspan="2">#</th>
-          <th rowspan="2">የተማሪ ስም</th>
+          <th rowspan="2">#</th><th rowspan="2">የተማሪ ስም</th>
           <th colspan="5" class="sem1-head">1ኛ ሴሚስተር (${esc(subDisplay)}) — ከ100</th>
           <th colspan="5" class="sem2-head">2ኛ ሴሚስተር (${esc(subDisplay)}) — ከ100</th>
           <th colspan="3" class="final-head">Final አማካኝ = (1ኛ + 2ኛ) / 2</th>
         </tr>
         <tr>
-          <th class="sem1-head">Quiz (10)</th>
-          <th class="sem1-head">Mid (15)</th>
-          <th class="sem1-head">Assign (15)</th>
-          <th class="sem1-head">Final (60)</th>
-          <th class="sem1-head">1ኛ ድምር</th>
-          <th class="sem2-head">Quiz (10)</th>
-          <th class="sem2-head">Mid (15)</th>
-          <th class="sem2-head">Assign (15)</th>
-          <th class="sem2-head">Final (60)</th>
-          <th class="sem2-head">2ኛ ድምር</th>
-          <th class="final-head">Final አማካኝ</th>
-          <th class="final-head">ራንክ</th>
-          <th class="final-head">ቲቶሪያል</th>
+          <th class="sem1-head">Quiz (10)</th><th class="sem1-head">Mid (15)</th><th class="sem1-head">Assign (15)</th><th class="sem1-head">Final (60)</th><th class="sem1-head">1ኛ ድምር</th>
+          <th class="sem2-head">Quiz (10)</th><th class="sem2-head">Mid (15)</th><th class="sem2-head">Assign (15)</th><th class="sem2-head">Final (60)</th><th class="sem2-head">2ኛ ድምር</th>
+          <th class="final-head">Final አማካኝ</th><th class="final-head">ራንክ</th><th class="final-head">ቲቶሪያል</th>
         </tr>
       `;
-
-      const tbody = document.getElementById("hTbody");
-      tbody.innerHTML = cls.rows.map((r, idx) => {
+      document.getElementById("hTbody").innerHTML = cls.rows.map((r, idx) => {
         const a1 = (unlocked && subCode) ? getRowSubjectAssess(r, subCode, 1) : emptyAssess();
         const a2 = (unlocked && subCode) ? getRowSubjectAssess(r, subCode, 2) : emptyAssess();
         const q1Val = a1.q !== undefined ? a1.q : (a1.h || "");
         const q2Val = a2.q !== undefined ? a2.q : (a2.h || "");
-
         const nameCellHtml = unlocked
           ? `<input type="text" ${allowName} value="${esc(r.name)}" placeholder="የተማሪ ስም..." oninput="onHomeNameInput(${idx}, this.value)" />`
           : `<button type="button" class="name-mask-btn" onclick="${yearLocked ? "promptUnlockArchivedYear('home')" : "promptUnlockCurrentHomeSubject()"}">${yearLocked ? "🔒 በርዕሰ መምህር ፓስዋርድ ክፈት" : "🔒 ኮድ አስገባ"}</button>`;
-
         return `
           <tr>
             <td class="no-col">${r.no}</td>
@@ -2957,117 +2352,62 @@
           </tr>
         `;
       }).join("");
-
       refreshHomeComputedCells();
     }
 
     function updateSingleSubjectRowFast(rowIdx, cls, cfg) {
-      const r = cls.rows[rowIdx];
-      if (!r) return;
+      const r = cls.rows[rowIdx]; if (!r) return;
       const st = calcStudentFullStats(r, cfg.subjects);
       const passMark = parseFloat(document.getElementById("sPassMark").value) || 55;
       const maxFailSub = parseInt(document.getElementById("sMaxFailSub").value, 10);
       const allowedFailSubs = Number.isNaN(maxFailSub) ? 4 : maxFailSub;
-
       cfg.subjects.forEach((code, cIdx) => {
         const sfEl = document.getElementById(`sfin-${rowIdx}-${cIdx}`);
         if (sfEl) sfEl.textContent = st.subFinals[code] !== undefined ? st.subFinals[code].toFixed(2) : "";
       });
-
-      const s1SumEl = document.getElementById(`s1sum-${rowIdx}`);
-      const s2SumEl = document.getElementById(`s2sum-${rowIdx}`);
-      const finSumEl = document.getElementById(`finsum-${rowIdx}`);
-      const finAvgEl = document.getElementById(`finavg-${rowIdx}`);
-      const finFailEl = document.getElementById(`finfail-${rowIdx}`);
-      const finStEl = document.getElementById(`finst-${rowIdx}`);
-
+      const s1SumEl = document.getElementById(`s1sum-${rowIdx}`), s2SumEl = document.getElementById(`s2sum-${rowIdx}`), finSumEl = document.getElementById(`finsum-${rowIdx}`), finAvgEl = document.getElementById(`finavg-${rowIdx}`), finFailEl = document.getElementById(`finfail-${rowIdx}`), finStEl = document.getElementById(`finst-${rowIdx}`);
       if (s1SumEl) s1SumEl.textContent = st.s1.count > 0 ? st.s1.sum.toFixed(2) : "";
       if (s2SumEl) s2SumEl.textContent = st.s2.count > 0 ? st.s2.sum.toFixed(2) : "";
-
       if (st.finalCount > 0) {
         if (finSumEl) finSumEl.textContent = st.finalSum.toFixed(2);
         if (finAvgEl) finAvgEl.textContent = `${st.finalAvg.toFixed(2)}%`;
         if (finFailEl) finFailEl.textContent = String(st.failSubCount);
-        if (finStEl) {
-          const verdict = evaluatePassFail(st, passMark, allowedFailSubs);
-          finStEl.textContent = verdict.label;
-          finStEl.className = verdict.passed ? "pass-flag" : "fail-flag";
-        }
-      } else {
-        if (finSumEl) finSumEl.textContent = "";
-        if (finAvgEl) finAvgEl.textContent = "";
-        if (finFailEl) finFailEl.textContent = "";
-        if (finStEl) {
-          finStEl.textContent = "";
-          finStEl.className = "";
-        }
+        if (finStEl) { const verdict = evaluatePassFail(st, passMark, allowedFailSubs); finStEl.textContent = verdict.label; finStEl.className = verdict.passed ? "pass-flag" : "fail-flag"; }
       }
     }
 
     function onSubjectNameInput(rowIdx, val) {
       const sch = currentSchool();
-      if (isPastYearLockedByReset(sch.academicYear, sch)) {
-        promptUnlockArchivedYear("subjects");
-        renderSubjects();
-        return;
-      }
-      if (!isHomeroomUnlocked()) {
-        promptUnlockCurrentHomeroom();
-        renderSubjects();
-        return;
-      }
+      if (isPastYearLockedByReset(sch.academicYear, sch)) { promptUnlockArchivedYear("subjects"); renderSubjects(); return; }
+      if (!isHomeroomUnlocked()) { promptUnlockCurrentHomeroom(); renderSubjects(); return; }
       const cls = ensureClass(sch.groupId, sch.sec);
       if (cls.rows[rowIdx]) {
         cls.rows[rowIdx].name = val;
-        const subCode = getActiveHomeSubjectCode(cls);
-        archiveRowToHistory(sch.academicYear, `${sch.groupId}__${sch.sec}`, rowIdx, cls.rows[rowIdx], subCode);
-        markOtherTabsDirty();
-        scheduleSaveStore();
-        scheduleSubjectSummaryRefresh();
+        archiveRowToHistory(sch.academicYear, `${sch.groupId}__${sch.sec}`, rowIdx, cls.rows[rowIdx], getActiveHomeSubjectCode(cls));
+        markOtherTabsDirty(); scheduleSaveStore(); scheduleSubjectSummaryRefresh();
       }
     }
 
     function onPrincipal12ScoreInput(rowIdx, semNum, subCode, val, inputEl) {
       const sch = currentSchool();
-      if (isPastYearLockedByReset(sch.academicYear, sch)) {
-        if (inputEl) inputEl.value = "";
-        promptUnlockArchivedYear("subjects");
-        return;
-      }
-      if (!canPrincipalEdit12SubjectScores()) {
-        if (inputEl) inputEl.value = "";
-        promptUnlockCurrentHomeroom();
-        return;
-      }
+      if (isPastYearLockedByReset(sch.academicYear, sch)) { if (inputEl) inputEl.value = ""; promptUnlockArchivedYear("subjects"); return; }
+      if (!canPrincipalEdit12SubjectScores()) { if (inputEl) inputEl.value = ""; promptUnlockCurrentHomeroom(); return; }
       const cfg = getGroupConfig(sch.groupId);
       const cls = ensureClass(sch.groupId, sch.sec);
-      const r = cls.rows[rowIdx];
-      if (!r) return;
-
+      const r = cls.rows[rowIdx]; if (!r) return;
       let cleanVal = "";
       if (val !== "") {
         let n = parseFloat(val);
         if (Number.isNaN(n)) return;
-        if (n < 0) n = 0;
-        if (n > 100) n = 100;
+        n = Math.max(0, Math.min(100, n));
         cleanVal = String(n);
         if (inputEl && inputEl.value !== cleanVal) inputEl.value = cleanVal;
       }
-
-      if (semNum === 1) {
-        if (cleanVal === "") delete r.sem1Scores[subCode];
-        else r.sem1Scores[subCode] = cleanVal;
-      } else {
-        if (cleanVal === "") delete r.sem2Scores[subCode];
-        else r.sem2Scores[subCode] = cleanVal;
-      }
-
-      const activeSub = getActiveHomeSubjectCode(cls);
-      archiveRowToHistory(sch.academicYear, `${sch.groupId}__${sch.sec}`, rowIdx, r, activeSub);
+      if (semNum === 1) { if (cleanVal === "") delete r.sem1Scores[subCode]; else r.sem1Scores[subCode] = cleanVal; }
+      else { if (cleanVal === "") delete r.sem2Scores[subCode]; else r.sem2Scores[subCode] = cleanVal; }
+      archiveRowToHistory(sch.academicYear, `${sch.groupId}__${sch.sec}`, rowIdx, r, getActiveHomeSubjectCode(cls));
       updateSingleSubjectRowFast(rowIdx, cls, cfg);
-      markOtherTabsDirty();
-      scheduleSaveStore();
-      scheduleSubjectSummaryRefresh();
+      markOtherTabsDirty(); scheduleSaveStore(); scheduleSubjectSummaryRefresh();
     }
 
     function refreshSubjectComputedCells() {
@@ -3079,19 +2419,14 @@
       const maxFailSub = parseInt(document.getElementById("sMaxFailSub").value, 10);
       const allowedFailSubs = Number.isNaN(maxFailSub) ? 4 : maxFailSub;
 
-      const computedList = cls.rows.map((r, idx) => ({
-        idx: idx,
-        no: r.no,
-        stats: calcStudentFullStats(r, cfg.subjects)
-      }));
-
+      const computedList = cls.rows.map((r, idx) => ({ idx: idx, no: r.no, stats: calcStudentFullStats(r, cfg.subjects) }));
       const sem1Active = unlocked ? computedList.filter(x => x.stats.s1.count > 0) : [];
       const finalActive = unlocked ? computedList.filter(x => x.stats.finalCount > 0) : [];
       const allActive = unlocked ? computedList.filter(x => x.stats.hasAny && (x.stats.finalCount > 0 || x.stats.s1.count > 0)) : [];
 
+      const sem1AvgClass = sem1Active.length ? (sem1Active.reduce((acc, x) => acc + x.stats.s1.avg, 0) / sem1Active.length).toFixed(2) : "0.00";
       const sem1Ranks = calcRanks(sem1Active, x => x.stats.s1.avg);
       const finalRanks = calcRanks(finalActive, x => x.stats.finalAvg);
-
       const passCnt = allActive.filter(x => evaluatePassFail(x.stats, passMark, allowedFailSubs).passed).length;
       const failCnt = allActive.length - passCnt;
 
@@ -3099,212 +2434,96 @@
         `<span><strong>ዓ.ም:</strong> ${esc(sch.academicYear)}</span>` +
         `<span><strong>ት/ቤት:</strong> ${getSchoolLabel(store.activeSchool)}</span>` +
         `<span><strong>ክፍል:</strong> ${cfg.label} - ${sch.sec}</span>` +
+        `<span><strong>1ኛ ሴም አማካኝ:</strong> <strong>${sem1AvgClass}%</strong></span>` +
         `<span><strong>ማለፊያ አማካኝ:</strong> ${passMark}% (ቅብ ከ ${allowedFailSubs} በላይ &lt;50 ወዳቂ ያደርጋል)</span>` +
         `<span><strong>Pass:</strong> ${unlocked ? passCnt : 0}</span>` +
         `<span><strong>Fail:</strong> ${unlocked ? failCnt : 0}</span>`;
 
       computedList.forEach(item => {
-        const idx = item.idx;
-        const no = item.no;
-        const st = item.stats;
-
-        const s1SumEl = document.getElementById(`s1sum-${idx}`);
-        const s1RkEl = document.getElementById(`s1rk-${idx}`);
-        const s2SumEl = document.getElementById(`s2sum-${idx}`);
-        const finSumEl = document.getElementById(`finsum-${idx}`);
-        const finAvgEl = document.getElementById(`finavg-${idx}`);
-        const finRkEl = document.getElementById(`finrk-${idx}`);
-        const finFailEl = document.getElementById(`finfail-${idx}`);
-        const finStEl = document.getElementById(`finst-${idx}`);
+        const idx = item.idx, st = item.stats;
+        const s1SumEl = document.getElementById(`s1sum-${idx}`), s1RkEl = document.getElementById(`s1rk-${idx}`), s2SumEl = document.getElementById(`s2sum-${idx}`), finSumEl = document.getElementById(`finsum-${idx}`), finAvgEl = document.getElementById(`finavg-${idx}`), finRkEl = document.getElementById(`finrk-${idx}`), finFailEl = document.getElementById(`finfail-${idx}`), finStEl = document.getElementById(`finst-${idx}`);
         if (!s1SumEl) return;
-
         if (!unlocked) {
-          cfg.subjects.forEach((code, cIdx) => {
-            const sfEl = document.getElementById(`sfin-${idx}-${cIdx}`);
-            if (sfEl) sfEl.textContent = "";
-          });
-          s1SumEl.textContent = "";
-          s1RkEl.textContent = "";
-          s2SumEl.textContent = "";
-          finSumEl.textContent = "";
-          finAvgEl.textContent = "";
-          finRkEl.textContent = "";
-          finFailEl.textContent = "";
-          finStEl.textContent = "";
-          finStEl.className = "";
+          cfg.subjects.forEach((_, cIdx) => { const sfEl = document.getElementById(`sfin-${idx}-${cIdx}`); if (sfEl) sfEl.textContent = ""; });
+          [s1SumEl, s1RkEl, s2SumEl, finSumEl, finAvgEl, finRkEl, finFailEl, finStEl].forEach(el => { if (el) { el.textContent = ""; el.className = ""; } });
           return;
         }
-
-        cfg.subjects.forEach((code, cIdx) => {
-          const sfEl = document.getElementById(`sfin-${idx}-${cIdx}`);
-          if (sfEl) sfEl.textContent = st.subFinals[code] !== undefined ? st.subFinals[code].toFixed(2) : "";
-        });
-
-        if (st.s1.count > 0) {
-          s1SumEl.textContent = st.s1.sum.toFixed(2);
-          s1RkEl.textContent = `#${sem1Ranks.get(no)}`;
-        } else {
-          s1SumEl.textContent = "";
-          s1RkEl.textContent = "";
-        }
-
+        cfg.subjects.forEach((code, cIdx) => { const sfEl = document.getElementById(`sfin-${idx}-${cIdx}`); if (sfEl) sfEl.textContent = st.subFinals[code] !== undefined ? st.subFinals[code].toFixed(2) : ""; });
+        if (st.s1.count > 0) { s1SumEl.textContent = st.s1.sum.toFixed(2); s1RkEl.textContent = `#${sem1Ranks.get(item.no)}`; } else { s1SumEl.textContent = ""; s1RkEl.textContent = ""; }
         s2SumEl.textContent = st.s2.count > 0 ? st.s2.sum.toFixed(2) : "";
-
         if (st.finalCount > 0) {
-          finSumEl.textContent = st.finalSum.toFixed(2);
-          finAvgEl.textContent = `${st.finalAvg.toFixed(2)}%`;
-          finRkEl.textContent = `#${finalRanks.get(no)}`;
-          finFailEl.textContent = String(st.failSubCount);
-
+          finSumEl.textContent = st.finalSum.toFixed(2); finAvgEl.textContent = `${st.finalAvg.toFixed(2)}%`; finRkEl.textContent = `#${finalRanks.get(item.no)}`; finFailEl.textContent = String(st.failSubCount);
           const verdict = evaluatePassFail(st, passMark, allowedFailSubs);
-          finStEl.textContent = verdict.label;
-          finStEl.className = verdict.passed ? "pass-flag" : "fail-flag";
-        } else {
-          finSumEl.textContent = "";
-          finAvgEl.textContent = "";
-          finRkEl.textContent = "";
-          finFailEl.textContent = "";
-          finStEl.textContent = "";
-          finStEl.className = "";
-        }
+          finStEl.textContent = verdict.label; finStEl.className = verdict.passed ? "pass-flag" : "fail-flag";
+        } else { finSumEl.textContent = ""; finAvgEl.textContent = ""; finRkEl.textContent = ""; finFailEl.textContent = ""; finStEl.textContent = ""; finStEl.className = ""; }
       });
     }
 
     function renderSubjects() {
-      const sch = currentSchool();
-      const cfg = getGroupConfig(sch.groupId);
-      const cls = ensureClass(sch.groupId, sch.sec);
-      const yearLocked = isPastYearLockedByReset(sch.academicYear, sch);
-      const unlocked = isHomeroomUnlocked();
-      const principalEditable = canPrincipalEdit12SubjectScores();
-
+      const sch = currentSchool(), cfg = getGroupConfig(sch.groupId), cls = ensureClass(sch.groupId, sch.sec);
+      const yearLocked = isPastYearLockedByReset(sch.academicYear, sch), unlocked = isHomeroomUnlocked(), principalEditable = canPrincipalEdit12SubjectScores();
       const s1Cols = cfg.subjects.map(code => `<th class="sem1-head">1ኛ ${esc(code.trim())}</th>`).join("");
       const s2Cols = cfg.subjects.map(code => `<th class="sem2-head">2ኛ ${esc(code.trim())}</th>`).join("");
       const finSubCols = cfg.subjects.map(code => `<th class="final-head">Final ${esc(code.trim())}</th>`).join("");
-
       document.getElementById("sThead").innerHTML = `
         <tr>
-          <th rowspan="2">#</th>
-          <th rowspan="2">የተማሪ ስም (ስም ጥሪ)</th>
+          <th rowspan="2">#</th><th rowspan="2">የተማሪ ስም (ስም ጥሪ)</th>
           <th colspan="${cfg.subjects.length + 2}" class="sem1-head">1ኛ ሴሚስተር (${principalEditable ? "ርዕሰ መምህር ኤዲት" : "ከHome ኦቶማቲክ"})</th>
           <th colspan="${cfg.subjects.length + 1}" class="sem2-head">2ኛ ሴሚስተር (${principalEditable ? "ርዕሰ መምህር ኤዲት" : "ከHome ኦቶማቲክ"})</th>
           <th colspan="${cfg.subjects.length + 5}" class="final-head">Final = (1ኛ + 2ኛ) / 2 (ሁለቱም ሲሞሉ ብቻ)</th>
         </tr>
         <tr>
-          ${s1Cols}
-          <th class="sem1-head">1ኛ ድምር</th>
-          <th class="sem1-head">1ኛ ደረጃ</th>
-          ${s2Cols}
-          <th class="sem2-head">2ኛ ድምር</th>
-          ${finSubCols}
-          <th class="final-head">ድምር</th>
-          <th class="final-head">አማካኝ</th>
-          <th class="final-head">ደረጃ</th>
-          <th class="final-head">ቅብ (&lt;50)</th>
-          <th class="final-head">ሁኔታ</th>
+          ${s1Cols}<th class="sem1-head">1ኛ ድምር</th><th class="sem1-head">1ኛ ደረጃ</th>
+          ${s2Cols}<th class="sem2-head">2ኛ ድምር</th>
+          ${finSubCols}<th class="final-head">ድምር</th><th class="final-head">አማካኝ</th><th class="final-head">ደረጃ</th><th class="final-head">ቅብ (&lt;50)</th><th class="final-head">ሁኔታ</th>
         </tr>
       `;
-
-      const tbody = document.getElementById("sTbody");
-      tbody.innerHTML = cls.rows.map((r, idx) => {
+      document.getElementById("sTbody").innerHTML = cls.rows.map((r, idx) => {
         const s1Cells = cfg.subjects.map(code => {
           const val = unlocked ? (r.sem1Scores?.[code] ?? "") : "";
-          if (principalEditable) {
-            return `<td class="score-col"><input type="number" step="any" min="0" max="100" value="${esc(val)}" oninput="onPrincipal12ScoreInput(${idx}, 1, '${esc(code)}', this.value, this)" /></td>`;
-          }
-          return `<td class="auto-cell">${val !== "" ? esc(Number(val).toFixed(2)) : ""}</td>`;
+          return principalEditable
+            ? `<td class="score-col"><input type="number" step="any" min="0" max="100" value="${esc(val)}" oninput="onPrincipal12ScoreInput(${idx}, 1, '${esc(code)}', this.value, this)" /></td>`
+            : `<td class="auto-cell">${val !== "" ? esc(Number(val).toFixed(2)) : ""}</td>`;
         }).join("");
-
         const s2Cells = cfg.subjects.map(code => {
           const val = unlocked ? (r.sem2Scores?.[code] ?? "") : "";
-          if (principalEditable) {
-            return `<td class="score-col"><input type="number" step="any" min="0" max="100" value="${esc(val)}" oninput="onPrincipal12ScoreInput(${idx}, 2, '${esc(code)}', this.value, this)" /></td>`;
-          }
-          return `<td class="auto-cell">${val !== "" ? esc(Number(val).toFixed(2)) : ""}</td>`;
+          return principalEditable
+            ? `<td class="score-col"><input type="number" step="any" min="0" max="100" value="${esc(val)}" oninput="onPrincipal12ScoreInput(${idx}, 2, '${esc(code)}', this.value, this)" /></td>`
+            : `<td class="auto-cell">${val !== "" ? esc(Number(val).toFixed(2)) : ""}</td>`;
         }).join("");
-
-        const finSubCells = cfg.subjects.map((code, cIdx) =>
-          `<td class="final-cell" id="sfin-${idx}-${cIdx}"></td>`
-        ).join("");
-
+        const finSubCells = cfg.subjects.map((_, cIdx) => `<td class="final-cell" id="sfin-${idx}-${cIdx}"></td>`).join("");
         const nameCellHtml = unlocked
           ? `<input type="text" value="${esc(r.name)}" placeholder="የተማሪ ስም ጻፍ..." oninput="onSubjectNameInput(${idx}, this.value)" />`
           : `<button type="button" class="name-mask-btn" onclick="${yearLocked ? "promptUnlockArchivedYear('subjects')" : "promptUnlockCurrentHomeroom()"}">${yearLocked ? "🔒 በርዕሰ መምህር ፓስዋርድ ክፈት" : "🔒 ኮድ አስገባ"}</button>`;
-
-        return `
-          <tr>
-            <td class="no-col">${r.no}</td>
-            <td class="name-col ${!unlocked ? "locked-cell" : ""}">${nameCellHtml}</td>
-            ${s1Cells}
-            <td class="sem1-cell" id="s1sum-${idx}"></td>
-            <td class="sem1-cell" id="s1rk-${idx}"></td>
-            ${s2Cells}
-            <td class="sem2-cell" id="s2sum-${idx}"></td>
-            ${finSubCells}
-            <td class="final-cell" id="finsum-${idx}"></td>
-            <td class="final-cell" id="finavg-${idx}"></td>
-            <td class="out-bold" id="finrk-${idx}"></td>
-            <td class="out-bold" id="finfail-${idx}"></td>
-            <td id="finst-${idx}"></td>
-          </tr>
-        `;
+        return `<tr><td class="no-col">${r.no}</td><td class="name-col ${!unlocked ? "locked-cell" : ""}">${nameCellHtml}</td>${s1Cells}<td class="sem1-cell" id="s1sum-${idx}"></td><td class="sem1-cell" id="s1rk-${idx}"></td>${s2Cells}<td class="sem2-cell" id="s2sum-${idx}"></td>${finSubCells}<td class="final-cell" id="finsum-${idx}"></td><td class="final-cell" id="finavg-${idx}"></td><td class="out-bold" id="finrk-${idx}"></td><td class="out-bold" id="finfail-${idx}"></td><td id="finst-${idx}"></td></tr>`;
       }).join("");
-
       refreshSubjectComputedCells();
     }
 
     function renderHistory() {
-      const hisYearEl = document.getElementById("hisYear");
-      if (!hisYearEl) return;
-      const sch = currentSchool();
-      const yr = hisYearEl.value || sch.academicYear || "2019 ዓ.ም";
-      const gSel = document.getElementById("hisClass").value;
-      const sSel = document.getElementById("hisSec").value;
-      const q = (document.getElementById("hisSearchName").value || "").trim().toLowerCase();
-
-      const passMark = parseFloat(document.getElementById("sPassMark")?.value) || 55;
-      const maxFailSub = parseInt(document.getElementById("sMaxFailSub")?.value, 10);
-      const allowedFailSubs = Number.isNaN(maxFailSub) ? 4 : maxFailSub;
-
-      const histMap = getYearHistoryMap(sch, yr);
-      const rowsOut = [];
-      const sem1Honors = [];
-      const annualHonors = [];
-      let passTotal = 0;
-      let failTotal = 0;
-
+      const hisYearEl = document.getElementById("hisYear"); if (!hisYearEl) return;
+      const sch = currentSchool(), yr = hisYearEl.value || sch.academicYear || "2019 ዓ.ም", gSel = document.getElementById("hisClass").value, sSel = document.getElementById("hisSec").value, q = (document.getElementById("hisSearchName").value || "").trim().toLowerCase();
+      const passMark = parseFloat(document.getElementById("sPassMark")?.value) || 55, maxFailSub = parseInt(document.getElementById("sMaxFailSub")?.value, 10), allowedFailSubs = Number.isNaN(maxFailSub) ? 4 : maxFailSub;
+      const histMap = getYearHistoryMap(sch, yr), rowsOut = [];
+      let passTotal = 0, failTotal = 0;
       Object.entries(histMap).forEach(([ck, cls]) => {
-        const parts = ck.split("__");
-        const grpId = parts[0];
-        const sec = parts[1];
+        const [grpId, sec] = ck.split("__");
         if (gSel !== "ALL" && grpId !== gSel) return;
         if (sSel !== "ALL" && sec !== sSel) return;
         const cfg = getGroupConfig(grpId);
-
         (cls.rows || []).forEach((r, idx) => {
           const st = calcStudentFullStats(r, cfg.subjects);
           const hasLog = Number(r.late || 0) > 0 || (r.conduct || "").trim() !== "" || (r.note || "").trim() !== "";
           if (!st.hasAny && !hasLog) return;
           const displayName = r.name && r.name.trim() !== "" ? r.name.trim() : `ተማሪ #${r.no}`;
           if (q && !displayName.toLowerCase().includes(q)) return;
-
-          if (st.s1.count > 0 && st.s1.avg >= 90) {
-            sem1Honors.push({ name: displayName, cls: `${cfg.label} - ${sec}`, avg: st.s1.avg });
-          }
-          if (st.finalCount > 0 && st.finalAvg >= 90) {
-            annualHonors.push({ name: displayName, cls: `${cfg.label} - ${sec}`, avg: st.finalAvg });
-          }
-
-          let statusLabel = "-";
-          let statusClass = "";
+          let statusLabel = "-", statusClass = "";
           if (st.finalCount > 0 || st.s1.count > 0) {
             const verdict = evaluatePassFail(st, passMark, allowedFailSubs);
             statusLabel = verdict.passed ? "Pass (አለፈ)" : `Fail (ወደቀ: ${verdict.reason})`;
             statusClass = verdict.passed ? "pass-flag" : "fail-flag";
-            if (verdict.passed) passTotal += 1;
-            else failTotal += 1;
+            if (verdict.passed) passTotal += 1; else failTotal += 1;
           }
-
           let logText = "-";
           if (sessionUnlockedHistoryStaff) {
             const logParts = [];
@@ -3312,169 +2531,51 @@
             if ((r.conduct || "").trim() !== "") logParts.push(`ጸባይ: ${r.conduct}`);
             if ((r.note || "").trim() !== "") logParts.push(`ማስታወሻ: ${r.note}`);
             logText = logParts.length ? logParts.join(" | ") : "-";
-          } else if (hasLog) {
-            logText = "•••••••• (ኮድ ያስገቡ)";
-          }
-
-          rowsOut.push({
-            yr: yr,
-            ck: ck,
-            idx: idx,
-            classLabel: cfg.label,
-            sec: sec,
-            no: r.no,
-            name: displayName,
-            s1Sum: st.s1.count > 0 ? st.s1.sum.toFixed(2) : "-",
-            s2Sum: st.s2.count > 0 ? st.s2.sum.toFixed(2) : "-",
-            finAvg: st.finalCount > 0 ? `${st.finalAvg.toFixed(2)}%` : "-",
-            failSubs: st.finalCount > 0 ? String(st.failSubCount) : "-",
-            statusLabel: statusLabel,
-            statusClass: statusClass,
-            logText: logText
-          });
+          } else if (hasLog) logText = "•••••••• (ኮድ ያስገቡ)";
+          rowsOut.push({ yr, ck, idx, classLabel: cfg.label, sec, no: r.no, name: displayName, s1Sum: st.s1.count > 0 ? st.s1.sum.toFixed(2) : "-", s2Sum: st.s2.count > 0 ? st.s2.sum.toFixed(2) : "-", finAvg: st.finalCount > 0 ? `${st.finalAvg.toFixed(2)}%` : "-", failSubs: st.finalCount > 0 ? String(st.failSubCount) : "-", statusLabel, statusClass, logText });
         });
       });
-
-      sem1Honors.sort((a, b) => b.avg - a.avg);
-      annualHonors.sort((a, b) => b.avg - a.avg);
-
-      document.getElementById("hisSummary").innerHTML =
-        `<span><strong>ዓ.ም ሂስትሪ:</strong> ${esc(yr)}</span>` +
-        `<span><strong>ጠቅላላ ተመዝጋቢ ተማሪዎች:</strong> ${rowsOut.length}</span>` +
-        `<span><strong>ያለፉ (Pass):</strong> ${passTotal}</span>` +
-        `<span><strong>የወደቁ (Fail):</strong> ${failTotal}</span>` +
-        `<span><strong>90%+ (1ኛ ሴም / ዓመታዊ):</strong> ${sem1Honors.length} / ${annualHonors.length}</span>` +
-        `<span><strong>ባህሪ/ማርፈድ ሁኔታ:</strong> ${sessionUnlockedHistoryStaff ? "ተከፍቷል" : "ተቆልፏል (ኮድ ያስገቡ)"}</span>`;
-
-      const honorsPanel = document.getElementById("hisHonorsPanel");
-      if (honorsPanel) {
-        const s1Txt = sem1Honors.length
-          ? sem1Honors.map(h => `${esc(h.name)} (${esc(h.cls)}: ${h.avg.toFixed(2)}%)`).join(" | ")
-          : "የለም";
-        const annTxt = annualHonors.length
-          ? annualHonors.map(h => `${esc(h.name)} (${esc(h.cls)}: ${h.avg.toFixed(2)}%)`).join(" | ")
-          : "የለም";
-        honorsPanel.innerHTML =
-          `<strong class="h-title">🏆 90%+ ተማሪዎች (ለሽልማት — ${esc(yr)})</strong>` +
-          `<div class="honors-row"><strong>1ኛ ሴሚስተር (≥90%):</strong> ${s1Txt}</div>` +
-          `<div class="honors-row"><strong>ዓመታዊ (1ኛ + 2ኛ) / 2 (≥90%):</strong> ${annTxt}</div>`;
-      }
-
+      document.getElementById("hisSummary").innerHTML = `<span><strong>ዓ.ም ሂስትሪ:</strong> ${esc(yr)}</span><span><strong>ጠቅላላ:</strong> ${rowsOut.length}</span><span><strong>Pass:</strong> ${passTotal}</span><span><strong>Fail:</strong> ${failTotal}</span>`;
       const tbody = document.getElementById("hisTbody");
-      if (!rowsOut.length) {
-        tbody.innerHTML = `<tr><td colspan="11">በ${esc(yr)} ሂስትሪ ውስጥ የተመዘገበ ተማሪ የለም።</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = rowsOut.map(item => `
-        <tr onclick="pickHistoryRow('${esc(item.yr)}', '${item.ck}', ${item.idx})" style="cursor:pointer;">
-          <td>${esc(item.yr)}</td>
-          <td>${esc(item.classLabel)}</td>
-          <td><strong>${esc(item.sec)}</strong></td>
-          <td class="no-col">${item.no}</td>
-          <td style="text-align:left;"><strong>${esc(item.name)}</strong></td>
-          <td class="sem1-cell">${item.s1Sum}</td>
-          <td class="sem2-cell">${item.s2Sum}</td>
-          <td class="final-cell">${item.finAvg}</td>
-          <td class="out-bold">${item.failSubs}</td>
-          <td class="${item.statusClass}">${esc(item.statusLabel)}</td>
-          <td style="text-align:left;">${esc(item.logText)}</td>
-        </tr>
-      `).join("");
+      if (!rowsOut.length) { tbody.innerHTML = `<tr><td colspan="11">በ${esc(yr)} ሂስትሪ ውስጥ የተመዘገበ ተማሪ የለም።</td></tr>`; return; }
+      tbody.innerHTML = rowsOut.map(item => `<tr onclick="pickHistoryRow('${esc(item.yr)}', '${item.ck}', ${item.idx})" style="cursor:pointer;"><td>${esc(item.yr)}</td><td>${esc(item.classLabel)}</td><td><strong>${esc(item.sec)}</strong></td><td class="no-col">${item.no}</td><td style="text-align:left;"><strong>${esc(item.name)}</strong></td><td class="sem1-cell">${item.s1Sum}</td><td class="sem2-cell">${item.s2Sum}</td><td class="final-cell">${item.finAvg}</td><td class="out-bold">${item.failSubs}</td><td class="${item.statusClass}">${esc(item.statusLabel)}</td><td style="text-align:left;">${esc(item.logText)}</td></tr>`).join("");
     }
 
     function onStaffPinBoxInput(val) {
-      if (isValidHistoryEditCode(store.activeSchool, val)) {
-        sessionUnlockedHistoryStaff = true;
-        persistSessionUnlocks();
-        syncHistoryEditLockState();
-        renderHistory();
-        setGlobalStatus("ኮድ ተረጋግጧል። የማርፈድ፣ ጸባይ/ባህሪ እና ማስታወሻ ሳጥኖች ተከፍተዋል።");
-      }
+      if (isValidHistoryEditCode(store.activeSchool, val)) { sessionUnlockedHistoryStaff = true; persistSessionUnlocks(); syncHistoryEditLockState(); renderHistory(); }
     }
-
     function promptUnlockHistoryStaff() {
-      const entered = prompt("የባህሪ / የማርፈድ / የማስታወሻ ሳጥኖችን ለመክፈት የስታፍ ኮድ፣ የርዕሰ መምህር ፓስዋርድ ወይም የመምህር ኮድ ያስገቡ፡");
-      if (entered && isValidHistoryEditCode(store.activeSchool, entered)) {
-        sessionUnlockedHistoryStaff = true;
-        persistSessionUnlocks();
-        document.getElementById("staffEditPin").value = entered.trim();
-        syncHistoryEditLockState();
-        renderHistory();
-        setGlobalStatus("ኮድ ተረጋግጧል። ከሂስትሪ እስካልወጣህ ወይም Refresh እስካላደረግህ የፈለከውን ያክል መጻፍና ኤዲት ማድረግ ትችላለህ።");
-      } else {
-        setGlobalStatus("ኮዱ ስላልገባ ወይም ስለተሳሳተ ሳጥኖቹ ተቆልፈው ቆይተዋል።");
-      }
+      const entered = prompt("የባህሪ / የማርፈድ ኮድ ያስገቡ፡");
+      if (entered && isValidHistoryEditCode(store.activeSchool, entered)) { sessionUnlockedHistoryStaff = true; persistSessionUnlocks(); document.getElementById("staffEditPin").value = entered.trim(); syncHistoryEditLockState(); renderHistory(); }
     }
-
-    function lockAndHideHistoryEditor() {
-      sessionUnlockedHistoryStaff = false;
-      persistSessionUnlocks();
-      document.getElementById("staffEditPin").value = "";
-      syncHistoryEditLockState();
-      renderHistory();
-      setGlobalStatus("የሂስትሪ የባህሪና የማርፈድ ሳጥኖች ተቆልፈዋል።");
-    }
-
+    function lockAndHideHistoryEditor() { sessionUnlockedHistoryStaff = false; persistSessionUnlocks(); document.getElementById("staffEditPin").value = ""; syncHistoryEditLockState(); renderHistory(); }
     function pickHistoryRow(yr, ck, idx) {
-      const sch = currentSchool();
-      sch.selectedRef = { yr: yr, ck: ck, idx: idx };
-
+      const sch = currentSchool(); sch.selectedRef = { yr, ck, idx };
       if (!sessionUnlockedHistoryStaff) {
-        const entered = prompt("የባህሪ / የማርፈድ / የማስታወሻ ሳጥኖችን ለመክፈት የስታፍ ኮድ፣ የርዕሰ መምህር ፓስዋርድ ወይም የመምህር ኮድ ያስገቡ፡");
-        if (!entered || !isValidHistoryEditCode(store.activeSchool, entered, ck)) {
-          syncHistoryEditLockState();
-          setGlobalStatus("ኮዱ ስላልገባ ወይም ስለተሳሳተ ሳጥኖቹ ተቆልፈዋል። ኮድ አስገብተው ይክፈቱ።");
-          return;
-        }
-        sessionUnlockedHistoryStaff = true;
-        persistSessionUnlocks();
-        document.getElementById("staffEditPin").value = entered.trim();
+        const entered = prompt("የባህሪ / የማርፈድ ኮድ ያስገቡ፡");
+        if (!entered || !isValidHistoryEditCode(store.activeSchool, entered, ck)) { syncHistoryEditLockState(); return; }
+        sessionUnlockedHistoryStaff = true; persistSessionUnlocks(); document.getElementById("staffEditPin").value = entered.trim();
       }
-
-      const r = sch.history?.[yr]?.[ck]?.rows?.[idx] || sch.years?.[yr]?.[ck]?.rows?.[idx];
-      if (!r) return;
-
+      const r = sch.history?.[yr]?.[ck]?.rows?.[idx] || sch.years?.[yr]?.[ck]?.rows?.[idx]; if (!r) return;
       syncHistoryEditLockState();
       document.getElementById("edName").value = r.name || `ተማሪ #${r.no}`;
       document.getElementById("edLate").value = String(Number(r.late || 0));
       document.getElementById("edConduct").value = r.conduct || "";
       document.getElementById("edNote").value = r.note || "";
       renderHistory();
-      setGlobalStatus(`ኮድ ተረጋግጧል። "${r.name || "#" + r.no}" (${yr}) ተመርጧል — ከሂስትሪ እስካልወጣህ ወይም Refresh እስካላደረግህ የፈለከውን ያክል መጻፍና ኤዲት ማድረግ ትችላለህ።`);
     }
 
     function renderFailedReport() {
-      const fYearEl = document.getElementById("fYear");
-      const fClassEl = document.getElementById("fClass");
-      const fSecEl = document.getElementById("fSec");
-      const fNameEl = document.getElementById("fSearchName");
-      if (!fYearEl) return;
-
-      const sch = currentSchool();
-      const ySel = fYearEl.value;
-      const gSel = fClassEl.value;
-      const sSel = fSecEl.value;
-      const qName = (fNameEl.value || "").trim().toLowerCase();
-
-      const passMark = parseFloat(document.getElementById("sPassMark")?.value) || 55;
-      const maxFailSub = parseInt(document.getElementById("sMaxFailSub")?.value, 10);
-      const allowedFailSubs = Number.isNaN(maxFailSub) ? 4 : maxFailSub;
-
-      const yearsToScan = ySel === "ALL" ? ACADEMIC_YEARS : [ySel];
-      const classCounts = [];
-      const failedStudents = [];
-
+      const fYearEl = document.getElementById("fYear"); if (!fYearEl) return;
+      const sch = currentSchool(), ySel = fYearEl.value, gSel = document.getElementById("fClass").value, sSel = document.getElementById("fSec").value, qName = (document.getElementById("fSearchName").value || "").trim().toLowerCase();
+      const passMark = parseFloat(document.getElementById("sPassMark")?.value) || 55, maxFailSub = parseInt(document.getElementById("sMaxFailSub")?.value, 10), allowedFailSubs = Number.isNaN(maxFailSub) ? 4 : maxFailSub;
+      const yearsToScan = ySel === "ALL" ? ACADEMIC_YEARS : [ySel], classCounts = [], failedStudents = [];
       yearsToScan.forEach(yr => {
-        const histMap = getYearHistoryMap(sch, yr);
-        Object.entries(histMap).forEach(([ck, cls]) => {
-          const parts = ck.split("__");
-          const grpId = parts[0];
-          const sec = parts[1];
+        Object.entries(getYearHistoryMap(sch, yr)).forEach(([ck, cls]) => {
+          const [grpId, sec] = ck.split("__");
           if (gSel !== "ALL" && grpId !== gSel) return;
           if (sSel !== "ALL" && sec !== sSel) return;
           const cfg = getGroupConfig(grpId);
-
           let failedInClass = 0;
           (cls.rows || []).forEach(r => {
             const st = calcStudentFullStats(r, cfg.subjects);
@@ -3484,126 +2585,31 @@
               failedInClass += 1;
               const displayName = r.name && r.name.trim() !== "" ? r.name.trim() : `ተማሪ #${r.no}`;
               if (!qName || displayName.toLowerCase().includes(qName)) {
-                failedStudents.push({
-                  yr: yr,
-                  classLabel: cfg.label,
-                  sec: sec,
-                  no: r.no,
-                  name: displayName,
-                  finalAvg: st.finalAvg,
-                  failSubCount: st.failSubCount,
-                  failedSubjectsText: st.failedSubjects.length ? st.failedSubjects.join(", ") : "-",
-                  reason: verdict.reason
-                });
+                failedStudents.push({ yr, classLabel: cfg.label, sec, no: r.no, name: displayName, finalAvg: st.finalAvg, failSubCount: st.failSubCount, failedSubjectsText: st.failedSubjects.length ? st.failedSubjects.join(", ") : "-", reason: verdict.reason });
               }
             }
           });
-
-          if (failedInClass > 0) {
-            classCounts.push({
-              yr: yr,
-              classLabel: cfg.label,
-              sec: sec,
-              count: failedInClass
-            });
-          }
+          if (failedInClass > 0) classCounts.push({ yr, classLabel: cfg.label, sec, count: failedInClass });
         });
       });
-
-      const totalFailedStudents = failedStudents.length;
-      document.getElementById("fSummary").innerHTML =
-        `<span><strong>ት/ቤት:</strong> ${getSchoolLabel(store.activeSchool)}</span>` +
-        `<span><strong>ዓ.ም:</strong> ${esc(ySel === "ALL" ? "ሁሉም ዓመታት (2018 - 2025)" : ySel)}</span>` +
-        `<span><strong>የወደቁ ተማሪዎች ብዛት (መጠን):</strong> <strong class="fail-flag" style="padding:1px 6px;border-radius:3px;">${totalFailedStudents}</strong></span>` +
-        `<span><strong>የወደቁባቸው ክፍል/ሴክሽን ብዛት:</strong> ${classCounts.length}</span>`;
-
-      const breakdownBody = document.getElementById("fClassBreakdownBody");
-      if (!classCounts.length) {
-        breakdownBody.innerHTML = `<tr><td colspan="4">በተመረጠው ዓ.ም እና ክፍል የወደቀ ተማሪ የለም።</td></tr>`;
-      } else {
-        breakdownBody.innerHTML = classCounts.map(item => `
-          <tr>
-            <td><strong>${esc(item.yr)}</strong></td>
-            <td>${esc(item.classLabel)}</td>
-            <td><strong>${esc(item.sec)}</strong></td>
-            <td class="fail-flag">${item.count}</td>
-          </tr>
-        `).join("");
-      }
-
-      const studentsBody = document.getElementById("fStudentsBody");
-      if (!failedStudents.length) {
-        studentsBody.innerHTML = `<tr><td colspan="9">በተመረጠው ዓ.ም እና ክፍል የወደቀ ተማሪ አልተገኘም።</td></tr>`;
-      } else {
-        studentsBody.innerHTML = failedStudents.map(s => `
-          <tr>
-            <td>${esc(s.yr)}</td>
-            <td>${esc(s.classLabel)}</td>
-            <td><strong>${esc(s.sec)}</strong></td>
-            <td class="no-col">${s.no}</td>
-            <td style="text-align:left;"><strong>${esc(s.name)}</strong></td>
-            <td class="out-bold">${s.finalAvg.toFixed(2)}%</td>
-            <td class="out-bold">${s.failSubCount}</td>
-            <td style="text-align:left;">${esc(s.failedSubjectsText)}</td>
-            <td class="fail-flag">${esc(s.reason)}</td>
-          </tr>
-        `).join("");
-      }
+      document.getElementById("fSummary").innerHTML = `<span><strong>የወደቁ ብዛት:</strong> <strong class="fail-flag" style="padding:1px 6px;border-radius:3px;">${failedStudents.length}</strong></span>`;
+      document.getElementById("fClassBreakdownBody").innerHTML = classCounts.length ? classCounts.map(item => `<tr><td><strong>${esc(item.yr)}</strong></td><td>${esc(item.classLabel)}</td><td><strong>${esc(item.sec)}</strong></td><td class="fail-flag">${item.count}</td></tr>`).join("") : `<tr><td colspan="4">የወደቀ ተማሪ የለም።</td></tr>`;
+      document.getElementById("fStudentsBody").innerHTML = failedStudents.length ? failedStudents.map(s => `<tr><td>${esc(s.yr)}</td><td>${esc(s.classLabel)}</td><td><strong>${esc(s.sec)}</strong></td><td class="no-col">${s.no}</td><td style="text-align:left;"><strong>${esc(s.name)}</strong></td><td class="out-bold">${s.finalAvg.toFixed(2)}%</td><td class="out-bold">${s.failSubCount}</td><td style="text-align:left;">${esc(s.failedSubjectsText)}</td><td class="fail-flag">${esc(s.reason)}</td></tr>`).join("") : `<tr><td colspan="9">የወደቀ ተማሪ አልተገኘም።</td></tr>`;
     }
 
     function postOfflineRecord() {
-      const sch = currentSchool();
-      const targetCk = sch.selectedRef ? sch.selectedRef.ck : `${sch.groupId}__${sch.sec}`;
-      const staffPinVal = (document.getElementById("staffEditPin").value || "").trim();
-
-      if (!sessionUnlockedHistoryStaff && !isValidHistoryEditCode(store.activeSchool, staffPinVal, targetCk)) {
-        setGlobalStatus("የባህሪ/ማርፈድ ለመለጠፍ ወይም ኤዲት ለማድረግ ትክክለኛ የስታፍ ኮድ፣ የርዕሰ መምህር ፓስዋርድ ወይም የመምህር ኮድ ያስገቡ።");
-        return;
-      }
-      if (staffPinVal && !isValidHistoryEditCode(store.activeSchool, staffPinVal, targetCk)) {
-        setGlobalStatus("ያስገባኸው ኮድ ትክክል አይደለም።");
-        return;
-      }
-
-      sessionUnlockedHistoryStaff = true;
-      persistSessionUnlocks();
-      syncHistoryEditLockState();
-
-      if (!sch.selectedRef) {
-        setGlobalStatus("መጀመሪያ ከሂስትሪ ዝርዝር ውስጥ ተማሪን ንካ ብለህ ምረጥ።");
-        return;
-      }
-
-      const lateVal = Math.max(0, parseInt(document.getElementById("edLate").value, 10) || 0);
-      const cond = document.getElementById("edConduct").value.trim();
-      const note = document.getElementById("edNote").value.trim();
-
-      const targetYr = sch.selectedRef.yr;
-      const targetIdx = sch.selectedRef.idx;
-
-      const histMap = getYearHistoryMap(sch, targetYr);
-      const hRow = histMap?.[targetCk]?.rows?.[targetIdx];
-      if (!hRow) {
-        setGlobalStatus("የተመረጠው ተማሪ በሂስትሪ አልተገኘም።");
-        return;
-      }
-
-      hRow.late = lateVal;
-      hRow.conduct = cond;
-      hRow.note = note;
-
-      const parts = targetCk.split("__");
-      const liveCls = ensureClass(parts[0], parts[1], targetYr);
-      if (liveCls.rows[targetIdx]) {
-        liveCls.rows[targetIdx].late = lateVal;
-        liveCls.rows[targetIdx].conduct = cond;
-        liveCls.rows[targetIdx].note = note;
-      }
-
-      saveStore();
-      updateHeaderBadges();
-      renderHistory();
-      setGlobalStatus(`የ"${hRow.name || "#" + hRow.no}" ማርፈድ፣ ጸባይ/ባህሪ እና ማስታወሻ ተለጥፏል/ተቀምጧል (ነጥብ አልተቀየረም)።`);
+      const sch = currentSchool(), targetCk = sch.selectedRef ? sch.selectedRef.ck : `${sch.groupId}__${sch.sec}`, staffPinVal = (document.getElementById("staffEditPin").value || "").trim();
+      if (!sessionUnlockedHistoryStaff && !isValidHistoryEditCode(store.activeSchool, staffPinVal, targetCk)) { setGlobalStatus("ትክክለኛ ኮድ ያስገቡ።"); return; }
+      if (!sch.selectedRef) { setGlobalStatus("ከሂስትሪ ተማሪ ምረጥ።"); return; }
+      const lateVal = Math.max(0, parseInt(document.getElementById("edLate").value, 10) || 0), cond = document.getElementById("edConduct").value.trim(), note = document.getElementById("edNote").value.trim();
+      const { yr: targetYr, idx: targetIdx } = sch.selectedRef;
+      const hRow = getYearHistoryMap(sch, targetYr)?.[targetCk]?.rows?.[targetIdx]; if (!hRow) return;
+      hRow.late = lateVal; hRow.conduct = cond; hRow.note = note;
+      const [gId, sec] = targetCk.split("__");
+      const liveCls = ensureClass(gId, sec, targetYr);
+      if (liveCls.rows[targetIdx]) { liveCls.rows[targetIdx].late = lateVal; liveCls.rows[targetIdx].conduct = cond; liveCls.rows[targetIdx].note = note; }
+      saveStore(); updateHeaderBadges(); renderHistory();
+      setGlobalStatus(`የ"${hRow.name || "#" + hRow.no}" ማርፈድ/ባህሪ ተቀምጧል።`);
     }
 
     function onOwnerChange() {
@@ -3614,234 +2620,78 @@
 
     function applyOwnerPermission() {
       flushPendingSave();
-      const sch = currentSchool();
-      const selectedOwner = document.getElementById("ownerSelect").value;
-      sch.owner = selectedOwner;
-      sch.permClassKey = document.getElementById("permClass").value;
-      sch.permSubject = document.getElementById("permSubject").value;
-
+      const sch = currentSchool(), selectedOwner = document.getElementById("ownerSelect").value;
+      sch.owner = selectedOwner; sch.permClassKey = document.getElementById("permClass").value; sch.permSubject = document.getElementById("permSubject").value;
       if (selectedOwner === "Homeroom" || selectedOwner === "Subject Teacher") {
-        const parts = sch.permClassKey.split("__");
-        sch.groupId = parts[0];
-        sch.sec = parts[1];
-        const cls = ensureClass(sch.groupId, sch.sec);
-        if (selectedOwner === "Subject Teacher" && sch.permSubject) {
-          cls.subject = sch.permSubject;
-        }
+        const [gId, sec] = sch.permClassKey.split("__");
+        sch.groupId = gId; sch.sec = sec;
+        const cls = ensureClass(gId, sec);
+        if (selectedOwner === "Subject Teacher" && sch.permSubject) cls.subject = sch.permSubject;
       }
-
-      saveStore();
-      refreshAllViews();
-      setGlobalStatus(`Owner እና ምደባ ተቀምጧል፡ ${selectedOwner} (${getSchoolLabel(store.activeSchool)})።`);
+      saveStore(); refreshAllViews();
     }
 
-    /* Protected URL persistence: never accidentally wiped when empty unless user explicitly changes/deletes */
     function onCloudUrlInputChange() {
-      const inp = document.getElementById("cloudUrlInput");
-      const typed = cleanUrlValue(inp ? inp.value : "");
-      if (typed) {
-        persistUrlEverywhere(typed);
-        scheduleSaveStore();
-      }
+      const typed = cleanUrlValue(document.getElementById("cloudUrlInput")?.value || "");
+      if (typed) { persistUrlEverywhere(typed); scheduleSaveStore(); }
     }
 
     function saveCloudUrl() {
       const inp = document.getElementById("cloudUrlInput");
       const typed = cleanUrlValue(inp ? inp.value : "");
       const existing = cleanUrlValue(store.cloudUrl || "") || readPersistedUrlOnly();
-      if (typed) {
-        persistUrlEverywhere(typed);
-        if (inp) inp.value = typed;
-      } else if (existing) {
-        store.cloudUrl = existing;
-        persistUrlEverywhere(existing);
-        if (inp) inp.value = existing;
-      }
+      if (typed) { persistUrlEverywhere(typed); if (inp) inp.value = typed; }
+      else if (existing) { store.cloudUrl = existing; persistUrlEverywhere(existing); if (inp) inp.value = existing; }
       saveStore();
     }
 
-    /* Shared online sync: fetches existing remote records (GET), merges with local edits, and writes back (PUT) */
     async function syncNowAndFlushQueue() {
-      flushPendingSave();
-      saveCloudUrl();
-      updateHeaderBadges();
-      if (!navigator.onLine) {
-        setGlobalStatus("አሁን Offline Service ነው — መረጃዎች በስልክህ ተቀምጠዋል፤ ዩአርኤሉም ተጠብቋል።");
-        return;
-      }
+      flushPendingSave(); saveCloudUrl(); updateHeaderBadges();
+      if (!navigator.onLine) { setGlobalStatus("አሁን Offline Service ነው — መረጃዎች በስልክህ ተቀምጠዋል።"); return; }
       const activeUrl = cleanUrlValue(store.cloudUrl) || readPersistedUrlOnly();
-      if (!activeUrl) {
-        saveStore();
-        renderHistory();
-        renderFailedReport();
-        setGlobalStatus(`Online Service — የ${getSchoolLabel(store.activeSchool)} መረጃ በስልክህ ታድሷል። (የኦንላይን ዳታቤዝ ዩአርኤል አንድ ጊዜ ከገባ ሁሌ ይቀመጣል)`);
-        return;
-      }
-      store.cloudUrl = activeUrl;
-      persistUrlEverywhere(activeUrl);
-      setGlobalStatus("ሲንክ እየተካሄደ ነው...");
+      if (!activeUrl) { saveStore(); renderHistory(); renderFailedReport(); setGlobalStatus("Online Service — በስልክህ ታድሷል።"); return; }
+      store.cloudUrl = activeUrl; persistUrlEverywhere(activeUrl);
       try {
         const schoolPath = `${activeUrl}/smart_roster_${store.activeSchool.toLowerCase()}.json`;
         let remoteData = null;
-        const getRes = await fetch(schoolPath, { method: "GET", headers: { "Accept": "application/json" } });
-        if (!getRes.ok) {
-          throw new Error(`GET ${getRes.status} (${getRes.statusText || "Read Error"})`);
-        }
-        remoteData = await getRes.json();
-
-        const currentLocal = currentSchool();
-        const mergedBucket = mergeSchoolBucketWithRemote(currentLocal, remoteData);
+        try { const getRes = await fetch(schoolPath, { method: "GET" }); if (getRes.ok) remoteData = await getRes.json(); } catch (readErr) {}
+        const mergedBucket = mergeSchoolBucketWithRemote(currentSchool(), remoteData);
         store.schools[store.activeSchool] = mergedBucket;
-
-        const payload = {
+        const payload = sanitizeFirebasePayload({
           updatedAt: new Date().toISOString(),
           school: store.activeSchool,
           lockedYears: mergedBucket.lockedYears || [],
           customPins: mergedBucket.customPins || {},
           years: mergedBucket.years,
           history: mergedBucket.history
-        };
+        });
         const putRes = await fetch(schoolPath, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
         if (!putRes.ok) {
-          throw new Error(`PUT ${putRes.status} (${putRes.statusText || "Write Error"})`);
+          const errBody = await putRes.text().catch(() => "");
+          throw new Error(`PUT ${putRes.status} ${putRes.statusText}${errBody ? " - " + errBody : ""}`);
         }
-        saveStore();
-        refreshAllViews();
-        setGlobalStatus(`Online Service — የ${getSchoolLabel(store.activeSchool)} መረጃ ተዋህዶ ተቀምጧል (ለሌሎች ተጠቃሚዎችና ሂስትሪ ተደራሽ ሆኗል)።`);
+        saveStore(); refreshAllViews();
+        setGlobalStatus(`Online Service — የ${getSchoolLabel(store.activeSchool)} መረጃ ተዋህዶ ተቀምጧል።`);
       } catch (err) {
-        const detail = err && err.message ? err.message : "Network error";
-        setGlobalStatus(`ኦንላይን ሲንክ አልተሳካም (${detail})። የURL ወይም የኢንተርኔት ግንኙነት ያረጋግጡ (ዩአርኤሉ ግን ተቀምጧል)።`);
+        const detail = err && err.message ? ` (${err.message})` : "";
+        setGlobalStatus(`ኦንላይን ሲንክ አልተሳካም${detail}። የURL ወይም የFirebase Rules ያረጋግጡ (ዩአርኤሉ ግን ተቀምጧል)።`);
       }
     }
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") {
-        saveCloudUrl();
-        flushPendingSave();
-        clearSessionUnlocks();
-        saveStore();
-      }
-    });
-
-    window.addEventListener("pagehide", () => {
-      saveCloudUrl();
-      flushPendingSave();
-      clearSessionUnlocks();
-      saveStore();
-    });
-
-    window.addEventListener("online", () => {
-      updateHeaderBadges();
-      if (store.cloudUrl) syncNowAndFlushQueue();
-      else setGlobalStatus("Online Service ተጀምሯል።");
-    });
-
-    window.addEventListener("offline", () => {
-      updateHeaderBadges();
-      setGlobalStatus("Offline Service — ኢንተርኔት ስለሌለ በስልክህ መረጃዎች ይቀመጣሉ።");
-    });
-
-    function esc(v) {
-      return String(v ?? "").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-    }
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { saveCloudUrl(); flushPendingSave(); clearSessionUnlocks(); saveStore(); } });
+    window.addEventListener("pagehide", () => { saveCloudUrl(); flushPendingSave(); clearSessionUnlocks(); saveStore(); });
+    window.addEventListener("online", () => { updateHeaderBadges(); if (store.cloudUrl) syncNowAndFlushQueue(); else setGlobalStatus("Online Service ተጀምሯል።"); });
+    window.addEventListener("offline", () => { updateHeaderBadges(); setGlobalStatus("Offline Service — ኢንተርኔት ስለሌለ በስልክህ ይቀመጣል።"); });
+    function esc(v) { return String(v ?? "").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
 
     loadSessionUnlocks();
     refreshAllViews();
     restoreFromIDBIfEmpty();
     setTimeout(dismissWelcomeSplash, 3000);
   </script>
-  <script>
-(function () {
-  function sanitizeFirebasePayload(obj) {
-    if (Array.isArray(obj)) return obj.map(sanitizeFirebasePayload);
-    if (obj && typeof obj === "object") {
-      const clean = {};
-      for (const [k, v] of Object.entries(obj)) {
-        const safeKey = String(k).replace(/[.#$[\]/]/g, "_");
-        clean[safeKey] = sanitizeFirebasePayload(v);
-      }
-      return clean;
-    }
-    return obj;
-  }
-
-  if (typeof window.fetch === "function" && !window.__smartRosterPatched) {
-    window.__smartRosterPatched = true;
-    const origFetch = window.fetch.bind(window);
-    window.fetch = async function (input, init) {
-      const url = typeof input === "string" ? input : (input && input.url) || "";
-      const method = (init && init.method ? init.method : "GET").toUpperCase();
-      let nextInit = init;
-      if (url.includes("firebaseio.com") && (method === "PUT" || method === "PATCH") && init && typeof init.body === "string") {
-        try {
-          const parsed = JSON.parse(init.body);
-          nextInit = Object.assign({}, init, {
-            body: JSON.stringify(sanitizeFirebasePayload(parsed))
-          });
-        } catch (_) {}
-      }
-      const res = await origFetch(input, nextInit);
-      if (url.includes("firebaseio.com") && !res.ok) {
-        try {
-          const errText = await res.clone().text();
-          console.warn("Firebase error:", method, res.status, errText);
-        } catch (_) {}
-      }
-      return res;
-    };
-  }
-
-  function updateSem1AverageUI() {
-    const subjectsTab = document.querySelector("#tab-subjects, [data-tab='subjects'], .subjects-view") || document.body;
-    const rows = Array.from(document.querySelectorAll("table tr"));
-    let total1 = 0;
-    let count1 = 0;
-
-    rows.forEach((tr) => {
-      const cells = Array.from(tr.children).map((c) => (c.textContent || "").trim());
-      if (cells.length >= 2) {
-        const label = (cells[0] || "").toLowerCase();
-        const isSummary = /total|ድምር|rank|ደረጃ|average|አቬሬጅ/.test(label);
-        if (!isSummary) {
-          const val = parseFloat(cells[1].replace(/[^\d.-]/g, ""));
-          if (!Number.isNaN(val)) {
-            total1 += val;
-            count1 += 1;
-          }
-        }
-      }
-    });
-
-    if (count1 > 0) {
-      const avg1 = (total1 / count1).toFixed(2);
-      let badge = document.getElementById("sem1-avg-badge");
-      if (!badge) {
-        badge = document.createElement("div");
-        badge.id = "sem1-avg-badge";
-        badge.style.cssText = "margin:8px 0;padding:8px 12px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-weight:700;";
-        const target = rows.find((tr) => /ድምር|total/i.test(tr.textContent || ""));
-        if (target && target.parentElement) {
-          target.parentElement.insertAdjacentElement("afterend", badge);
-        } else {
-          subjectsTab.prepend(badge);
-        }
-      }
-      badge.textContent = `1ኛ ሴሚስተር አቬሬጅ (Average): ${avg1} (ከ ${count1} ትምህርቶች)`;
-    }
-  }
-
-  const observer = new MutationObserver(() => updateSem1AverageUI());
-  document.addEventListener("DOMContentLoaded", () => {
-    updateSem1AverageUI();
-    observer.observe(document.body, { childList: true, subtree: true });
-  });
-  setInterval(updateSem1AverageUI, 1500);
-})();
-</script>
-
 </body>
 </html>
