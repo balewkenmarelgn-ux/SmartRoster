@@ -353,6 +353,25 @@
       margin-bottom: 7px;
     }
 
+    .honors-panel {
+      background: #0c4a6e;
+      border: 1px solid #fde047;
+      border-radius: 5px;
+      padding: 7px 9px;
+      margin-bottom: 7px;
+      font-size: 0.74rem;
+      color: #fefce8;
+    }
+    .honors-panel strong.h-title {
+      color: #fde047;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .honors-row {
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
     .archived-lock-banner {
       display: none;
       background: #fef2f2;
@@ -691,6 +710,9 @@
 
       <div class="summary-strip" id="hisSummary"></div>
 
+      <!-- 90%+ HONOR ROLL / AWARD STUDENTS -->
+      <div class="honors-panel" id="hisHonorsPanel"></div>
+
       <div class="grid-wrap">
         <table>
           <thead>
@@ -898,7 +920,7 @@
       <div class="controls" style="margin-top:7px;">
         <div class="ctrl" style="flex:2;">
           <label for="cloudUrlInput">ኦንላይን ሲንክ URL (አንድ ጊዜ አስገባ — ሁሌ ይቀመጣል)</label>
-          <input id="cloudUrlInput" type="text" placeholder="https://your-project-default-rtdb.firebaseio.com" oninput="onCloudUrlInputChange()" onchange="saveCloudUrl()" onblur="saveCloudUrl()" />
+          <input id="cloudUrlInput" type="text" placeholder="https://smartroster-1b95a-default-rtdb.firebaseio.com" oninput="onCloudUrlInputChange()" onchange="saveCloudUrl()" onblur="saveCloudUrl()" />
         </div>
       </div>
 
@@ -997,10 +1019,10 @@
     let subjectStatsTimer = null;
     let hisSearchTimer = null;
     let failSearchTimer = null;
-    let dirtyTabs = { subjects: false, history: false, failed: false };
+    let dirtyTabs = { home: false, subjects: false, history: false, failed: false };
 
     function cleanUrlValue(raw) {
-      return (raw || "").trim().replace(/\/+$/, "");
+      return (raw || "").trim().replace(/\/+$/, "").replace(/\.json$/i, "");
     }
 
     function readPersistedUrlOnly() {
@@ -1127,6 +1149,7 @@
     }
 
     function markOtherTabsDirty() {
+      dirtyTabs.home = true;
       dirtyTabs.subjects = true;
       dirtyTabs.history = true;
       dirtyTabs.failed = true;
@@ -1871,7 +1894,7 @@
       renderSubjects();
       renderHistory();
       renderFailedReport();
-      dirtyTabs = { subjects: false, history: false, failed: false };
+      dirtyTabs = { home: false, subjects: false, history: false, failed: false };
     }
 
     function onSchoolChange() {
@@ -2299,12 +2322,14 @@
       renderFailedReport();
     }
 
+    /* Fast tab switch: only re-render when data changed (dirty) */
     function switchTab(tab) {
       flushPendingSave();
       saveCloudUrl();
       if (tab !== "history" && sessionUnlockedHistoryStaff) {
         sessionUnlockedHistoryStaff = false;
         persistSessionUnlocks();
+        dirtyTabs.history = true;
       }
 
       ["home", "subjects", "history", "failed", "sync"].forEach(t => {
@@ -2322,18 +2347,23 @@
       document.getElementById("pageTitle").textContent = titles[tab];
       syncHistoryEditLockState();
       updateArchivedLockBanners();
-      if (tab === "home") { syncHomeInputs(); renderHome(); }
-      if (tab === "subjects") {
+
+      if (tab === "home" && dirtyTabs.home) {
+        syncHomeInputs();
+        renderHome();
+        dirtyTabs.home = false;
+      }
+      if (tab === "subjects" && dirtyTabs.subjects) {
         syncSubjectInputs();
         renderSubjects();
         dirtyTabs.subjects = false;
       }
-      if (tab === "history") {
+      if (tab === "history" && dirtyTabs.history) {
         if (!document.getElementById("edLate").value) document.getElementById("edLate").value = "0";
         renderHistory();
         dirtyTabs.history = false;
       }
-      if (tab === "failed") {
+      if (tab === "failed" && dirtyTabs.failed) {
         renderFailedReport();
         dirtyTabs.failed = false;
       }
@@ -2600,6 +2630,7 @@
       syncSubjectInputs();
       renderHome();
       renderSubjects();
+      markOtherTabsDirty();
       setGlobalStatus(`የተማሪ ረድፍ ብዛት ወደ ${target} ተስተካክሏል።`);
     }
 
@@ -2624,6 +2655,7 @@
       syncSubjectInputs();
       renderHome();
       renderSubjects();
+      markOtherTabsDirty();
     }
 
     /* Reset ONLY Home/Live roster data & automatically lock that reset year; preserve History, Failed, and Passwords */
@@ -3236,6 +3268,8 @@
 
       const histMap = getYearHistoryMap(sch, yr);
       const rowsOut = [];
+      const sem1Honors = [];
+      const annualHonors = [];
       let passTotal = 0;
       let failTotal = 0;
 
@@ -3253,6 +3287,13 @@
           if (!st.hasAny && !hasLog) return;
           const displayName = r.name && r.name.trim() !== "" ? r.name.trim() : `ተማሪ #${r.no}`;
           if (q && !displayName.toLowerCase().includes(q)) return;
+
+          if (st.s1.count > 0 && st.s1.avg >= 90) {
+            sem1Honors.push({ name: displayName, cls: `${cfg.label} - ${sec}`, avg: st.s1.avg });
+          }
+          if (st.finalCount > 0 && st.finalAvg >= 90) {
+            annualHonors.push({ name: displayName, cls: `${cfg.label} - ${sec}`, avg: st.finalAvg });
+          }
 
           let statusLabel = "-";
           let statusClass = "";
@@ -3294,12 +3335,30 @@
         });
       });
 
+      sem1Honors.sort((a, b) => b.avg - a.avg);
+      annualHonors.sort((a, b) => b.avg - a.avg);
+
       document.getElementById("hisSummary").innerHTML =
         `<span><strong>ዓ.ም ሂስትሪ:</strong> ${esc(yr)}</span>` +
         `<span><strong>ጠቅላላ ተመዝጋቢ ተማሪዎች:</strong> ${rowsOut.length}</span>` +
         `<span><strong>ያለፉ (Pass):</strong> ${passTotal}</span>` +
         `<span><strong>የወደቁ (Fail):</strong> ${failTotal}</span>` +
+        `<span><strong>90%+ (1ኛ ሴም / ዓመታዊ):</strong> ${sem1Honors.length} / ${annualHonors.length}</span>` +
         `<span><strong>ባህሪ/ማርፈድ ሁኔታ:</strong> ${sessionUnlockedHistoryStaff ? "ተከፍቷል" : "ተቆልፏል (ኮድ ያስገቡ)"}</span>`;
+
+      const honorsPanel = document.getElementById("hisHonorsPanel");
+      if (honorsPanel) {
+        const s1Txt = sem1Honors.length
+          ? sem1Honors.map(h => `${esc(h.name)} (${esc(h.cls)}: ${h.avg.toFixed(2)}%)`).join(" | ")
+          : "የለም";
+        const annTxt = annualHonors.length
+          ? annualHonors.map(h => `${esc(h.name)} (${esc(h.cls)}: ${h.avg.toFixed(2)}%)`).join(" | ")
+          : "የለም";
+        honorsPanel.innerHTML =
+          `<strong class="h-title">🏆 90%+ ተማሪዎች (ለሽልማት — ${esc(yr)})</strong>` +
+          `<div class="honors-row"><strong>1ኛ ሴሚስተር (≥90%):</strong> ${s1Txt}</div>` +
+          `<div class="honors-row"><strong>ዓመታዊ (1ኛ + 2ኛ) / 2 (≥90%):</strong> ${annTxt}</div>`;
+      }
 
       const tbody = document.getElementById("hisTbody");
       if (!rowsOut.length) {
@@ -3601,7 +3660,7 @@
       saveStore();
     }
 
-    /* Shared online sync: fetches existing remote records (GET), merges with local edits, and writes back (PUT) so all devices/viewers stay in sync */
+    /* Shared online sync: fetches existing remote records (GET), merges with local edits, and writes back (PUT) */
     async function syncNowAndFlushQueue() {
       flushPendingSave();
       saveCloudUrl();
@@ -3620,15 +3679,15 @@
       }
       store.cloudUrl = activeUrl;
       persistUrlEverywhere(activeUrl);
+      setGlobalStatus("ሲንክ እየተካሄደ ነው...");
       try {
         const schoolPath = `${activeUrl}/smart_roster_${store.activeSchool.toLowerCase()}.json`;
         let remoteData = null;
-        try {
-          const getRes = await fetch(schoolPath, { method: "GET" });
-          if (getRes.ok) {
-            remoteData = await getRes.json();
-          }
-        } catch (readErr) {}
+        const getRes = await fetch(schoolPath, { method: "GET", headers: { "Accept": "application/json" } });
+        if (!getRes.ok) {
+          throw new Error(`GET ${getRes.status} (${getRes.statusText || "Read Error"})`);
+        }
+        remoteData = await getRes.json();
 
         const currentLocal = currentSchool();
         const mergedBucket = mergeSchoolBucketWithRemote(currentLocal, remoteData);
@@ -3647,12 +3706,15 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        if (!putRes.ok) throw new Error("Write failed");
+        if (!putRes.ok) {
+          throw new Error(`PUT ${putRes.status} (${putRes.statusText || "Write Error"})`);
+        }
         saveStore();
         refreshAllViews();
         setGlobalStatus(`Online Service — የ${getSchoolLabel(store.activeSchool)} መረጃ ተዋህዶ ተቀምጧል (ለሌሎች ተጠቃሚዎችና ሂስትሪ ተደራሽ ሆኗል)።`);
       } catch (err) {
-        setGlobalStatus("ኦንላይን ሲንክ አልተሳካም። የURL ወይም የኢንተርኔት ግንኙነት ያረጋግጡ (ዩአርኤሉ ግን ተቀምጧል)።");
+        const detail = err && err.message ? err.message : "Network error";
+        setGlobalStatus(`ኦንላይን ሲንክ አልተሳካም (${detail})። የURL ወይም የኢንተርኔት ግንኙነት ያረጋግጡ (ዩአርኤሉ ግን ተቀምጧል)።`);
       }
     }
 
