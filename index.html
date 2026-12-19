@@ -6,19 +6,91 @@
   <title>Smart Roster - Made by Balewken</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #e2e8f0; color: #0f172a; padding: 6px 6px 72px 6px; }
-    #welcomeSplash { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%); color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; transition: opacity 0.45s ease, visibility 0.45s ease; }
-    #welcomeSplash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 18px; padding: 28px 24px; max-width: 360px; width: 100%; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28); }
-    .splash-ring-wrap { position: relative; width: 84px; height: 84px; margin: 0 auto 16px auto; display: flex; align-items: center; justify-content: center; }
-    .splash-spinner { position: absolute; inset: 0; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.18); border-top-color: #38bdf8; border-right-color: #facc15; animation: rosterSpin 1s linear infinite; }
-    .splash-monogram { width: 62px; height: 62px; border-radius: 50%; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.5px; color: #ffffff; }
-    @keyframes rosterSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    body {
+      margin: 0;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 6px 6px 72px 6px;
+    }
+
+    #welcomeSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #welcomeSplash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 28px 24px;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    }
+    .splash-ring-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .splash-spinner {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.18);
+      border-top-color: #38bdf8;
+      border-right-color: #facc15;
+      animation: rosterSpin 1s linear infinite;
+    }
+    .splash-monogram {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+    @keyframes rosterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
     .splash-welcome-tag { font-size: 0.85rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #7dd3fc; margin-bottom: 4px; }
     .splash-title { font-size: 1.55rem; font-weight: 800; margin: 0 0 6px 0; color: #ffffff; }
     .splash-school { font-size: 0.88rem; font-weight: 700; color: #fef08a; margin-bottom: 6px; }
     .splash-sub { font-size: 0.74rem; color: #e2e8f0; opacity: 0.9; }
-    .sheet { max-width: 100%; margin: 0 auto; background: #ffffff; border: 1px solid #94a3b8; border-radius: 6px; padding: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    .sheet {
+      max-width: 100%;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
     .sheet.theme-history { background: #0284c7; border-color: #0369a1; color: #ffffff; }
     .sheet.theme-history .app-brand-title, .sheet.theme-history h2.page-title, .sheet.theme-history .meta-note { color: #ffffff; }
     .sheet.theme-history .app-made-by { color: #e0f2fe; }
@@ -31,6 +103,7 @@
     .sheet.theme-history td { background: #0369a1 !important; color: #ffffff !important; border-color: #38bdf8; }
     .sheet.theme-history td.pass-flag { background: #15803d !important; color: #ffffff !important; }
     .sheet.theme-history td.fail-flag { background: #b91c1c !important; color: #ffffff !important; }
+
     .sheet.theme-failed { background: #e11d48; border-color: #be123c; color: #ffffff; }
     .sheet.theme-failed .app-brand-title, .sheet.theme-failed h2.page-title, .sheet.theme-failed .meta-note { color: #ffffff; }
     .sheet.theme-failed .app-made-by { color: #ffe4e6; }
@@ -42,6 +115,7 @@
     .sheet.theme-failed th { background: #881337 !important; color: #ffffff !important; border-color: #fda4af; }
     .sheet.theme-failed td { background: #be123c !important; color: #ffffff !important; border-color: #fb7185; }
     .sheet.theme-failed td.fail-flag, .sheet.theme-failed .fail-flag { background: #881337 !important; color: #ffffff !important; }
+
     .brand-top { border-bottom: 2px solid #0f172a; padding-bottom: 5px; margin-bottom: 6px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px; }
     .app-brand-title { font-size: 1.15rem; font-weight: 800; margin: 0; color: #0f172a; line-height: 1.15; }
     .app-made-by { font-size: 0.68rem; font-weight: 600; color: #475569; margin-top: 1px; }
@@ -53,25 +127,30 @@
     .net-pill { padding: 2px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; border: 1px solid #94a3b8; }
     .net-on { background: #dcfce7; color: #14532d; border-color: #86efac; }
     .net-off { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+
     .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; background: #f8fafc; border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px; margin-bottom: 7px; }
     .ctrl { display: flex; flex-direction: column; min-width: 100px; flex: 1; }
     label { font-size: 0.68rem; font-weight: 700; color: #1e293b; margin-bottom: 2px; }
     select, input { width: 100%; padding: 4px 5px; border: 1px solid #64748b; border-radius: 3px; background: #ffffff; color: #0f172a; font-size: 0.78rem; }
     select:focus, input:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
     input[disabled], select[disabled] { background: #e2e8f0; color: #475569; cursor: not-allowed; }
+
     .btn-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
     button { border: 1px solid #334155; border-radius: 4px; padding: 4px 8px; font-weight: 600; font-size: 0.74rem; cursor: pointer; background: #f1f5f9; color: #0f172a; }
     .b-blue { background: #1d4ed8; color: #fff; border-color: #1e40af; }
     .b-green { background: #15803d; color: #fff; border-color: #166534; }
     .b-amber { background: #b45309; color: #fff; border-color: #92400e; }
     .b-red { background: #b91c1c; color: #fff; border-color: #991b1b; }
+
     .drawer { display: none; background: #fffbeb; border: 1px solid #f59e0b; border-radius: 4px; padding: 8px; margin-bottom: 7px; font-size: 0.76rem; }
     .drawer.open { display: block; }
     .drawer-title { font-weight: 700; margin-bottom: 4px; color: #78350f; }
+
     .status-note { font-size: 0.74rem; color: #1d4ed8; font-weight: 600; min-height: 15px; margin-bottom: 5px; }
     .summary-strip { display: flex; flex-wrap: wrap; gap: 8px; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 5px 8px; border-radius: 4px; font-size: 0.74rem; margin-bottom: 7px; }
     .archived-lock-banner { display: none; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 4px; padding: 7px 9px; margin-bottom: 7px; font-size: 0.75rem; font-weight: 600; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .archived-lock-banner.open { display: flex; }
+
     .grid-wrap { overflow-x: auto; border: 1px solid #64748b; background: #ffffff; -webkit-overflow-scrolling: touch; contain: layout style; }
     table { width: 100%; border-collapse: collapse; font-size: 0.72rem; background: #ffffff; }
     tbody tr { contain: layout style; }
@@ -80,6 +159,7 @@
     .sem1-head { background: #dbeafe !important; color: #1e3a8a; }
     .sem2-head { background: #fef3c7 !important; color: #78350f; }
     .final-head { background: #dcfce7 !important; color: #14532d; }
+
     td.no-col { width: 38px; min-width: 38px; font-weight: 700; background: #f8fafc; font-size: 0.7rem; }
     td.name-col { min-width: 106px; text-align: left; }
     td.name-col input { text-align: left; border: none; background: transparent; padding: 2px 3px; width: 100%; min-width: 96px; font-size: 0.72rem; }
@@ -96,9 +176,11 @@
     .tut-flag { background: #fef3c7; color: #92400e; font-weight: 700; }
     .pass-flag { background: #dcfce7; color: #166534; font-weight: 700; }
     .fail-flag { background: #fee2e2; color: #991b1b; font-weight: 700; }
+
     .info-panel { margin-top: 7px; border: 1px solid #cbd5e1; background: #f8fafc; padding: 6px 8px; border-radius: 4px; font-size: 0.74rem; }
     .page { display: none; }
     .page.active { display: block; }
+
     .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 2px solid #475569; display: grid; grid-template-columns: repeat(5, 1fr); padding: 4px 2px; z-index: 100; }
     .tab-btn { border: 1px solid transparent; background: transparent; color: #334155; padding: 5px 2px; border-radius: 4px; font-weight: 700; font-size: 0.7rem; }
     .tab-btn.active { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
@@ -107,7 +189,10 @@
 <body>
   <div id="welcomeSplash" onclick="dismissWelcomeSplash()">
     <div class="splash-card">
-      <div class="splash-ring-wrap"><div class="splash-spinner"></div><div class="splash-monogram" id="splashMonogram">SR</div></div>
+      <div class="splash-ring-wrap">
+        <div class="splash-spinner"></div>
+        <div class="splash-monogram" id="splashMonogram">SR</div>
+      </div>
       <div class="splash-welcome-tag">Welcome</div>
       <h1 class="splash-title" id="splashAppTitle">Smart Roster</h1>
       <div class="splash-school" id="splashSchoolName">High School (ሃይ ስኩል)</div>
@@ -117,7 +202,10 @@
 
   <div class="sheet" id="mainSheet">
     <div class="brand-top">
-      <div><h1 class="app-brand-title">Smart Roster</h1><div class="app-made-by">Made by Balewken</div></div>
+      <div>
+        <h1 class="app-brand-title">Smart Roster</h1>
+        <div class="app-made-by">Made by Balewken</div>
+      </div>
       <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
         <div style="min-width: 210px;">
           <label for="topSchoolSelect">School / ትምህርት ቤት</label>
@@ -142,6 +230,7 @@
 
     <div id="globalStatus" class="status-note"></div>
 
+    <!-- PAGE 1: HOME -->
     <section id="page-home" class="page active">
       <div class="controls">
         <div class="ctrl"><label for="hYear">ዓመተ ምህረት (2018 - 2025)</label><select id="hYear" onchange="onHomeYearChange()"></select></div>
@@ -153,7 +242,7 @@
       </div>
 
       <div id="homeArchivedLockBanner" class="archived-lock-banner">
-        <span id="homeArchivedLockText">🔒 ያለፈው ዓመተ ምህረት በReset ተቆልፏል።</span>
+        <span id="homeArchivedLockText">🔒 ያለፈው ዓመተ ምህረት በReset ተቆልፏል። ለመክፈት የዚህን ትምህርት ቤት ርዕሰ መምህር ፓስዋርድ ያስገቡ።</span>
         <button type="button" class="b-blue" onclick="promptUnlockArchivedYear('home')">በርዕሰ መምህር ፓስዋርድ ክፈት</button>
       </div>
 
@@ -165,7 +254,10 @@
       </div>
 
       <div id="homeManageDrawer" class="drawer">
-        <div class="drawer-title">ለቀጣዩ ዓመት ቦታ ማስለቀቂያ Reset እና ፓስዋርድ መቀየሪያ</div>
+        <div class="drawer-title">ለቀጣዩ ዓመት ቦታ ማስለቀቂያ Reset (ያለፈው ዓመት ይቆለፋል፤ ሂስትሪና ፓስዋርድ አይጠፉም!) እና ፓስዋርድ መቀየሪያ</div>
+        <div class="meta-note" style="margin-bottom:6px; color:#334155;">
+          የዚህን ትምህርት ቤት የርዕሰ መምህር ፓስዋርድ ያስገቡ። Reset ሲደረግ <strong>Home</strong> (እና 12 Subjects live roster) ይጸዳል፣ ያለፈው ዓመት <strong>በራሱ ይቆለፋል</strong> (በርዕሰ መምህር ፓስዋርድ ብቻ ይከፈታል)። <strong>History</strong>፣ <strong>Failed</strong> እና <strong>ፓስዋርዶች</strong> በሙሉ አይጸዱም።
+        </div>
         <div class="controls" style="margin-bottom:6px;">
           <div class="ctrl"><label for="yearResetPassword">የድሮ / የአሁኑ ፓስዋርድ</label><input id="yearResetPassword" type="password" placeholder="ፓስዋርድ ጻፍ..." /></div>
           <div class="ctrl"><label for="newTeacherPasswordInput">አዲስ ፓስዋርድ</label><input id="newTeacherPasswordInput" type="text" placeholder="አዲስ ፓስዋርድ ጻፍ..." /></div>
@@ -184,6 +276,7 @@
       <div class="info-panel" id="hLists"></div>
     </section>
 
+    <!-- PAGE 2: 12 SUBJECTS -->
     <section id="page-subjects" class="page">
       <div class="controls">
         <div class="ctrl"><label for="sYear">ዓመተ ምህረት (2018 - 2025)</label><select id="sYear" onchange="onSubjectYearChange()"></select></div>
@@ -195,7 +288,7 @@
       </div>
 
       <div id="subjectsArchivedLockBanner" class="archived-lock-banner">
-        <span id="subjectsArchivedLockText">🔒 ያለፈው ዓመተ ምህረት በReset ተቆልፏል።</span>
+        <span id="subjectsArchivedLockText">🔒 ያለፈው ዓመተ ምህረት በReset ተቆልፏል። ለመክፈት የዚህን ትምህርት ቤት ርዕሰ መምህር ፓስዋርድ ያስገቡ።</span>
         <button type="button" class="b-blue" onclick="promptUnlockArchivedYear('subjects')">በርዕሰ መምህር ፓስዋርድ ክፈት</button>
       </div>
 
@@ -209,6 +302,7 @@
       <div class="grid-wrap"><table><thead id="sThead"></thead><tbody id="sTbody"></tbody></table></div>
     </section>
 
+    <!-- PAGE 3: YEARLY HISTORY -->
     <section id="page-history" class="page">
       <div class="controls">
         <div class="ctrl"><label for="hisYear">ዓመተ ምህረት (2018 - 2025)</label><select id="hisYear" onchange="renderHistory()"></select></div>
@@ -237,8 +331,8 @@
         <div class="controls">
           <div class="ctrl"><label for="edName">የተማሪ ስም (የተመረጠ)</label><input id="edName" type="text" readonly placeholder="ከላይ ተማሪ ምረጥ..." /></div>
           <div class="ctrl"><label for="edLate">ማርፈድ ጨምር / አስተካክል (+)</label><input id="edLate" type="number" min="0" max="200" value="0" disabled /></div>
-          <div class="ctrl"><label for="edConduct">ጸባይ / ባህሪ</label><input id="edConduct" type="text" placeholder="ኮድ ሲገባ ይከፈታል..." disabled /></div>
-          <div class="ctrl"><label for="edNote">ማስታወሻ</label><input id="edNote" type="text" placeholder="ኮድ ሲገባ ይከፈታል..." disabled /></div>
+          <div class="ctrl"><label for="edConduct">ጸባይ / ባህሪ (ረባሽ / ጥሩ / አዲስ ባህሪ)</label><input id="edConduct" type="text" placeholder="ኮድ ሲገባ ይከፈታል..." disabled /></div>
+          <div class="ctrl"><label for="edNote">ማስታወሻ (አርፋጅ / ወላጅ ይጠራ)</label><input id="edNote" type="text" placeholder="ኮድ ሲገባ ይከፈታል..." disabled /></div>
           <div class="ctrl"><label for="staffEditPin">ኮድ (ስታፍ / ርዕሰ መምህር / መምህር ኮድ)</label><input id="staffEditPin" type="password" placeholder="ኮድ ያስገቡ..." oninput="onStaffPinBoxInput(this.value)" /></div>
         </div>
         <div class="btn-bar">
@@ -250,6 +344,7 @@
       </div>
     </section>
 
+    <!-- PAGE 4: YEARLY FAILED STUDENTS -->
     <section id="page-failed" class="page">
       <div class="controls">
         <div class="ctrl"><label for="fYear">ዓመተ ምህረት (2018 - 2025)</label><select id="fYear" onchange="renderFailedReport()"></select></div>
@@ -262,6 +357,7 @@
       <div class="grid-wrap"><table><thead><tr><th>ዓ.ም</th><th>ክፍል</th><th>ሴክሽን</th><th>#</th><th>የተማሪ ስም</th><th>12 ሳብጀክት አማካኝ</th><th>የቅብ ብዛት (&lt;50)</th><th>የወደቀባቸው / ቅብ ትምህርቶች</th><th>ሁኔታ</th></tr></thead><tbody id="fStudentsBody"></tbody></table></div>
     </section>
 
+    <!-- PAGE 5: OWNER, PASSWORD CHANGE, HIDDEN PINS & ONLINE SYNC -->
     <section id="page-sync" class="page">
       <div class="controls">
         <div class="ctrl"><label for="directorAuthPass">የርዕሰ መምህር / ዳይሬክተር ፓስዋርድ</label><input id="directorAuthPass" type="password" placeholder="የርዕሰ መምህር ፓስዋርድ..." /></div>
@@ -320,6 +416,7 @@
     const IDB_STORE = "rosterStore";
     const DEFAULT_CLASS_SIZE = 65;
     const DEFAULT_STAFF_PIN = "schoolstaff";
+
     const ACADEMIC_YEARS = ["2018 ዓ.ም", "2019 ዓ.ም", "2020 ዓ.ም", "2021 ዓ.ም", "2022 ዓ.ም", "2023 ዓ.ም", "2024 ዓ.ም", "2025 ዓ.ም"];
     const SCHOOLS = [
       { id: "HIGH_SCHOOL", prefix: "hs", label: "High School (ሃይ ስኩል)", principalTitle: "የሃይ ስኩል ርዕሰ መምህር", defaultPassword: "alexo1234" },
@@ -362,7 +459,14 @@
     }
 
     function sanitizeFirebasePayload(obj) { return cleanForFirebase(obj); }
-    function getGradeLabel(avg) { return avg >= 90 ? "A+ (90%+ Honors)" : avg >= 80 ? "A" : avg >= 70 ? "B" : avg >= 60 ? "C" : avg >= 50 ? "D" : "F"; }
+    function getGradeLabel(avg) {
+      if (avg >= 90) return "A+ (90%+ Honors)";
+      if (avg >= 80) return "A";
+      if (avg >= 70) return "B";
+      if (avg >= 60) return "C";
+      if (avg >= 50) return "D";
+      return "F";
+    }
     function cleanUrlValue(raw) { return (raw || "").trim().replace(/\/+$/, ""); }
     function readPersistedUrlOnly() {
       let val = "";
@@ -442,6 +546,7 @@
       }
       return false;
     }
+
     function persistSessionUnlocks() {
       try { sessionStorage.setItem(SESSION_UNLOCK_KEY, JSON.stringify({ home: sessionUnlockedHomeKey, hr: Array.from(sessionUnlockedHomeroomKeys), principal12: sessionUnlockedPrincipal12Subjects, historyStaff: sessionUnlockedHistoryStaff, archivedYears: Array.from(sessionUnlockedArchivedYears) })); } catch (e) {}
     }
@@ -455,6 +560,7 @@
       } catch (e) {}
     }
     function clearSessionUnlocks() { sessionUnlockedHomeKey = ""; sessionUnlockedHomeroomKeys.clear(); sessionUnlockedPrincipal12Subjects = false; sessionUnlockedHistoryStaff = false; sessionUnlockedArchivedYears.clear(); try { sessionStorage.removeItem(SESSION_UNLOCK_KEY); } catch (e) {} }
+
     function getGroupConfig(id) { return CLASS_GROUPS.find(g => g.id === id) || CLASS_GROUPS[0]; }
     function sectionsForGroup(id) { const cfg = getGroupConfig(id), arr = []; for (let c = "A".charCodeAt(0); c <= cfg.maxSec.charCodeAt(0); c++) arr.push(String.fromCharCode(c)); return arr; }
     function emptyAssess() { return { q: "", m: "", a: "", f: "" }; }
@@ -498,6 +604,7 @@
       });
       return base;
     }
+
     function mergeYearMap(locMap, remMap) {
       const out = Object.assign({}, locMap);
       Object.keys(remMap || {}).forEach(ck => {
@@ -525,6 +632,7 @@
       });
       return out;
     }
+
     function mergeSchoolBucketWithRemote(localBucket, remoteBucket) {
       if (!remoteBucket || typeof remoteBucket !== "object") return localBucket;
       const merged = Object.assign(createEmptySchoolBucket(localBucket.schoolId), localBucket);
@@ -538,6 +646,7 @@
       });
       return merged;
     }
+
     function readWindowBackup() {
       try {
         if (!window.name) return null;
@@ -564,6 +673,7 @@
       return norm;
     }
     let store = loadStore();
+
     function currentSchool() { if (!store.schools[store.activeSchool]) store.schools[store.activeSchool] = createEmptySchoolBucket(store.activeSchool); return store.schools[store.activeSchool]; }
     function isPastYearLockedByReset(yr, sch) { const t = sch || currentSchool(), y = yr || t.academicYear || "2019 ዓ.ም"; return Array.isArray(t.lockedYears) && t.lockedYears.includes(y) && !sessionUnlockedArchivedYears.has(`${store.activeSchool}__${y}`); }
     function lockYearAfterReset(yr, sch) { const t = sch || currentSchool(); if (!yr || !ACADEMIC_YEARS.includes(yr)) return; if (!Array.isArray(t.lockedYears)) t.lockedYears = []; if (!t.lockedYears.includes(yr)) t.lockedYears.push(yr); sessionUnlockedArchivedYears.delete(`${store.activeSchool}__${yr}`); persistSessionUnlocks(); }
@@ -571,9 +681,16 @@
       const sch = currentSchool(), yr = sch.academicYear || "2019 ዓ.ም";
       if (!sch.lockedYears || !sch.lockedYears.includes(yr)) return true;
       if (sessionUnlockedArchivedYears.has(`${store.activeSchool}__${yr}`)) return true;
-      const entered = prompt(`"${yr}" በReset ተቆልፏል። ለመክፈት የ${getSchoolPrincipalLabel(store.activeSchool)} ፓስዋርድ ያስገቡ፡`);
-      if (entered && verifySchoolPrincipalPassword(entered)) { sessionUnlockedArchivedYears.add(`${store.activeSchool}__${yr}`); persistSessionUnlocks(); updateArchivedLockBanners(); if (tabContext === "subjects") renderSubjects(); else renderHome(); return true; }
-      setGlobalStatus(`ፓስዋርዱ ትክክል አይደለም።`); return false;
+      const pTitle = getSchoolPrincipalLabel(store.activeSchool);
+      const entered = prompt(`"${yr}" በReset ተቆልፏል። ለመክፈት የ${pTitle} ፓስዋርድ ያስገቡ፡`);
+      if (entered && verifySchoolPrincipalPassword(entered)) {
+        sessionUnlockedArchivedYears.add(`${store.activeSchool}__${yr}`); persistSessionUnlocks(); updateArchivedLockBanners();
+        if (tabContext === "subjects") renderSubjects(); else renderHome();
+        setGlobalStatus(`የ${pTitle} ፓስዋርድ ተረጋግጧል። "${yr}" ተከፍቷል።`);
+        return true;
+      }
+      setGlobalStatus(`ፓስዋርዱ ትክክል አይደለም። "${yr}" ተቆልፎ ቆይቷል።`);
+      return false;
     }
     function updateArchivedLockBanners() {
       const sch = currentSchool(), yr = sch.academicYear || "2019 ዓ.ም", isLocked = isPastYearLockedByReset(yr, sch), pTitle = getSchoolPrincipalLabel(store.activeSchool);
@@ -682,17 +799,17 @@
 
     function promptUnlockCurrentHomeSubject() {
       const sch = currentSchool(); if (isPastYearLockedByReset(sch.academicYear, sch)) { promptUnlockArchivedYear("home"); return; }
-      const cls = ensureClass(sch.groupId, sch.sec), subCode = getActiveHomeSubjectCode(cls); if (!subCode) return;
+      const cls = ensureClass(sch.groupId, sch.sec), subCode = getActiveHomeSubjectCode(cls); if (!subCode) { setGlobalStatus("መጀመሪያ ከ 'Subject' ድሮፕዳውን ትምህርት ምረጥ።"); return; }
       const entered = prompt(`${getGroupConfig(sch.groupId).label} - ${sch.sec} (${subCode.trim()}) የመምህር ኮድ ያስገቡ፡`);
-      if (entered && entered.trim() === getClassSubjectPin(store.activeSchool, sch.groupId, subCode)) { sessionUnlockedHomeKey = getCurrentHomeUnlockKey(subCode); persistSessionUnlocks(); renderHome(); }
+      if (entered && entered.trim() === getClassSubjectPin(store.activeSchool, sch.groupId, subCode)) { sessionUnlockedHomeKey = getCurrentHomeUnlockKey(subCode); persistSessionUnlocks(); renderHome(); setGlobalStatus("ኮድ ተረጋግጧል።"); }
       else setGlobalStatus("ኮዱ ትክክል አይደለም።");
     }
     function promptUnlockCurrentHomeroom() {
       const sch = currentSchool(); if (isPastYearLockedByReset(sch.academicYear, sch)) { promptUnlockArchivedYear("subjects"); return; }
       const entered = prompt(`${getGroupConfig(sch.groupId).label} - ${sch.sec} የስምጠሪ ኮድ ወይም የርዕሰ መምህር ፓስዋርድ ያስገቡ፡`); if (!entered) return;
       const t = entered.trim();
-      if (verifySchoolPrincipalPassword(t)) { sessionUnlockedPrincipal12Subjects = true; sessionUnlockedHomeroomKeys.add(`${store.activeSchool}__${sch.groupId}__${sch.sec}`); persistSessionUnlocks(); renderSubjects(); return; }
-      if (t === getHomeroomPin(store.activeSchool, sch.groupId, sch.sec)) { sessionUnlockedHomeroomKeys.add(`${store.activeSchool}__${sch.groupId}__${sch.sec}`); persistSessionUnlocks(); renderSubjects(); }
+      if (verifySchoolPrincipalPassword(t)) { sessionUnlockedPrincipal12Subjects = true; sessionUnlockedHomeroomKeys.add(`${store.activeSchool}__${sch.groupId}__${sch.sec}`); persistSessionUnlocks(); renderSubjects(); setGlobalStatus("የርዕሰ መምህር ፓስዋርድ ተረጋግጧል።"); return; }
+      if (t === getHomeroomPin(store.activeSchool, sch.groupId, sch.sec)) { sessionUnlockedHomeroomKeys.add(`${store.activeSchool}__${sch.groupId}__${sch.sec}`); persistSessionUnlocks(); renderSubjects(); setGlobalStatus("የስምጠሪ ኮድ ተረጋግጧል።"); }
       else setGlobalStatus("ኮዱ ወይም ፓስዋርዱ ትክክል አይደለም።");
     }
 
@@ -702,7 +819,14 @@
       renderHome(); renderSubjects(); renderHistory(); renderFailedReport();
       dirtyTabs = { subjects: false, history: false, failed: false };
     }
-    function onSchoolChange() { flushPendingSave(); clearSessionUnlocks(); hideTeacherPinsPanel(true); store.activeSchool = document.getElementById("topSchoolSelect").value; saveStore(); refreshAllViews(); }
+    function onSchoolChange() {
+      flushPendingSave(); clearSessionUnlocks(); hideTeacherPinsPanel(true);
+      ["edName", "edConduct", "edNote", "staffEditPin"].forEach(id => { document.getElementById(id).value = ""; });
+      document.getElementById("edLate").value = "0";
+      store.activeSchool = document.getElementById("topSchoolSelect").value;
+      const sch = currentSchool(); ensureClass(sch.groupId, sch.sec); saveStore(); refreshAllViews();
+      setGlobalStatus(`ትምህርት ቤት ተቀይሯል፡ ${getSchoolLabel(store.activeSchool)}`);
+    }
     function applyAcademicYearSelection(y) { flushPendingSave(); const sch = currentSchool(); if (!ACADEMIC_YEARS.includes(y)) return; sch.academicYear = y; ensureClass(sch.groupId, sch.sec, y); saveStore(); refreshAllViews(); }
     function onHomeYearChange() { applyAcademicYearSelection(document.getElementById("hYear").value); }
     function onSubjectYearChange() { applyAcademicYearSelection(document.getElementById("sYear").value); }
@@ -710,26 +834,33 @@
 
     function revealTeacherPinsWithPrincipalAuth() {
       if (!verifySchoolPrincipalPassword(document.getElementById("directorAuthPass").value)) { setGlobalStatus("የርዕሰ መምህር ፓስዋርድ ትክክል አይደለም።"); return; }
-      const panel = document.getElementById("teacherPinsSecretPanel");
-      panel.innerHTML = `<strong>የስታፍ ኮድ:</strong> <code>${esc(getStaffPin(store.activeSchool))}</code>`; panel.style.display = "block";
+      const panel = document.getElementById("teacherPinsSecretPanel"), sLabel = getSchoolLabel(store.activeSchool);
+      const classBlocks = CLASS_GROUPS.map(grp => {
+        const subPins = grp.subjects.map(code => `<code>${code.trim()}</code>: <code>${getClassSubjectPin(store.activeSchool, grp.id, code)}</code>`).join(" | ");
+        const hrPins = sectionsForGroup(grp.id).map(sec => `<code>${grp.id}${sec} HR</code>: <code>${getHomeroomPin(store.activeSchool, grp.id, sec)}</code>`).join(" | ");
+        return `<div style="margin-top:5px;"><strong>${esc(grp.label)}</strong> — ${subPins}<div style="margin-top:2px;"><em>ስምጠሪ ኮዶች:</em> ${hrPins}</div></div>`;
+      }).join("");
+      panel.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><strong>የ${esc(sLabel)} ኮዶች:</strong><button type="button" class="b-red" onclick="hideTeacherPinsPanel()">ዝጋ</button></div><div style="margin-top:4px;"><strong>የስታፍ ኮድ:</strong> <code>${esc(getStaffPin(store.activeSchool))}</code></div>` + classBlocks;
+      panel.style.display = "block";
     }
     function hideTeacherPinsPanel(silent) { const p = document.getElementById("teacherPinsSecretPanel"); if (p) { p.innerHTML = ""; p.style.display = "none"; } if (!silent) setGlobalStatus("ኮዶቹ ተሸፍነዋል።"); }
     function setSchoolStaffPinByPrincipal() {
-      if (!verifySchoolPrincipalPassword(document.getElementById("directorAuthPass").value)) return;
+      if (!verifySchoolPrincipalPassword(document.getElementById("directorAuthPass").value)) { setGlobalStatus("የርዕሰ መምህር ፓስዋርድ ያስገቡ።"); return; }
       const v = (document.getElementById("principalStaffPinInput").value || "").trim(); if (!v) return;
-      currentSchool().staffPin = v; document.getElementById("principalStaffPinInput").value = ""; saveStore();
+      currentSchool().staffPin = v; document.getElementById("principalStaffPinInput").value = ""; saveStore(); setGlobalStatus(`የስታፍ ኮድ ወደ "${v}" ተቀይሯል።`);
     }
     function onTeacherPinTypeChange() { const el = document.getElementById("teacherPinType"); if (!el) return; const isHr = el.value === "HR"; document.getElementById("subPinClassWrap").style.display = isHr ? "none" : "flex"; document.getElementById("subPinSubjectWrap").style.display = isHr ? "none" : "flex"; document.getElementById("hrPinClassSecWrap").style.display = isHr ? "flex" : "none"; }
     function changeOwnTeacherPin() {
       const sch = currentSchool(), pinType = document.getElementById("teacherPinType").value, oldPin = document.getElementById("teacherOldPinInput").value.trim(), newPin = document.getElementById("teacherNewPinInput").value.trim(); if (!newPin) return;
       if (!sch.customPins) sch.customPins = {};
-      if (pinType === "HR") { const [g, s] = document.getElementById("hrPinClassSec").value.split("__"); if (oldPin !== getHomeroomPin(store.activeSchool, g, s)) return; sch.customPins[`HR__${g}__${s}`] = newPin; }
-      else { const g = document.getElementById("teacherPinClass").value, sub = document.getElementById("teacherPinSubject").value; if (oldPin !== getClassSubjectPin(store.activeSchool, g, sub)) return; sch.customPins[`${g}__${sub.trim()}`] = newPin; }
-      saveStore(); setGlobalStatus("ኮድ ተቀይሯል።");
+      if (pinType === "HR") { const [g, s] = document.getElementById("hrPinClassSec").value.split("__"); if (oldPin !== getHomeroomPin(store.activeSchool, g, s)) { setGlobalStatus("የድሮ ስምጠሪ ኮድ ትክክል አይደለም።"); return; } sch.customPins[`HR__${g}__${s}`] = newPin; }
+      else { const g = document.getElementById("teacherPinClass").value, sub = document.getElementById("teacherPinSubject").value; if (oldPin !== getClassSubjectPin(store.activeSchool, g, sub)) { setGlobalStatus("የድሮ የመምህር ኮድ ትክክል አይደለም።"); return; } sch.customPins[`${g}__${sub.trim()}`] = newPin; }
+      document.getElementById("teacherOldPinInput").value = ""; document.getElementById("teacherNewPinInput").value = "";
+      saveStore(); setGlobalStatus("ኮድ በተሳካ ሁኔታ ተቀይሯል።");
     }
     function applyPasswordChange(o, n, oid, nid) {
-      const sch = currentSchool(); if (!verifySchoolPrincipalPassword(o)) return; const nv = (n || "").trim(); if (!nv) return;
-      sch.principalPassword = nv; if (oid) document.getElementById(oid).value = ""; if (nid) document.getElementById(nid).value = ""; saveStore(); setGlobalStatus("ፓስዋርድ ተቀይሯል።");
+      const sch = currentSchool(); if (!verifySchoolPrincipalPassword(o)) { setGlobalStatus("የድሮው ፓስዋርድ ትክክል አይደለም።"); return; } const nv = (n || "").trim(); if (!nv) return;
+      sch.principalPassword = nv; if (oid) document.getElementById(oid).value = ""; if (nid) document.getElementById(nid).value = ""; saveStore(); setGlobalStatus("የርዕሰ መምህር ፓስዋርድ ተቀይሯል።");
     }
     function setCustomSchoolPassword() { applyPasswordChange(document.getElementById("yearResetPassword").value, document.getElementById("newTeacherPasswordInput").value, "yearResetPassword", "newTeacherPasswordInput"); }
     function changePasswordFromSync() { applyPasswordChange(document.getElementById("directorAuthPass").value, document.getElementById("syncNewPasswordInput").value, "directorAuthPass", "syncNewPasswordInput"); }
@@ -737,7 +868,7 @@
     function fillYearDropdown(el, incAll, sel) { let h = incAll ? `<option value="ALL">ሁሉም ዓመታት (2018 - 2025)</option>` : ""; ACADEMIC_YEARS.forEach(y => h += `<option value="${esc(y)}">${esc(y)}</option>`); el.innerHTML = h; el.value = sel || (incAll ? "ALL" : "2019 ዓ.ም"); }
     function fillSubjectSelect(el, sel) { el.innerHTML = `<option value="">Subject (ትምህርት ምረጥ)</option>` + ALL_SUBJECT_OPTIONS.map(s => `<option value="${esc(s.code)}">${esc(s.label)}</option>`).join(""); el.value = sel || ""; }
     function fillTeacherPinSubjectSelect(el) { el.innerHTML = ALL_SUBJECT_OPTIONS.map(s => `<option value="${esc(s.code)}">${esc(s.label)}</option>`).join(""); }
-    function fillHrClassSecDropdown(el) { const sch = currentSchool(), opts = []; CLASS_GROUPS.forEach(g => sectionsForGroup(g.id).forEach(s => opts.push(`<option value="${g.id}__${s}">${g.label} - ${s}</option>`))); el.innerHTML = opts.join(""); el.value = `${sch.groupId}__${sch.sec}`; }
+    function fillHrClassSecDropdown(el) { const sch = currentSchool(), opts = []; CLASS_GROUPS.forEach(g => sectionsForGroup(g.id).forEach(s => opts.push(`<option value="${g.id}__${s}">${g.label} - ${s} (ስምጠሪ)</option>`))); el.innerHTML = opts.join(""); el.value = `${sch.groupId}__${sch.sec}`; }
     function fillGroupDropdown(el, incAll) { el.innerHTML = (incAll ? `<option value="ALL">ሁሉም ክፍሎች (9ኛ - 12ኛ)</option>` : "") + CLASS_GROUPS.map(g => `<option value="${g.id}">${g.label}</option>`).join(""); }
     function fillSecDropdown(el, gid, incAll) { el.innerHTML = (incAll ? `<option value="ALL">ሁሉም</option>` : "") + sectionsForGroup(gid).map(s => `<option value="${s}">${s}</option>`).join(""); }
     function fillPermClassDropdown() { const sch = currentSchool(), sel = document.getElementById("permClass"), opts = []; CLASS_GROUPS.forEach(g => sectionsForGroup(g.id).forEach(s => opts.push(`<option value="${g.id}__${s}">${g.label} - ${s}</option>`))); sel.innerHTML = opts.join(""); sel.value = sch.permClassKey || "9__A"; }
@@ -746,7 +877,13 @@
       document.getElementById("hClass").disabled = !p; document.getElementById("hSec").disabled = !p; document.getElementById("hSub").disabled = yL || (!p && subT); document.getElementById("hCountInput").disabled = yL || !canEditNamesAndStructure();
       document.getElementById("sClass").disabled = !p; document.getElementById("sSec").disabled = !p; document.getElementById("sCountInput").disabled = yL || !canEditNamesAndStructure();
     }
-    function formatActiveOwnerLabel(sch) { return `Owner: ${sch.owner === "School Principal" ? getSchoolPrincipalLabel(store.activeSchool) : sch.owner}`; }
+    function formatActiveOwnerLabel(sch) {
+      const pName = getSchoolPrincipalLabel(store.activeSchool);
+      if (sch.owner === "School Principal") return `Owner: ${pName}`;
+      if (sch.owner === "Subject Teacher") return `Owner: ${sch.owner} [${sch.permClassKey.replace("__", " - ")} | ${(sch.permSubject || "Subject").trim()} ብቻ]`;
+      if (sch.owner === "Homeroom") return `Owner: ${sch.owner} [${sch.permClassKey.replace("__", " - ")}]`;
+      return `Owner: ${sch.owner}`;
+    }
     function syncAllDropdowns() {
       const sch = currentSchool(), cls = ensureClass(sch.groupId, sch.sec);
       document.getElementById("topSchoolSelect").value = store.activeSchool;
@@ -763,9 +900,9 @@
     function updateHeaderBadges() {
       const online = navigator.onLine, nb = document.getElementById("netStatusBadge");
       if (nb) { nb.textContent = online ? "Online Service" : "Offline Service"; nb.className = `net-pill ${online ? "net-on" : "net-off"}`; }
-      const sch = currentSchool(), cfg = getGroupConfig(sch.groupId);
+      const sch = currentSchool(), cfg = getGroupConfig(sch.groupId), lockTag = isPastYearLockedByReset(sch.academicYear, sch) ? " [🔒 የተቆለፈ]" : "";
       document.getElementById("schoolBadge").textContent = `School: ${getSchoolLabel(store.activeSchool)}`;
-      document.getElementById("activeLabel").textContent = `${sch.academicYear} | ክፍል: ${cfg.label} - ${sch.sec}`;
+      document.getElementById("activeLabel").textContent = `${sch.academicYear}${lockTag} | ክፍል: ${cfg.label} - ${sch.sec}`;
       document.getElementById("ownerBadge").textContent = formatActiveOwnerLabel(sch);
       syncWelcomeScreenFromRoster();
     }
@@ -774,16 +911,31 @@
     function onSecChange(w) { if (!isSchoolPrincipal()) return; flushPendingSave(); sessionUnlockedHomeKey = ""; const sch = currentSchool(); sch.sec = document.getElementById(w === "home" ? "hSec" : "sSec").value; persistSessionUnlocks(); saveStore(); refreshAllViews(); }
     function onHistoryFilterChange() { fillSecDropdown(document.getElementById("hisSec"), document.getElementById("hisClass").value === "ALL" ? "9" : document.getElementById("hisClass").value, true); renderHistory(); }
     function onFailedFilterChange() { fillSecDropdown(document.getElementById("fSec"), document.getElementById("fClass").value === "ALL" ? "9" : document.getElementById("fClass").value, true); renderFailedReport(); }
+
     function switchTab(tab) {
       flushPendingSave(); saveCloudUrl();
       if (tab !== "history" && sessionUnlockedHistoryStaff) { sessionUnlockedHistoryStaff = false; persistSessionUnlocks(); }
       ["home", "subjects", "history", "failed", "sync"].forEach(t => { document.getElementById(`page-${t}`).classList.toggle("active", t === tab); document.getElementById(`tab-${t}`).classList.toggle("active", t === tab); });
       applySheetTheme(tab);
-      if (tab === "home") renderHome();
-      if (tab === "subjects") renderSubjects();
-      if (tab === "history") renderHistory();
-      if (tab === "failed") renderFailedReport();
+      const titles = {
+        home: "የመምህር ሮስተር — 1ኛ & 2ኛ ሴሚስተር (Home)",
+        subjects: "የ12 ትምህርቶች ድምር፣ አማካኝ እና ደረጃ (12 Subjects)",
+        history: "የዓመታት ሂስትሪ — ያለፉና የወደቁ ተማሪዎች (History)",
+        failed: "በየዓመቱ የወደቁ ተማሪዎች — መጠንና ዝርዝር (Failed)",
+        sync: "Owner፣ የፓስዋርድ መቀየሪያ እና ኦንላይን ሲንክ (Sync)"
+      };
+      document.getElementById("pageTitle").textContent = titles[tab];
+      syncHistoryEditLockState(); updateArchivedLockBanners();
+      if (tab === "home") { syncHomeInputs(); renderHome(); }
+      if (tab === "subjects") { syncSubjectInputs(); renderSubjects(); dirtyTabs.subjects = false; }
+      if (tab === "history") { if (!document.getElementById("edLate").value) document.getElementById("edLate").value = "0"; renderHistory(); dirtyTabs.history = false; }
+      if (tab === "failed") { renderFailedReport(); dirtyTabs.failed = false; }
+      if (tab === "sync") {
+        const persistedUrl = cleanUrlValue(store.cloudUrl || "") || readPersistedUrlOnly(), urlInp = document.getElementById("cloudUrlInput");
+        if (urlInp) { if (persistedUrl) urlInp.value = persistedUrl; else if (!urlInp.value) urlInp.value = ""; }
+      }
     }
+
     function toggleDrawer(id) { document.getElementById(id).classList.toggle("open"); }
     function toNum(v, max) { if (v === "" || v === null || v === undefined) return null; let n = parseFloat(v); if (Number.isNaN(n)) return null; if (n < 0) n = 0; if (typeof max === "number" && n > max) n = max; return n; }
     function calcAssessSem(a) { const q = a?.q !== undefined ? a.q : (a?.h || ""); return { total: +((toNum(q, 10) ?? 0) + (toNum(a?.m, 15) ?? 0) + (toNum(a?.a, 15) ?? 0) + (toNum(a?.f, 60) ?? 0)).toFixed(2), hasAny: Boolean(a && (q !== "" || a.m !== "" || a.a !== "" || a.f !== "")) }; }
@@ -869,8 +1021,8 @@
       const sch = currentSchool(), cls = ensureClass(sch.groupId, sch.sec), sub = getActiveHomeSubjectCode(cls), unlocked = isHomeSubjectUnlocked(sub), cut = parseFloat(document.getElementById("hTutCut").value) || 55;
       const list = cls.rows.map(r => ({ no: r.no, name: r.name, calc: calcHomeRowForSubject(r, sub) }));
       const active = unlocked ? list.filter(x => x.calc.hasAny && (x.calc.a1.hasAny || x.calc.a2.hasAny)) : [];
-      const rMap = calcRanks(active, x => x.calc.rankScore);
-      document.getElementById("hSummary").innerHTML = `<span><strong>ዓ.ም:</strong> ${esc(sch.academicYear)}</span><span><strong>የተሞሉ:</strong> ${active.length}</span>`;
+      const rMap = calcRanks(active, x => x.calc.rankScore), tut = active.filter(x => x.calc.rankScore < cut).sort((a, b) => a.calc.rankScore - b.calc.rankScore), top = [...active].sort((a, b) => b.calc.rankScore - a.calc.rankScore);
+      document.getElementById("hSummary").innerHTML = `<span><strong>ዓ.ም:</strong> ${esc(sch.academicYear)}</span><span><strong>ትምህርት:</strong> ${sub ? sub.trim() : "Subject"}</span><span><strong>የተሞሉ:</strong> ${active.length}</span><span><strong>ቲቶሪያል:</strong> ${tut.length}</span>`;
       list.forEach((it, idx) => {
         const c = it.calc, t1 = document.getElementById(`ht1-${idx}`), t2 = document.getElementById(`ht2-${idx}`), fa = document.getElementById(`hfinavg-${idx}`), rk = document.getElementById(`hrk-${idx}`), st = document.getElementById(`hst-${idx}`);
         if (!t1) return;
@@ -879,6 +1031,7 @@
         fa.textContent = c.hasBoth ? c.finalAvg.toFixed(2) : ""; rk.textContent = rMap.has(it.no) ? `#${rMap.get(it.no)}` : "";
         if (!c.hasAny || (!c.a1.hasAny && !c.a2.hasAny)) { st.textContent = ""; st.className = ""; } else { st.textContent = c.rankScore < cut ? "ቲቶሪያል" : "ጥሩ"; st.className = c.rankScore < cut ? "tut-flag" : "pass-flag"; }
       });
+      document.getElementById("hLists").innerHTML = unlocked ? `<div><strong>ከፍተኛ:</strong> ${top.slice(0, 5).map(x => `${x.name || "#" + x.no} (${x.calc.rankScore.toFixed(2)})`).join(" | ") || "የለም"}</div>` : `<div><strong>ባዶ Roster:</strong> ኮድ ገብቶ ይክፈቱ።</div>`;
     }
     function renderHome() {
       const sch = currentSchool(), cls = ensureClass(sch.groupId, sch.sec), sub = getActiveHomeSubjectCode(cls), unlocked = isHomeSubjectUnlocked(sub), allowName = (unlocked && canEditNamesAndStructure()) ? "" : "disabled";
@@ -1062,8 +1215,16 @@
       }
     }
 
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { saveCloudUrl(); flushPendingSave(); clearSessionUnlocks(); saveStore(); } });
+    window.addEventListener("pagehide", () => { saveCloudUrl(); flushPendingSave(); clearSessionUnlocks(); saveStore(); });
+    window.addEventListener("online", () => { updateHeaderBadges(); if (store.cloudUrl) syncNowAndFlushQueue(); else setGlobalStatus("Online Service ተጀምሯል።"); });
+    window.addEventListener("offline", () => { updateHeaderBadges(); setGlobalStatus("Offline Service — ኢንተርኔት ስለሌለ በስልክህ ይቀመጣል።"); });
     function esc(v) { return String(v ?? "").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
-    loadSessionUnlocks(); refreshAllViews(); restoreFromIDBIfEmpty(); setTimeout(dismissWelcomeSplash, 2500);
+
+    loadSessionUnlocks();
+    refreshAllViews();
+    restoreFromIDBIfEmpty();
+    setTimeout(dismissWelcomeSplash, 3000);
   </script>
 </body>
 </html>
