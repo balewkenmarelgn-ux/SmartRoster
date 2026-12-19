@@ -1152,7 +1152,7 @@
       const years = {}, history = {};
       ACADEMIC_YEARS.forEach(yr => { years[yr] = buildYearClassesMap(); history[yr] = buildYearClassesMap(); });
       return {
-        schoolId, academicYear: "2019 ዓ.ም", lockedYears: [], groupId: "9", sec: "A",
+        schoolId, academicYear: "2019 ዓ.ም", lockedYears: [], sealedHistoryYears: [], groupId: "9", sec: "A",
         owner: "School Principal", principalPassword: getSchoolDefaultPassword(schoolId),
         staffPin: DEFAULT_STAFF_PIN, customPins: {}, permClassKey: "9__A", permSubject: "",
         selectedRef: null, offlineQueue: [], years, history
@@ -1180,6 +1180,7 @@
           const old = data.schools[s.id], bucket = Object.assign(createEmptySchoolBucket(s.id), old);
           bucket.schoolId = s.id;
           bucket.lockedYears = Array.isArray(old.lockedYears) ? old.lockedYears.filter(y => ACADEMIC_YEARS.includes(y)) : [];
+          bucket.sealedHistoryYears = Array.isArray(old.sealedHistoryYears) ? old.sealedHistoryYears.filter(y => ACADEMIC_YEARS.includes(y)) : [];
           bucket.principalPassword = old.principalPassword || getSchoolDefaultPassword(s.id);
           bucket.staffPin = old.staffPin || DEFAULT_STAFF_PIN;
           bucket.customPins = (old.customPins && typeof old.customPins === "object") ? old.customPins : {};
@@ -1204,10 +1205,18 @@
         remoteBucket.lockedYears.forEach(y => { if (ACADEMIC_YEARS.includes(y)) setLocked.add(y); });
         merged.lockedYears = Array.from(setLocked);
       }
+      if (Array.isArray(remoteBucket.sealedHistoryYears)) {
+        const setSealed = new Set(merged.sealedHistoryYears || []);
+        remoteBucket.sealedHistoryYears.forEach(y => { if (ACADEMIC_YEARS.includes(y)) setSealed.add(y); });
+        merged.sealedHistoryYears = Array.from(setSealed);
+      }
       if (remoteBucket.customPins && typeof remoteBucket.customPins === "object") merged.customPins = Object.assign({}, remoteBucket.customPins, merged.customPins || {});
+      const sealedSet = new Set(merged.sealedHistoryYears || []);
       ACADEMIC_YEARS.forEach(yr => {
         merged.years[yr] = mergeYearMap(merged.years?.[yr] || buildYearClassesMap(), remoteBucket.years?.[yr] || {});
-        merged.history[yr] = mergeYearMap(merged.history?.[yr] || buildYearClassesMap(), remoteBucket.history?.[yr] || {});
+        if (!sealedSet.has(yr)) {
+          merged.history[yr] = mergeYearMap(merged.history?.[yr] || buildYearClassesMap(), remoteBucket.history?.[yr] || {});
+        }
       });
       return merged;
     }
@@ -2254,8 +2263,8 @@
         store.schools[store.activeSchool] = mergedBucket;
         const payload = sanitizeFirebasePayload({
           updatedAt: new Date().toISOString(), school: store.activeSchool,
-          lockedYears: mergedBucket.lockedYears || [], customPins: mergedBucket.customPins || {},
-          years: mergedBucket.years, history: mergedBucket.history
+          lockedYears: mergedBucket.lockedYears || [], sealedHistoryYears: mergedBucket.sealedHistoryYears || [],
+          customPins: mergedBucket.customPins || {}, years: mergedBucket.years, history: mergedBucket.history
         });
         const putRes = await fetch(schoolPath, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         if (!putRes.ok) {
@@ -2275,6 +2284,166 @@
     window.addEventListener("online", () => { updateHeaderBadges(); if (store.cloudUrl) syncNowAndFlushQueue(); else setGlobalStatus("Online Service ተጀምሯል።"); });
     window.addEventListener("offline", () => { updateHeaderBadges(); setGlobalStatus("Offline Service — ኢንተርኔት ስለሌለ በስልክህ ይቀመጣል።"); });
     function esc(v) { return String(v ?? "").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+
+    /* Integrated Live-Sync & Reset-Seal Patch */
+    (function () {
+      function getSealedSet(sch) {
+        if (!sch) return new Set();
+        if (!Array.isArray(sch.sealedHistoryYears)) sch.sealedHistoryYears = [];
+        return new Set(sch.sealedHistoryYears);
+      }
+
+      function isYearSealed(yr, sch) {
+        const target = sch || currentSchool();
+        if (!target || !yr) return false;
+        return getSealedSet(target).has(yr);
+      }
+
+      function cloneRowForHistory(r, idx) {
+        return {
+          no: r.no ?? (idx + 1),
+          name: r.name || "",
+          subjectAssess: JSON.parse(JSON.stringify(r.subjectAssess || {})),
+          sem1Scores: JSON.parse(JSON.stringify(r.sem1Scores || {})),
+          sem2Scores: JSON.parse(JSON.stringify(r.sem2Scores || {})),
+          late: Number(r.late || 0),
+          conduct: r.conduct || "",
+          note: r.note || "",
+          pendingSync: false
+        };
+      }
+
+      const origArchiveRowToHistory = window.archiveRowToHistory;
+      window.archiveRowToHistory = function (yr, ck, idx, rowObj, subjectCode) {
+        const sch = currentSchool();
+        if (!sch) return;
+        const targetYr = yr || sch.academicYear;
+        if (isYearSealed(targetYr, sch)) return;
+        if (typeof origArchiveRowToHistory === "function") {
+          origArchiveRowToHistory.call(this, targetYr, ck, idx, rowObj, subjectCode);
+        }
+      };
+
+      function mirrorLiveYearToHistory(sch, yr, onlyClassKey) {
+        if (!sch || !yr || isYearSealed(yr, sch)) return;
+        const yearMap = sch.years?.[yr];
+        if (!yearMap) return;
+        const histMap = getYearHistoryMap(sch, yr);
+        const keys = onlyClassKey ? [onlyClassKey] : Object.keys(yearMap);
+        keys.forEach(ck => {
+          const liveCls = yearMap[ck];
+          if (!liveCls || !Array.isArray(liveCls.rows)) return;
+          const prevHistCls = histMap[ck];
+          const rows = liveCls.rows.map((r, idx) => {
+            const cloned = cloneRowForHistory(r, idx);
+            const oldR = prevHistCls?.rows?.[idx];
+            if (oldR) {
+              if (!cloned.late && oldR.late) cloned.late = Number(oldR.late || 0);
+              if (!cloned.conduct && oldR.conduct) cloned.conduct = oldR.conduct;
+              if (!cloned.note && oldR.note) cloned.note = oldR.note;
+            }
+            return cloned;
+          });
+          histMap[ck] = { subject: liveCls.subject || "", rows };
+        });
+      }
+
+      function sealYearOnReset(sch, yr, onlyClassKey) {
+        if (!sch || !yr) return;
+        mirrorLiveYearToHistory(sch, yr, onlyClassKey);
+        const set = getSealedSet(sch);
+        set.add(yr);
+        sch.sealedHistoryYears = Array.from(set);
+      }
+
+      const origResetScores = window.passwordResetCurrentClassScores;
+      window.passwordResetCurrentClassScores = function () {
+        const sch = currentSchool();
+        const passOk = verifySchoolPrincipalPassword(document.getElementById("yearResetPassword")?.value);
+        const ck = `${sch.groupId}__${sch.sec}`;
+        if (passOk && confirm("የHome የዚህን ክፍል ውጤት ማጽዳት እርግጠኛ ነህ?")) {
+          sealYearOnReset(sch, sch.academicYear, ck);
+        }
+        return origResetScores.apply(this, arguments);
+      };
+
+      const origResetClassFull = window.passwordResetCurrentClassFull;
+      window.passwordResetCurrentClassFull = function () {
+        const sch = currentSchool();
+        const passOk = verifySchoolPrincipalPassword(document.getElementById("yearResetPassword")?.value);
+        const ck = `${sch.groupId}__${sch.sec}`;
+        if (passOk && confirm("የHome የዚህን ክፍል ስምና ውጤት ማጽዳት እርግጠኛ ነህ?")) {
+          sealYearOnReset(sch, sch.academicYear, ck);
+        }
+        return origResetClassFull.apply(this, arguments);
+      };
+
+      const origResetAllFull = window.passwordResetAllSchoolClassesFull;
+      window.passwordResetAllSchoolClassesFull = function () {
+        const sch = currentSchool();
+        const passOk = verifySchoolPrincipalPassword(document.getElementById("yearResetPassword")?.value);
+        if (passOk && confirm("የHome ክፍሎችን ማጽዳት እርግጠኛ ነህ?")) {
+          sealYearOnReset(sch, sch.academicYear, null);
+        }
+        return origResetAllFull.apply(this, arguments);
+      };
+
+      const origPickHistoryRow = window.pickHistoryRow;
+      window.pickHistoryRow = function (yr, ck, idx) {
+        const sch = currentSchool();
+        if (isYearSealed(yr, sch)) {
+          sessionUnlockedHistoryStaff = false;
+          persistSessionUnlocks();
+          syncHistoryEditLockState();
+          setGlobalStatus(`🔒 "${yr}" በReset ታትሟል — ቋሚ ነው፣ ኤዲት አይደረግም።`);
+          return;
+        }
+        return origPickHistoryRow.apply(this, arguments);
+      };
+
+      const origPostOfflineRecord = window.postOfflineRecord;
+      window.postOfflineRecord = function () {
+        const sch = currentSchool();
+        const targetYr = sch.selectedRef?.yr || document.getElementById("hisYear")?.value || sch.academicYear;
+        if (isYearSealed(targetYr, sch)) {
+          setGlobalStatus(`🔒 "${targetYr}" በReset ታትሟል — መቀየር አይቻልም።`);
+          return;
+        }
+        return origPostOfflineRecord.apply(this, arguments);
+      };
+
+      const origRenderHistory = window.renderHistory;
+      window.renderHistory = function () {
+        const sch = currentSchool();
+        const yr = document.getElementById("hisYear")?.value || sch.academicYear;
+        mirrorLiveYearToHistory(sch, yr, null);
+        origRenderHistory.apply(this, arguments);
+        const hisSum = document.getElementById("hisSummary");
+        if (hisSum) {
+          let badge = document.getElementById("liveSyncSealBadge");
+          if (!badge) {
+            badge = document.createElement("span");
+            badge.id = "liveSyncSealBadge";
+            hisSum.appendChild(badge);
+          }
+          badge.innerHTML = isYearSealed(yr, sch)
+            ? `<strong>ሁኔታ:</strong> 🔒 Sealed (በReset ቋሚ ሆኗል)`
+            : `<strong>ሁኔታ:</strong> 🔄 Live Sync (ከHome & 12 Subjects ጋር ይቀያየራል)`;
+        }
+      };
+
+      const origRenderFailed = window.renderFailedReport;
+      window.renderFailedReport = function () {
+        const sch = currentSchool();
+        const fYr = document.getElementById("fYear")?.value || "ALL";
+        if (fYr === "ALL") {
+          ACADEMIC_YEARS.forEach(y => mirrorLiveYearToHistory(sch, y, null));
+        } else {
+          mirrorLiveYearToHistory(sch, fYr, null);
+        }
+        return origRenderFailed.apply(this, arguments);
+      };
+    })();
 
     loadSessionUnlocks();
     refreshAllViews();
